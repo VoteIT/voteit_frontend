@@ -55,7 +55,7 @@ const users = computed(() => {
             <UserAvatar :pk="user.pk" />
           </template>
           <v-list-item-title :class="{ 'text-secondary': !getFullName(user) }">
-            {{ getFullName(user) ?? `- ${t('unknownUser')} (${user.pk}) -` }}
+            {{ getFullName(user) || `- ${t('unknownUser')} (${user.pk}) -` }}
           </v-list-item-title>
           <v-list-item-subtitle>
             {{ user.userid }}
