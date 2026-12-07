@@ -33,14 +33,16 @@ const image = computed(
   () => computedUser.value?.image ?? computedUser.value?.img_url ?? undefined // Change null to undefined
 )
 
+const removed = computed(() => !!computedUser.value?.anonymised)
+
 const bg = computed(() => {
-  if (!computedUser.value) return ThemeColor.Secondary
+  if (!computedUser.value || removed.value) return ThemeColor.Secondary
   if (image.value) return
   return props.color
 })
 
 const initials = computed(() => {
-  if (image.value) return
+  if (image.value || removed.value) return
   if (!computedUser.value) return '?'
   const { first_name, last_name } = computedUser.value
   if (first_name && !last_name) return first_name.slice(0, 2).toUpperCase()
@@ -48,6 +50,14 @@ const initials = computed(() => {
   if (!first_name && !last_name) return '?'
   return (first_name[0] + last_name[0]).toUpperCase()
 })
+
+const avatarProps = computed(() => ({
+  color: bg.value,
+  icon: removed.value ? 'mdi-account-remove' : undefined,
+  image: image.value,
+  size: props.size,
+  text: initials.value
+}))
 </script>
 
 <template>
@@ -55,13 +65,9 @@ const initials = computed(() => {
     <template #activator="{ props }">
       <v-avatar
         class="cursor-pointer"
-        :color="bg"
-        :image="image"
-        :size="size"
-        :text="initials"
-        v-bind="{ ...$attrs, ...props }"
+        v-bind="{ ...avatarProps, ...$attrs, ...props }"
       />
     </template>
   </UserPopup>
-  <v-avatar v-else :color="bg" :image="image" :size="size" :text="initials" />
+  <v-avatar v-else v-bind="avatarProps" />
 </template>
