@@ -97,12 +97,24 @@ test('sleep', async () => {
 })
 
 test('getFullName', () => {
-  expect(getFullName({ first_name: 'Jane', last_name: 'Austen' })).toEqual(
-    'Jane Austen'
+  expect(
+    getFullName({ pk: 1, first_name: 'Jane', last_name: 'Austen' })
+  ).toEqual('Jane Austen')
+  expect(getFullName({ pk: 1, first_name: 'Jane', last_name: '' })).toEqual(
+    'Jane'
   )
-  expect(getFullName({ first_name: 'Jane', last_name: '' })).toEqual('Jane')
-  expect(getFullName({ first_name: '', last_name: 'Austen' })).toEqual('Austen')
-  expect(getFullName({ first_name: '', last_name: '' })).toEqual('')
+  expect(getFullName({ pk: 1, first_name: '', last_name: 'Austen' })).toEqual(
+    'Austen'
+  )
+  expect(getFullName({ pk: 1, first_name: '', last_name: '' })).toEqual('')
+  expect(
+    getFullName({
+      pk: 7,
+      first_name: '',
+      last_name: '',
+      anonymised: '2026-12-01T00:00:00Z'
+    })
+  ).toEqual('Removed user (7)')
 })
 
 test('getFieldSorter', () => {

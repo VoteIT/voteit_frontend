@@ -59,6 +59,8 @@ export interface IUser {
   userid: string | null
   /** Left out of user lists unless the viewer moderates the meeting. */
   email?: string
+  /** When the user's personal data was removed, after a removal request. */
+  anonymised?: string | null
 }
 
 // Only when loading authenticated user from /api/user
