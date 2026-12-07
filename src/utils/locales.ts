@@ -100,6 +100,11 @@ async function applyLocale(locale: string) {
   else i18n.global.locale.value = locale
   // Update DOM
   document.querySelector('html')?.setAttribute('lang', locale)
+  // For mentions of removed users, see App.vue. JSON quotes it as a CSS string.
+  document.documentElement.style.setProperty(
+    '--removed-user-label',
+    JSON.stringify(t('removedUser'))
+  )
 }
 
 setRequestLocale()

@@ -62,6 +62,14 @@ watchEffect(() => {
 *
   box-sizing: border-box
 
+// Mention of a removed user, see REMOVED_MENTION in the backend's voteit/core/anonymise.py.
+// Also hides what the editor renders inside it. The label is set in utils/locales.ts.
+.mention[data-value=":removed:"]
+  > *
+    display: none
+  &::before
+    content: "@" var(--removed-user-label) " (" attr(data-id) ")"
+
 .v-sheet,
 .v-list
   --v-border-opacity: 1 !important
