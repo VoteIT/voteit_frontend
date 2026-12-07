@@ -7,7 +7,7 @@ import useGroupStore from './useGroupStore'
 import User from '@/components/User.vue'
 import useUserDetails from '../organisations/useUserDetails'
 import { useI18n } from 'vue-i18n'
-import { getFullName } from '@/utils'
+import { getDisplayName } from '@/utils'
 
 const { t } = useI18n()
 const { isModerator, meetingId } = useMeeting()
@@ -40,7 +40,7 @@ const groupUserId = computed(() => {
     return
   const user = getUser(props.author.author)
   if (!user) return
-  return t('postedBy', { name: `${getFullName(user)} (${user.userid})` })
+  return t('postedBy', { name: getDisplayName(user) })
 })
 </script>
 
