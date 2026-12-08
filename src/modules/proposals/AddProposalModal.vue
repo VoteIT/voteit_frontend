@@ -81,6 +81,8 @@ function getCreateData(paragraph?: string) {
     ...getPatchData()
   } as Partial<Proposal>
   if (paragraph !== undefined) data.body = paragraph
+  // Previewing an edit: the server tells if the proposal can keep its id
+  if (props.proposal) data.pk = props.proposal.pk
   return data
 }
 
@@ -131,8 +133,17 @@ function parseBulkError(e: unknown): RestError<Proposal> {
   return parseRestError(e)
 }
 
+/**
+ * A preview with created, pk and shortname filled in, to show it as a proposal.
+ * Built from Proposal: Omit in PreviewProposal flattens the author union.
+ */
+type ShownPreview = Proposal & Pick<PreviewProposal, 'prop_id_locked'>
 const previewing = shallowRef(false)
-const proposalPreviews = shallowRef<Proposal[]>([])
+const proposalPreviews = shallowRef<ShownPreview[]>([])
+/** Editing: a new author would give it another id, but other content refers to this one */
+const propIdLocked = computed(() =>
+  proposalPreviews.value.some((p) => p.prop_id_locked)
+)
 const errors = shallowRef<RestError<Proposal>>({})
 const errorText = computed(() => {
   if (tooMany.value)
@@ -164,7 +175,7 @@ async function preview() {
           created: new Date().toISOString(),
           pk: 0,
           shortname: props.shortname
-        }) as Proposal
+        }) as ShownPreview
     )
   } catch (e) {
     if (seq !== previewSeq) return
@@ -289,6 +300,16 @@ function resetContent() {
               <v-spacer />
               <slot name="actions"></slot>
             </div>
+            <v-expand-transition>
+              <v-alert
+                v-if="proposal && propIdLocked"
+                class="mt-2"
+                density="compact"
+                type="info"
+                variant="tonal"
+                :text="$t('proposal.propIdKept', { propId: proposal.prop_id })"
+              />
+            </v-expand-transition>
           </form>
         </v-expand-transition>
         <v-expand-transition>

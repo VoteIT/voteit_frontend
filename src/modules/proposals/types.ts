@@ -62,7 +62,10 @@ export function isRichtextProposal(prop: Proposal): prop is RichtextProposal {
   return prop.shortname === 'proposal'
 }
 
-export type PreviewProposal = Omit<Proposal, 'created' | 'pk' | 'shortname'>
+export type PreviewProposal = Omit<Proposal, 'created' | 'pk' | 'shortname'> & {
+  /** Editing it, the proposal would get another id, but other content refers to this one */
+  prop_id_locked?: boolean
+}
 
 export type ProposalButtonMode =
   | 'presentation'

@@ -1178,6 +1178,7 @@
     "publishCount": "Publish | Publish one proposal | Publish {count} proposals",
     "splitParagraphs": "Post each paragraph as a separate proposal",
     "tooManyProposals": "You can publish at most {max} proposals at a time",
+    "propIdKept": "Other content refers to #{propId}, so the proposal keeps its ID.",
     "paragraphError": "Paragraph {n}: {error}",
     "publish": "Publish proposal"
   },

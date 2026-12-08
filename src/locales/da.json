@@ -1178,6 +1178,7 @@
     "publishCount": "Offentliggør | Offentliggør ét forslag | Offentliggør {count} forslag",
     "splitParagraphs": "Opret hvert afsnit som et separat forslag",
     "tooManyProposals": "Du kan højst offentliggøre {max} forslag ad gangen",
+    "propIdKept": "Andet indhold henviser til #{propId}, så forslaget beholder sit ID.",
     "paragraphError": "Afsnit {n}: {error}",
     "publish": "Offentliggør forslag"
   },

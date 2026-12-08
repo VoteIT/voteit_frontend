@@ -1178,6 +1178,7 @@
     "publishCount": "Publicera | Publicera ett förslag | Publicera {count} förslag",
     "splitParagraphs": "Lägg varje stycke som ett eget förslag",
     "tooManyProposals": "Du kan publicera högst {max} förslag åt gången",
+    "propIdKept": "Annat innehåll hänvisar till #{propId}, så förslaget behåller sitt ID.",
     "paragraphError": "Stycke {n}: {error}",
     "publish": "Publicera förslag"
   },
