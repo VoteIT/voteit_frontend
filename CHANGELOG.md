@@ -4,6 +4,15 @@ Document notable changes here.
 
 Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, API changes accours on minor version bumps, but never on patch version bumps.
 
+## 1.10.0 (unreleased)
+
+Version 1.9 is skipped, to keep frontend and backend versions in sync.
+
+- Removed users: Anonymised users are shown as "Removed user (id)" in proposals, posts, speaker lists and user lists, with a removed user icon on their avatar. Mentions of removed users show the same label
+- Editing proposals: When an edit changes the author, but other content refers to the proposal's id, the dialog says that the proposal keeps its id
+- Bugfix: Proposals posted as a group no longer show "(null)" in "Posted by" for users without a userid
+- Bugfix: The user list shows "Unknown user (id)" instead of a blank name for users without a name
+
 ## 1.8.0 (2026-11-26)
 
 - Removal requests: Users whose only trace is in the log, for instance from meetings that have since been deleted, are shown as such and will be anonymised rather than deleted. Requests show how many log entries the user has made
