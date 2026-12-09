@@ -8,6 +8,7 @@ import PluginHandler, {
 import type { PollMethodCriterion } from './methods/types'
 import { Poll } from './types'
 import { Proposal } from '../proposals/types'
+import { acceptsProposalCount } from './utils'
 
 export interface PollPlugin<
   T extends Poll = any,
@@ -53,10 +54,8 @@ function getLegacyName(method: string, t: ComposerTranslation) {
 class PollPluginHandler extends PluginHandler<PollPlugin> {
   public getAvailableMethods(proposalCount: number) {
     // Get poll methods available for number of proposals
-    return this.getActivePlugins(
-      ({ proposalsMax, proposalsMin }) =>
-        proposalCount >= proposalsMin &&
-        (!proposalsMax || proposalCount <= proposalsMax)
+    return this.getActivePlugins((plugin) =>
+      acceptsProposalCount(plugin, proposalCount)
     )
   }
 
