@@ -12,7 +12,10 @@ export function isClearedVote(vote: Vote) {
  * Whether a poll method accepts this many proposals.
  */
 export function acceptsProposalCount(
-  { proposalsMax, proposalsMin }: { proposalsMax?: number; proposalsMin: number },
+  {
+    proposalsMax,
+    proposalsMin
+  }: { proposalsMax?: number; proposalsMin: number },
   count: number
 ) {
   return count >= proposalsMin && (!proposalsMax || count <= proposalsMax)
