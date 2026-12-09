@@ -35,6 +35,7 @@ const { proposalOrderingOptions } = useProposalOrdering(t)
   />
   <v-select
     :error-messages="errors?.p_ord"
+    item-props
     :items="proposalOrderingOptions"
     :label="$t('proposal.ordering')"
     :rules="[required]"

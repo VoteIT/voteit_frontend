@@ -693,7 +693,8 @@
   "order": {
     "alphabetical": "Alfabetisk",
     "chronological": "Kronologisk",
-    "random": "Tilfældig"
+    "random": "Tilfældig",
+    "randomPersonal": "Blandes for hver deltager"
   },
   "organization": {
     "removalRequests": {

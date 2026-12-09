@@ -693,7 +693,8 @@
   "order": {
     "alphabetical": "Alphabetical",
     "chronological": "Chronological",
-    "random": "Random"
+    "random": "Random",
+    "randomPersonal": "Shuffled for each participant"
   },
   "organization": {
     "removalRequests": {

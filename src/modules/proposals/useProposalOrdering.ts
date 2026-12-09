@@ -8,7 +8,11 @@ export default function useProposalOrdering(
   const proposalOrderingOptions = computed(() => [
     { title: t('order.chronological'), value: 'c' },
     { title: t('order.alphabetical'), value: 'a' },
-    { title: t('order.random'), value: 'r' }
+    {
+      title: t('order.random'),
+      subtitle: t('order.randomPersonal'),
+      value: 'r'
+    }
   ])
   const proposalOrderingTitle = computed(() => {
     const ord = unref(ordering)
