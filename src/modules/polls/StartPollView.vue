@@ -16,7 +16,6 @@ import useMeeting from '../meetings/useMeeting'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 import useProposalStore from '../proposals/useProposalStore'
 import { ProposalState } from '../proposals/types'
-import ProposalCard from '../proposals/ProposalCard.vue'
 
 import { Conditional, PollBaseSettings, PollCriteria } from './methods/types'
 import type { PollStartData } from './methods/types'
@@ -25,6 +24,7 @@ import type { Poll } from './types'
 import { canAddPoll } from './rules'
 import { pollType } from './contentTypes'
 import { PollPlugin, pollPlugins } from './registry'
+import ProposalSelect from './ProposalSelect.vue'
 import StartPollForm from './StartPollForm.vue'
 
 const { t } = useI18n()
@@ -200,44 +200,12 @@ watch(agendaId, () => {
             />
           </v-fade-transition>
         </div>
-        <v-item-group
-          class="d-flex flex-column ga-3 mb-4"
+        <ProposalSelect
+          class="mb-4"
+          :locked="pickMethod"
+          :proposals="availableProposals"
           v-model="selectedProposalIds"
-          multiple
-        >
-          <v-item
-            v-for="p in availableProposals"
-            :key="p.pk"
-            :value="p.pk"
-            v-slot="{ toggle, isSelected }"
-          >
-            <v-expand-transition>
-              <ProposalCard
-                v-show="!pickMethod || selectedProposalIds.includes(p.pk)"
-                read-only
-                :p="p"
-                @click="!pickMethod && toggle?.()"
-                :class="{
-                  isSelected,
-                  'cursor-pointer': !pickMethod,
-                  'cursor-not-allowed': pickMethod
-                }"
-              >
-                <template #actions>
-                  <v-fade-transition>
-                    <v-icon
-                      v-if="isSelected"
-                      class="check-icon mt-n4 mr-n4"
-                      :color="pickMethod ? 'secondary' : 'success'"
-                      icon="mdi-check-circle"
-                      size="xx-large"
-                    />
-                  </v-fade-transition>
-                </template>
-              </ProposalCard>
-            </v-expand-transition>
-          </v-item>
-        </v-item-group>
+        />
         <p v-if="!availableProposals.length">
           <em>{{ $t('poll.noAiPublishedProposals') }}</em>
         </p>
@@ -321,15 +289,3 @@ watch(agendaId, () => {
     </v-col>
   </v-row>
 </template>
-
-<style lang="sass" scoped>
-:deep(.proposal)
-  opacity: .6
-
-.isSelected :deep(.proposal)
-  opacity: 1
-  border-color: rgb(var(--v-theme-success))
-
-.check-icon
-  transition: 250ms
-</style>
