@@ -10,6 +10,12 @@ import { ThemeColor } from '@/utils/types'
 import useAuthStore from '@/modules/auth/useAuthStore'
 
 const MAX_RETRIES = 5
+/**
+ * How long a connection must stay open before it counts as working. One the
+ * server drops sooner - a consumer raising on connect, say - still counts
+ * towards MAX_RETRIES, so it can't keep us reconnecting forever.
+ */
+const STABLE_CONNECTION_MS = 10_000
 
 const { t } = useI18n()
 const isOnline = useOnline()
@@ -21,6 +27,7 @@ const reconnectTries = shallowRef(1)
 const connectionFailed = shallowRef(false)
 
 let reconnectIntervalId: ReturnType<typeof setInterval>
+let stableTimeoutId: ReturnType<typeof setTimeout>
 
 function reconnectTicker() {
   reconnectTime.value--
@@ -39,11 +46,15 @@ watch(socketState, (state) => {
   if (!isAuthenticated.value) return // Socket should be closed if this is the case, handled below
   switch (state) {
     case WebSocket.OPEN:
-      // Reset reconnection values
-      reconnectTime.value = 1
-      reconnectTries.value = 1
+      // Reset reconnection values, once the connection has proven stable
+      clearTimeout(stableTimeoutId)
+      stableTimeoutId = setTimeout(() => {
+        reconnectTime.value = 1
+        reconnectTries.value = 1
+      }, STABLE_CONNECTION_MS)
       break
     case WebSocket.CLOSED:
+      clearTimeout(stableTimeoutId)
       // Turned to closed while authenticated, try again
       if (reconnectTries.value > MAX_RETRIES) {
         connectionFailed.value = true
@@ -103,6 +114,7 @@ const retryBtn = computed(() => {
     prependIcon: 'mdi-reload',
     onClick: () => {
       connectionFailed.value = false
+      reconnectTries.value = 1
       socket.connect()
     },
     color: ThemeColor.Accent
