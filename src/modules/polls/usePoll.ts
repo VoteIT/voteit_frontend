@@ -136,6 +136,7 @@ export default function usePoll(pollRef: Ref<number | undefined>) {
     poll,
     pollHelpText,
     pollMethodName,
+    pollPlugin,
     pollStatus,
     proposals,
     nextUnvoted,

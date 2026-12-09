@@ -1048,7 +1048,14 @@
       "upcoming": "Kommande",
       "withheld": "Dolt resultat | Dolda resultat"
     },
-    "voteCleared": "Din röst rensades efter mötet."
+    "voteCleared": "Din röst rensades efter mötet.",
+    "edit": "Redigera omröstning",
+    "proposalCountExact": "Välj exakt ett förslag | Välj exakt {n} förslag",
+    "proposalCountMin": "Välj minst ett förslag | Välj minst {n} förslag",
+    "proposalCountRange": "Välj mellan {min} och {max} förslag",
+    "selectedOfProposals": "{selected} av {count} förslag | {selected} av {count} förslag",
+    "methodNotChangeable": "Omröstningsmetoden kan inte ändras. Om du vill använda en annan metod, radera den här omröstningen och starta en ny.",
+    "methodTitle": "Metod: {method}"
   },
   "plenary": {
     "broadcastAI": "Sänd denna",

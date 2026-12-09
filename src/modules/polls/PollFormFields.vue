@@ -8,6 +8,8 @@ import type { Poll } from './types'
 import type { PollPlugin } from './registry'
 
 defineProps<{
+  /** Server errors, by field */
+  errors?: { [field: string]: string[] | undefined }
   pollMethod: Pick<PollPlugin, 'settingsComponent'>
   proposals: number
 }>()
@@ -26,11 +28,13 @@ const { proposalOrderingOptions } = useProposalOrdering(t)
 
 <template>
   <v-text-field
+    :error-messages="errors?.title"
     :label="$t('title')"
     :rules="[maxLength(70), required]"
     v-model="title"
   />
   <v-select
+    :error-messages="errors?.p_ord"
     :items="proposalOrderingOptions"
     :label="$t('proposal.ordering')"
     :rules="[required]"
@@ -42,5 +46,9 @@ const { proposalOrderingOptions } = useProposalOrdering(t)
     :proposals="proposals"
     v-model="settings"
   />
-  <v-checkbox :label="$t('poll.result.withhold')" v-model="withheldResult" />
+  <v-checkbox
+    :error-messages="errors?.withheld_result"
+    :label="$t('poll.result.withhold')"
+    v-model="withheldResult"
+  />
 </template>

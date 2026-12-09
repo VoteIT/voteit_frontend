@@ -1048,7 +1048,14 @@
       "upcoming": "Upcoming",
       "withheld": "Withheld result | Withheld results"
     },
-    "voteCleared": "Your vote was cleared after the meeting."
+    "voteCleared": "Your vote was cleared after the meeting.",
+    "edit": "Edit poll",
+    "proposalCountExact": "Select exactly one proposal | Select exactly {n} proposals",
+    "proposalCountMin": "Select at least one proposal | Select at least {n} proposals",
+    "proposalCountRange": "Select between {min} and {max} proposals",
+    "selectedOfProposals": "{selected} out of {count} proposal | {selected} out of {count} proposals",
+    "methodNotChangeable": "The poll method can't be changed. If you want to use another method, delete this poll and start a new one.",
+    "methodTitle": "Method: {method}"
   },
   "plenary": {
     "broadcastAI": "Broadcast this",

@@ -1048,7 +1048,14 @@
       "upcoming": "Kommende",
       "withheld": "Tilbageholdt resultat | Tilbageholdte resultater"
     },
-    "voteCleared": "Din stemme blev ryddet efter mødet."
+    "voteCleared": "Din stemme blev ryddet efter mødet.",
+    "edit": "Rediger afstemning",
+    "proposalCountExact": "Vælg præcis ét forslag | Vælg præcis {n} forslag",
+    "proposalCountMin": "Vælg mindst ét forslag | Vælg mindst {n} forslag",
+    "proposalCountRange": "Vælg mellem {min} og {max} forslag",
+    "selectedOfProposals": "{selected} ud af {count} forslag | {selected} ud af {count} forslag",
+    "methodNotChangeable": "Afstemningsmetoden kan ikke ændres. Hvis du vil bruge en anden metode, så slet denne afstemning og start en ny.",
+    "methodTitle": "Metode: {method}"
   },
   "plenary": {
     "broadcastAI": "Send dette",

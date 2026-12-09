@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { DATETIME_SHORT, formatDate } from '@/utils/dates'
-import { computed, ref, watch } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -24,6 +24,7 @@ import useProposalOrdering from '../proposals/useProposalOrdering'
 
 import usePoll from './usePoll'
 import { pollType } from './contentTypes'
+import EditPollForm from './EditPollForm.vue'
 import PollBallot from './PollBallot.vue'
 import WithheldResult from './WithheldResult.vue'
 import { PollState } from './types'
@@ -48,10 +49,12 @@ const {
   pollMethodName,
   userVote,
   userVoteCleared,
+  canChange,
   canDelete,
   canVote,
   resultComponent,
   nextUnvoted,
+  pollPlugin,
   voteCount
 } = usePoll(pollId)
 const { isModerator, meeting, meetingId } = useMeeting()
@@ -102,16 +105,26 @@ async function deletePoll() {
   })
 }
 
+const editing = shallowRef(false)
+
 const menuItems = computed<MenuItem[]>(() => {
-  if (!canDelete.value) return []
-  return [
-    {
+  const items: MenuItem[] = []
+  if (canChange.value && pollPlugin.value)
+    items.push({
+      title: t('edit'),
+      prependIcon: 'mdi-pencil',
+      onClick: async () => {
+        editing.value = true
+      }
+    })
+  if (canDelete.value)
+    items.push({
       title: t('content.delete'),
       prependIcon: 'mdi-delete',
       color: ThemeColor.Warning,
       onClick: deletePoll
-    }
-  ]
+    })
+  return items
 })
 
 const buttons = computed(() => {
@@ -217,6 +230,11 @@ const erPreliminary = computed(() => poll.value?.state === PollState.Upcoming)
             </p>
           </div>
           <DropdownMenu :items="menuItems" />
+          <DefaultDialog v-model="editing" :title="$t('poll.edit')">
+            <template v-slot="{ close }">
+              <EditPollForm :poll="poll" @done="close" />
+            </template>
+          </DefaultDialog>
         </header>
         <div v-if="poll.body" v-html="poll.body"></div>
         <v-alert
