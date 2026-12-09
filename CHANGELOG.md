@@ -11,8 +11,9 @@ Version 1.9 is skipped, to keep frontend and backend versions in sync.
 - Removed users: Anonymised users are shown as "Removed user (id)" in proposals, posts, speaker lists and user lists, with a removed user icon on their avatar. Mentions of removed users show the same label
 - Speaker handling: Adding a speaker by name shows users who can't be added as disabled, with the reason (already in queue, speaking or not allowed to speak). Users who may speak only through a speaker role in the room can now be added by name. [#163](https://github.com/VoteIT/voteit_frontend/issues/163)
 - Editing proposals: When an edit changes the author, but other content refers to the proposal's id, the dialog says that the proposal keeps its id
-- Bugfix: Proposals posted as a group no longer show "(null)" in "Posted by" for users without a userid
-- Bugfix: The user list shows "Unknown user (id)" instead of a blank name for users without a name
+- Editing polls: Moderators can edit private and upcoming polls from the poll menu: proposals, title, proposal order, method settings and withheld result. The poll method can't be changed. The proposal selection says how many proposals the method takes. Closes [#171](https://github.com/VoteIT/voteit_frontend/issues/171)
+- Tags: `#tags` are coloured everywhere, including minutes and documents. Fixes [#160](https://github.com/VoteIT/voteit_frontend/issues/160)
+- Connection: The client no longer reconnects every few seconds forever when the server drops the connection right after connecting. Electoral registers that fail to load are retried with a growing delay instead of on every update. [#116](https://github.com/VoteIT/voteit_frontend/issues/116)
 
 ## 1.8.0 (2026-11-26)
 
