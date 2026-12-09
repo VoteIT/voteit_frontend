@@ -62,6 +62,32 @@ watchEffect(() => {
 *
   box-sizing: border-box
 
+// Mimics <v-chip size="x-small" variant="flat"> as rendered by Tag.vue. Global, since mentions show up in any
+// rendered HTML, not only Richtext.
+// "body" outweighs quill-mention's own .mention rule, which may load later.
+body .mention
+  display: inline-flex
+  align-items: center
+  vertical-align: middle
+  width: auto
+  height: 20px
+  padding: 0 8px
+  margin-right: 0
+  border-radius: 9999px
+  background-color: rgba(var(--v-theme-primary), .3)
+  font-size: .625rem
+  line-height: 1
+  white-space: nowrap
+  print-color-adjust: exact
+  > span
+    margin: 0
+  &[data-denotation-char="#"]
+    color: #000
+
+// Set by useTags on containers where a tag click does something
+.tags-clickable .mention[data-denotation-char="#"]
+  cursor: pointer
+
 // Mention of a removed user, see REMOVED_MENTION in the backend's voteit/core/anonymise.py.
 // Also hides what the editor renders inside it. The label is set in utils/locales.ts.
 .mention[data-value=":removed:"]
