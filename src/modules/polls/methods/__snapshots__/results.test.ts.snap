@@ -5,7 +5,7 @@ exports[`ApprovalResult component 1`] = `
   <div data-v-776ee898="" class="my-4">
     <div data-v-776ee898="" class="v-sheet v-theme--light elevation-4 v-sheet--rounded proposal">
       <div data-v-776ee898="" class="meta d-flex ga-1">
-        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(244, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-3"><!----><span class="v-chip__underlay"></span>
+        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-3"><!----><span class="v-chip__underlay"></span>
           <!---->
           <!---->
           <div class="v-chip__content" data-no-activator="">#prop-3</div>
@@ -41,7 +41,7 @@ exports[`ApprovalResult component 1`] = `
   <div data-v-776ee898="" class="my-4">
     <div data-v-776ee898="" class="v-sheet v-theme--light elevation-4 v-sheet--rounded proposal">
       <div data-v-776ee898="" class="meta d-flex ga-1">
-        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(275, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
+        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
           <!---->
           <!---->
           <div class="v-chip__content" data-no-activator="">#prop-2</div>
@@ -77,7 +77,7 @@ exports[`ApprovalResult component 1`] = `
   <div data-v-776ee898="" class="my-4">
     <div data-v-776ee898="" class="v-sheet v-theme--light elevation-4 v-sheet--rounded proposal">
       <div data-v-776ee898="" class="meta d-flex ga-1">
-        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
+        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
           <!---->
           <!---->
           <div class="v-chip__content" data-no-activator="">#prop-1</div>
@@ -130,7 +130,7 @@ exports[`MajorityResult component 1`] = `
   <div data-v-776ee898="" class="my-4">
     <div data-v-776ee898="" class="v-sheet v-theme--light elevation-4 v-sheet--rounded proposal">
       <div data-v-776ee898="" class="meta d-flex ga-1">
-        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(275, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
+        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
           <!---->
           <!---->
           <div class="v-chip__content" data-no-activator="">#prop-2</div>
@@ -166,7 +166,7 @@ exports[`MajorityResult component 1`] = `
   <div data-v-776ee898="" class="my-4">
     <div data-v-776ee898="" class="v-sheet v-theme--light elevation-4 v-sheet--rounded proposal">
       <div data-v-776ee898="" class="meta d-flex ga-1">
-        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
+        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
           <!---->
           <!---->
           <div class="v-chip__content" data-no-activator="">#prop-1</div>
@@ -208,7 +208,7 @@ exports[`RepeatedIRVResult component 1`] = `
     <div class="v-expansion-panel">
       <div class="v-expansion-panel__shadow"></div>
       <!---->
-      <!----><button class="v-expansion-panel-title" type="button" aria-expanded="false"><span class="v-expansion-panel-title__overlay"></span>poll.result.round 1: poll.STV.elected <span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat ml-2" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
+      <!----><button class="v-expansion-panel-title" type="button" aria-expanded="false"><span class="v-expansion-panel-title__overlay"></span>poll.result.round 1: poll.STV.elected <span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat ml-2" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
         <!---->
         <!---->
         <div class="v-chip__content" data-no-activator="">#prop-1</div>
@@ -224,7 +224,7 @@ exports[`RepeatedIRVResult component 1`] = `
     <div class="v-expansion-panel">
       <div class="v-expansion-panel__shadow"></div>
       <!---->
-      <!----><button class="v-expansion-panel-title" type="button" aria-expanded="false"><span class="v-expansion-panel-title__overlay"></span>poll.result.round 2: poll.STV.elected <span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat ml-2" style="background-color: hsl(275, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
+      <!----><button class="v-expansion-panel-title" type="button" aria-expanded="false"><span class="v-expansion-panel-title__overlay"></span>poll.result.round 2: poll.STV.elected <span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat ml-2" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
         <!---->
         <!---->
         <div class="v-chip__content" data-no-activator="">#prop-2</div>
@@ -284,7 +284,7 @@ exports[`RepeatedSchulzeResult component 1`] = `
       <div data-v-858cd141="" data-v-9cc52876="" class="v-sheet v-theme--light elevation-0 v-sheet--rounded flex-grow-1">
         <div data-v-858cd141="" class="pa-4">
           <div data-v-858cd141="" class="d-flex ga-1">
-            <div data-v-858cd141="" class="flex-grow-1 mb-3"><span data-v-858cd141="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
+            <div data-v-858cd141="" class="flex-grow-1 mb-3"><span data-v-858cd141="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
               <!---->
               <!---->
               <div class="v-chip__content" data-no-activator="">#prop-1</div>
@@ -309,7 +309,7 @@ exports[`RepeatedSchulzeResult component 1`] = `
       <div data-v-858cd141="" data-v-9cc52876="" class="v-sheet v-theme--light elevation-0 v-sheet--rounded flex-grow-1">
         <div data-v-858cd141="" class="pa-4">
           <div data-v-858cd141="" class="d-flex ga-1">
-            <div data-v-858cd141="" class="flex-grow-1 mb-3"><span data-v-858cd141="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(275, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
+            <div data-v-858cd141="" class="flex-grow-1 mb-3"><span data-v-858cd141="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
               <!---->
               <!---->
               <div class="v-chip__content" data-no-activator="">#prop-2</div>
@@ -343,7 +343,7 @@ exports[`RepeatedSchulzeResult component 1`] = `
               <div data-v-858cd141="" class="v-sheet v-theme--light elevation-2 v-sheet--rounded my-6" readonly="">
                 <div data-v-858cd141="" class="pa-4">
                   <div data-v-858cd141="" class="d-flex ga-1">
-                    <div data-v-858cd141="" class="flex-grow-1 mb-3"><span data-v-858cd141="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
+                    <div data-v-858cd141="" class="flex-grow-1 mb-3"><span data-v-858cd141="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
                       <!---->
                       <!---->
                       <div class="v-chip__content" data-no-activator="">#prop-1</div>
@@ -364,7 +364,7 @@ exports[`RepeatedSchulzeResult component 1`] = `
               </div>
               <div class="v-expansion-panels v-theme--light v-expansion-panels--variant-default my-4">
                 <div class="v-expansion-panel v-expansion-panel--active">
-                  <div class="v-expansion-panel__shadow"></div><button class="v-expansion-panel-title v-expansion-panel-title--active" type="button" aria-expanded="true"><span class="v-expansion-panel-title__overlay"></span><i class="mdi-thumb-up mdi v-icon notranslate v-theme--light v-icon--size-default text-success mr-4" aria-hidden="true"></i><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
+                  <div class="v-expansion-panel__shadow"></div><button class="v-expansion-panel-title v-expansion-panel-title--active" type="button" aria-expanded="true"><span class="v-expansion-panel-title__overlay"></span><i class="mdi-thumb-up mdi v-icon notranslate v-theme--light v-icon--size-default text-success mr-4" aria-hidden="true"></i><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
                     <!---->
                     <!---->
                     <div class="v-chip__content" data-no-activator="">#prop-1</div>
@@ -376,13 +376,13 @@ exports[`RepeatedSchulzeResult component 1`] = `
                       <div class="v-expansion-panel-text__wrapper">
                         <div class="d-flex flex-column ga-8">
                           <div>
-                            <div class="mb-4 d-flex justify-space-between flex-wrap"><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
+                            <div class="mb-4 d-flex justify-space-between flex-wrap"><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" draggable="false" data-denotation-char="#" data-value="prop-1" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
                               <!---->
                               <!---->
                               <div class="v-chip__content" data-no-activator="">#prop-1</div>
                               <!---->
                               <!----></span>
-                              <!----><i class="mdi-swap-horizontal mdi v-icon notranslate v-theme--light v-icon--size-default" aria-hidden="true"></i><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" style="background-color: hsl(275, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-2" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
+                              <!----><i class="mdi-swap-horizontal mdi v-icon notranslate v-theme--light v-icon--size-default" aria-hidden="true"></i><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" draggable="false" data-denotation-char="#" data-value="prop-2" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
                               <!---->
                               <!---->
                               <div class="v-chip__content" data-no-activator="">#prop-2</div>
@@ -399,13 +399,13 @@ exports[`RepeatedSchulzeResult component 1`] = `
                             </div>
                           </div>
                           <div>
-                            <div class="mb-4 d-flex justify-space-between flex-wrap"><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
+                            <div class="mb-4 d-flex justify-space-between flex-wrap"><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" draggable="false" data-denotation-char="#" data-value="prop-1" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
                               <!---->
                               <!---->
                               <div class="v-chip__content" data-no-activator="">#prop-1</div>
                               <!---->
                               <!----></span>
-                              <!----><i class="mdi-swap-horizontal mdi v-icon notranslate v-theme--light v-icon--size-default" aria-hidden="true"></i><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" style="background-color: hsl(244, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-3" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
+                              <!----><i class="mdi-swap-horizontal mdi v-icon notranslate v-theme--light v-icon--size-default" aria-hidden="true"></i><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" draggable="false" data-denotation-char="#" data-value="prop-3" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
                               <!---->
                               <!---->
                               <div class="v-chip__content" data-no-activator="">#prop-3</div>
@@ -428,7 +428,7 @@ exports[`RepeatedSchulzeResult component 1`] = `
                   <!---->
                 </div>
                 <div class="v-expansion-panel v-expansion-panel--after-active">
-                  <div class="v-expansion-panel__shadow"></div><button class="v-expansion-panel-title" type="button" aria-expanded="false"><span class="v-expansion-panel-title__overlay"></span><i class="mdi-thumb-down mdi v-icon notranslate v-theme--light v-icon--size-default text-warning mr-4" aria-hidden="true"></i><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(275, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
+                  <div class="v-expansion-panel__shadow"></div><button class="v-expansion-panel-title" type="button" aria-expanded="false"><span class="v-expansion-panel-title__overlay"></span><i class="mdi-thumb-down mdi v-icon notranslate v-theme--light v-icon--size-default text-warning mr-4" aria-hidden="true"></i><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
                     <!---->
                     <!---->
                     <div class="v-chip__content" data-no-activator="">#prop-2</div>
@@ -443,7 +443,7 @@ exports[`RepeatedSchulzeResult component 1`] = `
                   <!---->
                 </div>
                 <div class="v-expansion-panel">
-                  <div class="v-expansion-panel__shadow"></div><button class="v-expansion-panel-title" type="button" aria-expanded="false"><span class="v-expansion-panel-title__overlay"></span><i class="mdi-thumb-down mdi v-icon notranslate v-theme--light v-icon--size-default text-warning mr-4" aria-hidden="true"></i><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(244, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-3"><!----><span class="v-chip__underlay"></span>
+                  <div class="v-expansion-panel__shadow"></div><button class="v-expansion-panel-title" type="button" aria-expanded="false"><span class="v-expansion-panel-title__overlay"></span><i class="mdi-thumb-down mdi v-icon notranslate v-theme--light v-icon--size-default text-warning mr-4" aria-hidden="true"></i><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-3"><!----><span class="v-chip__underlay"></span>
                     <!---->
                     <!---->
                     <div class="v-chip__content" data-no-activator="">#prop-3</div>
@@ -484,7 +484,7 @@ exports[`STVResult component 1`] = `
       <div data-v-858cd141="" class="v-sheet v-theme--light elevation-0 v-sheet--rounded flex-grow-1">
         <div data-v-858cd141="" class="pa-4">
           <div data-v-858cd141="" class="d-flex ga-1">
-            <div data-v-858cd141="" class="flex-grow-1 mb-3"><span data-v-858cd141="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
+            <div data-v-858cd141="" class="flex-grow-1 mb-3"><span data-v-858cd141="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
               <!---->
               <!---->
               <div class="v-chip__content" data-no-activator="">#prop-1</div>
@@ -509,7 +509,7 @@ exports[`STVResult component 1`] = `
       <div data-v-858cd141="" class="v-sheet v-theme--light elevation-0 v-sheet--rounded flex-grow-1">
         <div data-v-858cd141="" class="pa-4">
           <div data-v-858cd141="" class="d-flex ga-1">
-            <div data-v-858cd141="" class="flex-grow-1 mb-3"><span data-v-858cd141="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(275, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
+            <div data-v-858cd141="" class="flex-grow-1 mb-3"><span data-v-858cd141="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
               <!---->
               <!---->
               <div class="v-chip__content" data-no-activator="">#prop-2</div>
@@ -573,7 +573,7 @@ exports[`STVResult component 1`] = `
       <div class="v-expansion-panel__shadow"></div>
       <!---->
       <!----><button class="v-expansion-panel-title v-expansion-panel-title--active" type="button" aria-expanded="true"><span class="v-expansion-panel-title__overlay"></span>
-        <div class="text-truncate">poll.result.round 1: poll.STV.elected <span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat mx-1" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
+        <div class="text-truncate">poll.result.round 1: poll.STV.elected <span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat mx-1" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
           <!---->
           <!---->
           <div class="v-chip__content" data-no-activator="">#prop-1</div>
@@ -591,7 +591,7 @@ exports[`STVResult component 1`] = `
                 <!---->
                 <div class="v-list-item__content" data-no-activator="">
                   <!---->
-                  <!----><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat mr-2" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
+                  <!----><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat mr-2" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
                   <!---->
                   <!---->
                   <div class="v-chip__content" data-no-activator="">#prop-1</div>
@@ -608,7 +608,7 @@ exports[`STVResult component 1`] = `
                 <!---->
                 <div class="v-list-item__content" data-no-activator="">
                   <!---->
-                  <!----><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat mr-2" style="background-color: hsl(275, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
+                  <!----><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat mr-2" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
                   <!---->
                   <!---->
                   <div class="v-chip__content" data-no-activator="">#prop-2</div>
@@ -623,7 +623,7 @@ exports[`STVResult component 1`] = `
                 <!---->
                 <div class="v-list-item__content" data-no-activator="">
                   <!---->
-                  <!----><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat mr-2" style="background-color: hsl(244, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-3"><!----><span class="v-chip__underlay"></span>
+                  <!----><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat mr-2" draggable="false" data-denotation-char="#" data-value="prop-3"><!----><span class="v-chip__underlay"></span>
                   <!---->
                   <!---->
                   <div class="v-chip__content" data-no-activator="">#prop-3</div>
@@ -641,7 +641,7 @@ exports[`STVResult component 1`] = `
       <div class="v-expansion-panel__shadow"></div>
       <!---->
       <!----><button class="v-expansion-panel-title" type="button" aria-expanded="false"><span class="v-expansion-panel-title__overlay"></span>
-        <div class="text-truncate">poll.result.round 2: poll.STV.elected <span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat mx-1" style="background-color: hsl(275, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
+        <div class="text-truncate">poll.result.round 2: poll.STV.elected <span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat mx-1" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
           <!---->
           <!---->
           <div class="v-chip__content" data-no-activator="">#prop-2</div>
@@ -666,7 +666,7 @@ exports[`SchulzeResult component 1`] = `
   <div data-v-858cd141="" class="v-sheet v-theme--light elevation-2 v-sheet--rounded my-6" readonly="">
     <div data-v-858cd141="" class="pa-4">
       <div data-v-858cd141="" class="d-flex ga-1">
-        <div data-v-858cd141="" class="flex-grow-1 mb-3"><span data-v-858cd141="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
+        <div data-v-858cd141="" class="flex-grow-1 mb-3"><span data-v-858cd141="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
           <!---->
           <!---->
           <div class="v-chip__content" data-no-activator="">#prop-1</div>
@@ -687,7 +687,7 @@ exports[`SchulzeResult component 1`] = `
   </div>
   <div class="v-expansion-panels v-theme--light v-expansion-panels--variant-default my-4">
     <div class="v-expansion-panel v-expansion-panel--active">
-      <div class="v-expansion-panel__shadow"></div><button class="v-expansion-panel-title v-expansion-panel-title--active" type="button" aria-expanded="true"><span class="v-expansion-panel-title__overlay"></span><i class="mdi-thumb-up mdi v-icon notranslate v-theme--light v-icon--size-default text-success mr-4" aria-hidden="true"></i><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
+      <div class="v-expansion-panel__shadow"></div><button class="v-expansion-panel-title v-expansion-panel-title--active" type="button" aria-expanded="true"><span class="v-expansion-panel-title__overlay"></span><i class="mdi-thumb-up mdi v-icon notranslate v-theme--light v-icon--size-default text-success mr-4" aria-hidden="true"></i><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
         <!---->
         <!---->
         <div class="v-chip__content" data-no-activator="">#prop-1</div>
@@ -699,13 +699,13 @@ exports[`SchulzeResult component 1`] = `
           <div class="v-expansion-panel-text__wrapper">
             <div class="d-flex flex-column ga-8">
               <div>
-                <div class="mb-4 d-flex justify-space-between flex-wrap"><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
+                <div class="mb-4 d-flex justify-space-between flex-wrap"><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" draggable="false" data-denotation-char="#" data-value="prop-1" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
                   <!---->
                   <!---->
                   <div class="v-chip__content" data-no-activator="">#prop-1</div>
                   <!---->
                   <!----></span>
-                  <!----><i class="mdi-swap-horizontal mdi v-icon notranslate v-theme--light v-icon--size-default" aria-hidden="true"></i><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" style="background-color: hsl(275, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-2" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
+                  <!----><i class="mdi-swap-horizontal mdi v-icon notranslate v-theme--light v-icon--size-default" aria-hidden="true"></i><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" draggable="false" data-denotation-char="#" data-value="prop-2" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
                   <!---->
                   <!---->
                   <div class="v-chip__content" data-no-activator="">#prop-2</div>
@@ -722,13 +722,13 @@ exports[`SchulzeResult component 1`] = `
                 </div>
               </div>
               <div>
-                <div class="mb-4 d-flex justify-space-between flex-wrap"><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
+                <div class="mb-4 d-flex justify-space-between flex-wrap"><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" draggable="false" data-denotation-char="#" data-value="prop-1" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
                   <!---->
                   <!---->
                   <div class="v-chip__content" data-no-activator="">#prop-1</div>
                   <!---->
                   <!----></span>
-                  <!----><i class="mdi-swap-horizontal mdi v-icon notranslate v-theme--light v-icon--size-default" aria-hidden="true"></i><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" style="background-color: hsl(244, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-3" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
+                  <!----><i class="mdi-swap-horizontal mdi v-icon notranslate v-theme--light v-icon--size-default" aria-hidden="true"></i><span tabindex="0" class="v-chip v-chip--link v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat cursor-pointer" draggable="false" data-denotation-char="#" data-value="prop-3" aria-haspopup="dialog"><span class="v-chip__overlay"></span><span class="v-chip__underlay"></span>
                   <!---->
                   <!---->
                   <div class="v-chip__content" data-no-activator="">#prop-3</div>
@@ -751,7 +751,7 @@ exports[`SchulzeResult component 1`] = `
       <!---->
     </div>
     <div class="v-expansion-panel v-expansion-panel--after-active">
-      <div class="v-expansion-panel__shadow"></div><button class="v-expansion-panel-title" type="button" aria-expanded="false"><span class="v-expansion-panel-title__overlay"></span><i class="mdi-thumb-down mdi v-icon notranslate v-theme--light v-icon--size-default text-warning mr-4" aria-hidden="true"></i><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(275, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
+      <div class="v-expansion-panel__shadow"></div><button class="v-expansion-panel-title" type="button" aria-expanded="false"><span class="v-expansion-panel-title__overlay"></span><i class="mdi-thumb-down mdi v-icon notranslate v-theme--light v-icon--size-default text-warning mr-4" aria-hidden="true"></i><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
         <!---->
         <!---->
         <div class="v-chip__content" data-no-activator="">#prop-2</div>
@@ -766,7 +766,7 @@ exports[`SchulzeResult component 1`] = `
       <!---->
     </div>
     <div class="v-expansion-panel">
-      <div class="v-expansion-panel__shadow"></div><button class="v-expansion-panel-title" type="button" aria-expanded="false"><span class="v-expansion-panel-title__overlay"></span><i class="mdi-thumb-down mdi v-icon notranslate v-theme--light v-icon--size-default text-warning mr-4" aria-hidden="true"></i><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(244, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-3"><!----><span class="v-chip__underlay"></span>
+      <div class="v-expansion-panel__shadow"></div><button class="v-expansion-panel-title" type="button" aria-expanded="false"><span class="v-expansion-panel-title__overlay"></span><i class="mdi-thumb-down mdi v-icon notranslate v-theme--light v-icon--size-default text-warning mr-4" aria-hidden="true"></i><span class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-3"><!----><span class="v-chip__underlay"></span>
         <!---->
         <!---->
         <div class="v-chip__content" data-no-activator="">#prop-3</div>
@@ -789,7 +789,7 @@ exports[`SimpleResult component 1`] = `
   <div data-v-776ee898="" class="my-4">
     <div data-v-776ee898="" class="v-sheet v-theme--light elevation-4 v-sheet--rounded proposal">
       <div data-v-776ee898="" class="meta d-flex ga-1">
-        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(306, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
+        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-1"><!----><span class="v-chip__underlay"></span>
           <!---->
           <!---->
           <div class="v-chip__content" data-no-activator="">#prop-1</div>
@@ -831,7 +831,7 @@ exports[`SimpleResult component 1`] = `
   <div data-v-776ee898="" class="my-4">
     <div data-v-776ee898="" class="v-sheet v-theme--light elevation-4 v-sheet--rounded proposal">
       <div data-v-776ee898="" class="meta d-flex ga-1">
-        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(275, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
+        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-2"><!----><span class="v-chip__underlay"></span>
           <!---->
           <!---->
           <div class="v-chip__content" data-no-activator="">#prop-2</div>
@@ -873,7 +873,7 @@ exports[`SimpleResult component 1`] = `
   <div data-v-776ee898="" class="my-4">
     <div data-v-776ee898="" class="v-sheet v-theme--light elevation-4 v-sheet--rounded proposal">
       <div data-v-776ee898="" class="meta d-flex ga-1">
-        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" style="background-color: hsl(244, 40%, 80%); color: #000; caret-color: #000;" draggable="false" data-denotation-char="#" data-value="prop-3"><!----><span class="v-chip__underlay"></span>
+        <div data-v-776ee898="" class="flex-grow-1"><span data-v-776ee898="" class="content-type">proposal.proposal</span><span data-v-776ee898="" class="v-chip v-theme--light v-chip--density-default v-chip--size-x-small v-chip--variant-flat" draggable="false" data-denotation-char="#" data-value="prop-3"><!----><span class="v-chip__underlay"></span>
           <!---->
           <!---->
           <div class="v-chip__content" data-no-activator="">#prop-3</div>

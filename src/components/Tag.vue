@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, inject } from 'vue'
 
-import stringToHSL from '@/utils/stringToHSL'
 import { TagClickHandlerKey } from '@/modules/meetings/useTags'
 
 const clickHandler = inject(TagClickHandlerKey, undefined)
@@ -20,7 +19,7 @@ const chipProps = computed(() => {
 
   return {
     closable: props.closer,
-    color: stringToHSL(props.name),
+    // Colour comes from modules/meetings/tagColors.ts, matched on these two
     'data-denotation-char': '#',
     'data-value': props.name,
     size: 'x-small',

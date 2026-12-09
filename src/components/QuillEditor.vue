@@ -176,7 +176,6 @@ onMounted(() => {
       return console.error(
         'Quill text-change event triggered, but editor is not available'
       )
-    refreshTagColors() // Newly typed #tags trigger no Vue update
     model.value = editor.root.innerHTML.replaceAll(/&nbsp;/g, ' ') // Replace all non-beaking spaces - they often show up by accident
   })
   if (props.autofocus) focus()
@@ -199,7 +198,7 @@ function setText(value: string = '') {
   editor.root.innerHTML = value
 }
 
-const { refreshTagColors } = useTags(editorElement)
+useTags(editorElement)
 
 defineExpose({
   focus,

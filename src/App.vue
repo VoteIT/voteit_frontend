@@ -81,8 +81,20 @@ body .mention
   print-color-adjust: exact
   > span
     margin: 0
-  &[data-denotation-char="#"]
-    color: #000
+
+// #tags: Tag.vue chips and mentions alike. --tag-hue is set per tag by modules/meetings/tagColors.ts
+// Two attribute selectors outweigh Vuetify's .v-chip--variant-flat colours.
+[data-denotation-char="#"][data-value]
+  // Without --tag-hue, --tag-bg is invalid and the grey fallback below is used instead
+  --tag-bg: hsl(var(--tag-hue), 40%, 80%)
+  background-color: var(--tag-bg, hsl(0, 0%, 80%))
+  color: #000
+  // OKLCH gives every hue the same perceived lightness. With var() the browser can't drop an unknown colour
+  // function at parse time, so a plain second declaration would not fall back to HSL - hence @supports.
+  @supports (color: oklch(0 0 0))
+    --tag-bg: oklch(.85 .06 var(--tag-hue))
+  // Tag.vue chips aren't .mention
+  print-color-adjust: exact
 
 // Set by useTags on containers where a tag click does something
 .tags-clickable .mention[data-denotation-char="#"]

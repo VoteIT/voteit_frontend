@@ -3,8 +3,9 @@ function hasher(acc: number, chr: string): number {
   return ((acc << 5) - acc + chr.charCodeAt(0)) | 0
 }
 
-export default function stringToHSL(text: string): string {
+/** A stable hue (0-359) for a string, e.g. to give each tag its own colour. */
+export default function stringToHue(text: string): number {
   // '-' adds an extra iteration. Similar tags ending in -1, -2, etc makes hash results too close.
   const hash = [...text, '-'].reduce(hasher, 0)
-  return `hsl(${Math.abs(hash) % 360}, 40%, 80%)`
+  return Math.abs(hash) % 360
 }

@@ -1,25 +1,13 @@
 import { imap } from 'itertools'
-import { inject, InjectionKey, onMounted, onUpdated, Ref, watch } from 'vue'
+import { inject, InjectionKey, onMounted, Ref, watch } from 'vue'
 
 import { tagify } from '@/utils'
-import stringToHSL from '@/utils/stringToHSL'
-import DefaultMap from '@/utils/DefaultMap'
-
-// Automatic FIFO-cache, keep 30
-const cache = new DefaultMap<string, string>(stringToHSL, 30)
 const domParser = new DOMParser()
 
 export const TagsKey: InjectionKey<Ref<Set<string>>> = Symbol('tags')
 export const TagClickHandlerKey = Symbol('tagClickHandler') as InjectionKey<
   ((tag: string) => void) | undefined
 >
-
-function setTagColors(container: HTMLElement) {
-  for (const tagElem of container.querySelectorAll<HTMLElement>(
-    '.mention[data-denotation-char="#"]'
-  ))
-    tagElem.style.backgroundColor = cache.get(tagElem.dataset.value ?? '')
-}
 
 export function getHTMLTags(html: string) {
   const tagElems = domParser
@@ -52,21 +40,10 @@ export default function useTags(el?: Ref<HTMLElement | null>) {
     }
 
     onMounted(() => {
-      if (!el.value) return
-      attach(el.value)
-      setTagColors(el.value)
-    })
-    onUpdated(() => {
-      if (el.value) setTagColors(el.value)
+      if (el.value) attach(el.value)
     })
     watch(el, (elem) => {
       if (elem) attach(elem)
     })
-  }
-
-  return {
-    refreshTagColors() {
-      if (el?.value) setTagColors(el.value)
-    }
   }
 }

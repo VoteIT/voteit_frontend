@@ -36,11 +36,14 @@ import './modules/tokenAPI'
 import './modules/exportImport/index.js'
 
 import { startAppLoad } from './loader'
+import { startTagColors } from './modules/meetings/tagColors'
 
 const app = createApp(App).use(i18n).use(pinia).use(vuetify)
 
 // Start the boot fetches now that pinia is installed. The guards await them,
 // so nothing is loaded or mounted until they're through.
 startAppLoad()
+// Colours #tags in all rendered HTML, wherever it's shown
+startTagColors()
 
 app.use(router).mount('#app')
