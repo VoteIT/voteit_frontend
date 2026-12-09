@@ -1386,7 +1386,10 @@
       "open": "Open"
     },
     "cantChangeSystem": "You don't have permission to change this speaker system",
-    "hasActiveSpeaker": "This speaker system has an active speaker"
+    "hasActiveSpeaker": "This speaker system has an active speaker",
+    "userInQueue": "Already in speaker queue",
+    "userIsSpeaking": "Speaking now",
+    "userNotSpeaker": "Not allowed to speak in this room"
   },
   "system": {
     "reloadLater": "Just let me ...",

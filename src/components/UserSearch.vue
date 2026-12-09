@@ -13,6 +13,10 @@ interface Props {
   buttonIcon?: string
   buttonText?: string
   filter?(user: IUser): boolean
+  /**
+   * Returning a reason shows the user as disabled, with the reason as subtitle.
+   */
+  disabledReason?(user: IUser): string | undefined
   hint?: string
   instant?: boolean
   label?: string
@@ -26,16 +30,24 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const emit = defineEmits(['submit'])
 
-type FullNameUser = IUser & { fullName: string }
-function annotateFullName(user: IUser) {
+type AnnotatedUser = IUser & {
+  disabledReason?: string
+  fullName: string
+}
+function annotate(user: IUser): AnnotatedUser {
   return {
     ...user,
+    disabledReason: props.disabledReason?.(user),
     fullName: getFullName(user)
   }
 }
 
+function getItemProps(user: AnnotatedUser) {
+  return { disabled: !!user.disabledReason }
+}
+
 const query = shallowRef('')
-const results = shallowRef<FullNameUser[]>([])
+const results = shallowRef<AnnotatedUser[]>([])
 const selected = shallowRef<number | null>(null)
 
 async function search() {
@@ -49,7 +61,7 @@ async function search() {
       search: query.value
     })
     results.value = (props.filter ? data.filter(props.filter) : data).map(
-      annotateFullName
+      annotate
     )
   } catch (e) {
     // Typeahead: a dialog per keystroke would be worse than no results
@@ -108,11 +120,12 @@ if (props.instant) watch(selected, submit)
         v-model:search="query"
         :label="label"
         :items="results"
+        :item-props="getItemProps"
       >
         <template #item="{ item, props }">
           <v-list-item
             link
-            :subtitle="item.raw.userid || undefined"
+            :subtitle="item.raw.disabledReason || item.raw.userid || undefined"
             v-bind="props"
           >
             <template #prepend>

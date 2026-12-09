@@ -1386,7 +1386,10 @@
       "open": "Åben | Åbne"
     },
     "cantChangeSystem": "Du har ikke ret til at ændre dette talersystem",
-    "hasActiveSpeaker": "Dette talersystem har en aktiv taler"
+    "hasActiveSpeaker": "Dette talersystem har en aktiv taler",
+    "userInQueue": "Står allerede på talerlisten",
+    "userIsSpeaking": "Taler nu",
+    "userNotSpeaker": "Må ikke tale i dette rum"
   },
   "system": {
     "reloadLater": "Jeg skal lige ...",

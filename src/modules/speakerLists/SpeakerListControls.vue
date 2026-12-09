@@ -67,16 +67,18 @@ function checkUserInQueue(user: number) {
 }
 
 // For user search
-const userSearchParams = computed(() => {
-  return {
-    meeting: meetingId.value,
-    any_roles: speakerSystem.value?.meeting_roles_to_speaker.join(',')
-  }
-})
-// Filter on users that are speakers but not already in queue or speaking
-function userSearchFilter({ pk }: IUser): boolean {
-  if (!speakerQueue.value || !speakerSystem.value) return false
-  return !checkUserInQueue(pk)
+const userSearchParams = computed(() => ({ meeting: meetingId.value }))
+/**
+ * Users that can't be added are shown disabled, with the reason why
+ */
+function userDisabledReason({ pk }: IUser): string | undefined {
+  if (currentSpeaker.value?.user === pk) return t('speaker.userIsSpeaking')
+  if (checkUserInQueue(pk)) return t('speaker.userInQueue')
+  if (
+    !speakerSystem.value ||
+    !speakerRules.isSystemSpeaker(speakerSystem.value, pk)
+  )
+    return t('speaker.userNotSpeaker')
 }
 
 function isSelf(userId: number) {
@@ -132,7 +134,7 @@ onKeyStroke(
     <div class="d-flex no-keynav" v-if="canManageSystem">
       <UserSearch
         :label="$t('speaker.addByName')"
-        :filter="userSearchFilter"
+        :disabled-reason="userDisabledReason"
         @submit="handle.add($event)"
         :params="userSearchParams"
         instant
