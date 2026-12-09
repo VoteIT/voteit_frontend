@@ -1,12 +1,9 @@
 <script setup lang="ts" generic="Settings">
 import { shallowReactive, shallowRef } from 'vue'
-import { useI18n } from 'vue-i18n'
-
-import useRules from '@/composables/useRules'
-import useProposalOrdering from '../proposals/useProposalOrdering'
 
 import { Poll } from './types'
 import { PollPlugin } from './registry'
+import PollFormFields from './PollFormFields.vue'
 
 const props = defineProps<{
   allowStart: boolean
@@ -17,10 +14,6 @@ const props = defineProps<{
   startOnly?: boolean
   title: string
 }>()
-
-const { t } = useI18n()
-const { maxLength, required } = useRules(t)
-const { proposalOrderingOptions } = useProposalOrdering(t)
 
 const poll = shallowReactive({
   p_ord: 'c' as Poll['p_ord'],
@@ -44,26 +37,13 @@ async function createPoll(start = false) {
 
 <template>
   <v-form @submit.prevent v-slot="{ isValid }" validate-on="input eager">
-    <v-text-field
-      :label="$t('title')"
-      :rules="[maxLength(70), required]"
-      v-model="poll.title"
-    />
-    <v-select
-      :items="proposalOrderingOptions"
-      :label="$t('proposal.ordering')"
-      :rules="[required]"
-      v-model="poll.p_ord"
-    />
-    <component
-      v-if="pollMethod.settingsComponent"
-      :is="pollMethod.settingsComponent"
+    <PollFormFields
+      :poll-method="pollMethod"
       :proposals="proposals"
-      v-model="poll.settings"
-    />
-    <v-checkbox
-      :label="$t('poll.result.withhold')"
-      v-model="poll.withheld_result"
+      v-model:p-ord="poll.p_ord"
+      v-model:settings="poll.settings"
+      v-model:title="poll.title"
+      v-model:withheld-result="poll.withheld_result"
     />
     <div class="d-flex justify-end ga-1">
       <v-btn
