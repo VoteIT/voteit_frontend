@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import { computed, ref, watch } from 'vue'
+import { computed, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { vElementHover } from '@vueuse/components'
 import { useOnline } from '@vueuse/core'
@@ -16,9 +16,9 @@ const isOnline = useOnline()
 
 const { isAuthenticated } = storeToRefs(useAuthStore())
 
-const reconnectTime = ref(1)
-const reconnectTries = ref(1)
-const connectionFailed = ref(false)
+const reconnectTime = shallowRef(1)
+const reconnectTries = shallowRef(1)
+const connectionFailed = shallowRef(false)
 
 let reconnectIntervalId: ReturnType<typeof setInterval>
 
@@ -84,8 +84,8 @@ const visible = computed(
     !isOnline.value ||
     (isAuthenticated.value && socketState.value !== WebSocket.OPEN)
 )
-const dismissed = ref(false)
-const canHover = ref(false)
+const dismissed = shallowRef(false)
+const canHover = shallowRef(false)
 function onHover() {
   if (canHover.value) dismissed.value = false
 }
