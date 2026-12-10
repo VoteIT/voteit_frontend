@@ -24,6 +24,11 @@ interface Props {
    */
   disabledReason?(user: IUser): string | undefined
   hint?: string
+  /**
+   * Awaited before results are shown, e.g. to fetch what disabledReason needs.
+   * The signal aborts when a newer search replaces this one.
+   */
+  prepare?(users: IUser[], signal: AbortSignal): Promise<unknown>
   instant?: boolean
   label?: string
   params?: object
@@ -76,10 +81,15 @@ async function search() {
       { ...props.params, search: query.value },
       { signal }
     )
+    const users = props.filter ? data.filter(props.filter) : data
+    try {
+      await props.prepare?.(users, signal)
+    } catch (e) {
+      // Still show what was found, even if it can't be annotated correctly
+      if (!signal.aborted) console.warn(e)
+    }
     if (signal.aborted) return
-    results.value = (props.filter ? data.filter(props.filter) : data).map(
-      annotate
-    )
+    results.value = users.map(annotate)
   } catch (e) {
     if (signal.aborted) return
     // Typeahead: a dialog per keystroke would be worse than no results

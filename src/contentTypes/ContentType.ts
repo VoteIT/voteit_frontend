@@ -190,7 +190,7 @@ export default class ContentType<
     return data
   }
 
-  public async fetchRoles(pk: number, users?: number[]) {
+  public async fetchRoles(pk: number, users?: number[], signal?: AbortSignal) {
     const { setUser } = useUserDetails()
     const { set } = this.useContextRoles()
     const query = {
@@ -198,7 +198,7 @@ export default class ContentType<
       // The backend's "in" filters take one comma-separated value
       user_id_in: users?.join(',')
     }
-    const data = await this.rolesApi.list(query)
+    const data = await this.rolesApi.list(query, { signal })
     for (const { user, assigned } of data) {
       set(pk, user.pk, assigned)
       setUser(user)

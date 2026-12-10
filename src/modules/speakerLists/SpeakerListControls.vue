@@ -12,9 +12,11 @@ import UserSearch from '@/components/UserSearch.vue'
 import useErrorHandler from '@/composables/useErrorHandler'
 
 import useAuthStore from '../auth/useAuthStore'
+import { meetingType } from '../meetings/contentTypes'
 import useMeetingId from '../meetings/useMeetingId'
 import { IUser } from '../organisations/types'
 
+import { speakerSystemType } from './contentTypes'
 import useSpeakerList from './useSpeakerList'
 import * as speakerRules from './rules'
 import SpeakerEntry from './SpeakerEntry.vue'
@@ -68,6 +70,46 @@ function checkUserInQueue(user: number) {
 
 // For user search
 const userSearchParams = computed(() => ({ meeting: meetingId.value }))
+/**
+ * Users whose roles we have fetched, per "<contentType>/<pk>". Once fetched,
+ * live role changes keep them up to date, and the store can't tell us this:
+ * a user without roles has no entry at all.
+ */
+const fetchedRoleUsers = new Map<string, Set<number>>()
+async function fetchMissingRoles(
+  key: string,
+  users: number[],
+  fetch: (users: number[]) => Promise<void>
+) {
+  let fetched = fetchedRoleUsers.get(key)
+  if (!fetched) {
+    // Our own roles always come with the channels
+    fetched = new Set(authStore.user ? [authStore.user.pk] : [])
+    fetchedRoleUsers.set(key, fetched)
+  }
+  const missing = users.filter((user) => !fetched.has(user))
+  if (!missing.length) return
+  await fetch(missing)
+  for (const user of missing) fetched.add(user)
+}
+/**
+ * We only get our own roles from the channels, so fetch the roles that decide
+ * whether the found users may speak.
+ */
+async function fetchSpeakerRoles(users: IUser[], signal: AbortSignal) {
+  const system = speakerSystem.value
+  if (!system) return
+  const pks = users.map((user) => user.pk)
+  await Promise.all([
+    fetchMissingRoles(`speaker_system/${system.pk}`, pks, (missing) =>
+      speakerSystemType.fetchRoles(system.pk, missing, signal)
+    ),
+    system.meeting_roles_to_speaker.length &&
+      fetchMissingRoles(`meeting/${system.meeting}`, pks, (missing) =>
+        meetingType.fetchRoles(system.meeting, missing, signal)
+      )
+  ])
+}
 /**
  * Users that can't be added are shown disabled, with the reason why
  */
@@ -135,6 +177,7 @@ onKeyStroke(
       <UserSearch
         :label="$t('speaker.addByName')"
         :disabled-reason="userDisabledReason"
+        :prepare="fetchSpeakerRoles"
         @submit="handle.add($event)"
         :params="userSearchParams"
         instant
