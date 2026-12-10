@@ -103,7 +103,6 @@ if (props.instant) watch(selected, submit)
 <template>
   <div>
     <v-form
-      v-bind="props"
       class="user-search d-flex"
       :class="{ instant }"
       @submit.prevent="submit"
