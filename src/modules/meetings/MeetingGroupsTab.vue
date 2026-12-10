@@ -27,7 +27,8 @@ import {
   GroupDeleteBlockers,
   GroupDeleteInfo,
   MeetingGroup,
-  MeetingGroupColumn
+  MeetingGroupColumn,
+  MeetingState
 } from './types'
 import {
   describeBlockers,
@@ -261,8 +262,15 @@ async function toggleGroupProp(group: MeetingGroup, prop: GroupBoolean) {
   await handled(() => meetingGroupType.api.patch(group.pk, patchData), prop)
 }
 
-// Multi delete
+// Multi delete, only allowed in upcoming meetings
+const canBulkDelete = computed(
+  () => canChangeMeeting.value && meeting.value?.state === MeetingState.Upcoming
+)
 const selected = shallowRef<number[]>([])
+
+watch(canBulkDelete, (value) => {
+  if (!value) selected.value = []
+})
 
 // Clear stale selections when a group is deleted individually
 watch(meetingGroups, (groups) => {
@@ -271,22 +279,21 @@ watch(meetingGroups, (groups) => {
 })
 
 const deleteSelected = handler(async () => {
-  const { skipped } = await meetingGroupType.api.listAction<BulkDeleteGroupsResult>(
-    'bulk-delete',
-    {
-      meeting: meetingId.value,
-      pks: selected.value
-    }
-  )
+  const { skipped } =
+    await meetingGroupType.api.listAction<BulkDeleteGroupsResult>(
+      'bulk-delete',
+      {
+        meeting: meetingId.value,
+        pks: selected.value
+      }
+    )
   // Keep skipped groups selected, so they can be dealt with
   selected.value = skipped.map((g) => g.pk)
   if (skipped.length)
     await dialogAlert(
       [
         t('meeting.groups.deleteSelectedSkipped', skipped.length),
-        ...skipped.map(
-          (g) => `${g.title}: ${describeBlockers(t, g.blocked)}`
-        )
+        ...skipped.map((g) => `${g.title}: ${describeBlockers(t, g.blocked)}`)
       ].join('\n')
     )
 }, 'pks')
@@ -445,7 +452,7 @@ const deleteSelected = handler(async () => {
       :sort-by="[{ key: 'title' }]"
       :items-per-page="ITEMS_PER_PAGE"
       item-value="pk"
-      :show-select="canChangeMeeting"
+      :show-select="canBulkDelete"
       search=" "
       :row-props="
         ({ item }) => ({
@@ -598,7 +605,7 @@ const deleteSelected = handler(async () => {
       </template>
     </v-data-table>
     <v-expand-transition>
-      <div v-if="selected.length">
+      <div v-if="canBulkDelete && selected.length">
         <v-sheet
           :border="true"
           class="mt-3 pa-4 d-flex flex-column ga-2"
@@ -609,10 +616,7 @@ const deleteSelected = handler(async () => {
             <QueryDialog
               color="warning"
               :text="
-                $t(
-                  'meeting.groups.deleteSelectedConfirm',
-                  selected.length
-                )
+                $t('meeting.groups.deleteSelectedConfirm', selected.length)
               "
               :confirm="deleteSelected"
             >
