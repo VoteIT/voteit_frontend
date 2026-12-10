@@ -297,7 +297,13 @@
     "weight": "Vægt",
     "weightedVoterCount": "Ingen stemmeberettigede | Én stemmeberettiget ({total} stemmer) | {count} stemmeberettigede ({total} stemmer)",
     "inCurrent": "Blandt de nuværende stemmeberettigede",
-    "inCurrentDescriptionGroup": "Antal medlemmer, der er blandt mødets nuværende stemmeberettigede. Samme deltager kan tælles med i flere grupper."
+    "inCurrentDescriptionGroup": "Antal medlemmer, der er blandt mødets nuværende stemmeberettigede. Samme deltager kan tælles med i flere grupper.",
+    "added": "Tilføjet",
+    "removed": "Fjernet",
+    "changedWeight": "Ændret vægt",
+    "compare": "Sammenlign opgørelser af stemmeberettigede",
+    "compareMenu": "Sammenlign",
+    "identical": "Opgørelserne har de samme stemmeberettigede med samme vægt."
   },
   "erMethods": {
     "auto_always": {

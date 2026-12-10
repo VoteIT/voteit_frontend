@@ -33,3 +33,31 @@ export function* iterErAttributes(method: ErMethod, t: ComposerTranslation) {
       text: t('electoralRegister.triggerWhenever')
     }
 }
+
+export interface RegisterDiff {
+  added: { user: number; weight: number }[]
+  removed: { user: number; weight: number }[]
+  changed: { user: number; from: number; to: number }[]
+}
+
+/**
+ * What changed going from one register to another.
+ */
+export function diffRegisters(
+  from: Pick<ElectoralRegister, 'weights'>,
+  to: Pick<ElectoralRegister, 'weights'>
+): RegisterDiff {
+  const fromWeights = new Map(from.weights.map((w) => [w.user, w.weight]))
+  const toWeights = new Map(to.weights.map((w) => [w.user, w.weight]))
+  const diff: RegisterDiff = { added: [], removed: [], changed: [] }
+  for (const [user, weight] of toWeights) {
+    const previous = fromWeights.get(user)
+    if (previous === undefined) diff.added.push({ user, weight })
+    else if (previous !== weight)
+      diff.changed.push({ user, from: previous, to: weight })
+  }
+  for (const [user, weight] of fromWeights) {
+    if (!toWeights.has(user)) diff.removed.push({ user, weight })
+  }
+  return diff
+}

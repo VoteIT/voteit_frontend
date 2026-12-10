@@ -297,7 +297,13 @@
     "weight": "Weight",
     "weightedVoterCount": "No voters | One voter ({total} votes) | {count} voters ({total} votes)",
     "inCurrent": "In current electoral register",
-    "inCurrentDescriptionGroup": "Number of members that are in the meetings current electoral register. Participants can be counted in multiple groups."
+    "inCurrentDescriptionGroup": "Number of members that are in the meetings current electoral register. Participants can be counted in multiple groups.",
+    "added": "Added",
+    "removed": "Removed",
+    "changedWeight": "Changed weight",
+    "compare": "Compare electoral registers",
+    "compareMenu": "Compare",
+    "identical": "The electoral registers have the same voters and weights."
   },
   "erMethods": {
     "auto_always": {

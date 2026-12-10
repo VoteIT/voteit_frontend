@@ -15,6 +15,7 @@ Version 1.9 is skipped, to keep frontend and backend versions in sync.
 - Tags: `#tags` are coloured everywhere, including minutes and documents. Fixes [#160](https://github.com/VoteIT/voteit_frontend/issues/160)
 - Deleting meeting groups: The confirmation warns how many proposals and discussion posts will lose the group. When a group can't be deleted, the dialog says why: proposals or posts made as the group, or groups delegating to it. Bulk delete, only offered in upcoming meetings, removes the groups it can, lists the rest and keeps them selected. Permission errors from the server show the server's reason instead of "Forbidden (HTTP 403)". Needs backend 1.10. [#274](https://github.com/VoteIT/voteit_frontend/issues/274)
 - Connection: The client no longer reconnects every few seconds forever when the server drops the connection right after connecting. Electoral registers that fail to load are retried with a growing delay instead of on every update. [#116](https://github.com/VoteIT/voteit_frontend/issues/116)
+- Electoral registers: An expanded register has a Compare menu listing the meeting's other registers. Picking one shows the voters added, removed and with changed weight, going from the older register to the newer. [#202](https://github.com/VoteIT/voteit_frontend/issues/202)
 
 ## 1.8.0 (2026-11-26)
 

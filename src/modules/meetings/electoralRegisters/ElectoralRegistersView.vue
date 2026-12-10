@@ -22,6 +22,8 @@ import { electoralRegisterType, meetingType } from '../contentTypes'
 import MeetingToolbar from '../MeetingToolbar.vue'
 import useElectoralRegisters from './useElectoralRegisters'
 import useERStore from './useERStore'
+import RegisterDiffDialog from './RegisterDiffDialog.vue'
+import type { ElectoralRegister } from './types'
 import { hasWeightedVotes } from './utils'
 
 const { t } = useI18n()
@@ -93,6 +95,28 @@ const VOTER_LIST_LIMIT = 20
 const expandedVoterLists = reactive(new Set<number>())
 function isVoterListCollapsed(register: number, voterCount: number) {
   return voterCount > VOTER_LIST_LIMIT && !expandedVoterLists.has(register)
+}
+
+/**
+ * Compare an open register with another one of the meeting's.
+ */
+const compareOpen = shallowRef(false)
+const compareRegisters = shallowRef<[ElectoralRegister, ElectoralRegister]>()
+function getCompareItems(register: number) {
+  return sortedRegisters.value
+    .filter((er) => er.pk !== register)
+    .map((er) => ({
+      pk: er.pk,
+      title: formatDate(er.created, DATETIME_SHORT),
+      subtitle: t('electoralRegister.voterCount', er.weights.length)
+    }))
+}
+function compareWith(register: number, other: number) {
+  const a = sortedRegisters.value.find((er) => er.pk === register)
+  const b = sortedRegisters.value.find((er) => er.pk === other)
+  if (!a || !b) return
+  compareRegisters.value = [a, b]
+  compareOpen.value = true
 }
 
 function getDownloadUrl(register: number, type: 'csv' | 'json') {
@@ -477,10 +501,11 @@ const currentERText = computed(() => {
               </p>
               <div
                 v-if="
-                  weights.length &&
-                  (isModerator || weights.length > VOTER_LIST_LIMIT)
+                  sortedRegisters.length > 1 ||
+                  (weights.length &&
+                    (isModerator || weights.length > VOTER_LIST_LIMIT))
                 "
-                class="d-flex flex-wrap ga-2"
+                class="d-flex flex-wrap ga-1"
               >
                 <template v-if="weights.length > VOTER_LIST_LIMIT">
                   <v-btn
@@ -503,11 +528,30 @@ const currentERText = computed(() => {
                   />
                 </template>
                 <v-spacer />
-                <v-menu v-if="isModerator">
+                <v-menu v-if="sortedRegisters.length > 1">
+                  <template #activator="{ props }">
+                    <v-btn
+                      append-icon="mdi-menu-down"
+                      :text="$t('electoralRegister.compareMenu')"
+                      variant="tonal"
+                      v-bind="props"
+                    />
+                  </template>
+                  <v-list>
+                    <v-list-item
+                      v-for="item in getCompareItems(pk)"
+                      :key="item.pk"
+                      :subtitle="item.subtitle"
+                      :title="item.title"
+                      @click="compareWith(pk, item.pk)"
+                    />
+                  </v-list>
+                </v-menu>
+                <v-menu v-if="isModerator && weights.length">
                   <template #activator="{ props }">
                     <v-btn
                       color="primary"
-                      prepend-icon="mdi-download"
+                      append-icon="mdi-menu-down"
                       :text="$t('download')"
                       variant="tonal"
                       v-bind="props"
@@ -552,6 +596,7 @@ const currentERText = computed(() => {
       </template>
     </v-col>
   </v-row>
+  <RegisterDiffDialog v-model="compareOpen" :registers="compareRegisters" />
 </template>
 
 <style scoped lang="sass">

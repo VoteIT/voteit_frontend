@@ -297,7 +297,13 @@
     "weightedVoterCount": "Inga röstberättigade | En röstberättigad ({total} röster) | {count} röstberättigade ({total} röster)",
     "weight": "Vikt",
     "inCurrent": "I nuvarande röstlängd",
-    "inCurrentDescriptionGroup": "Antal medlemmar som finns i mötets nuvarande röstlängd. Samma deltagare kan räknas i flera grupper."
+    "inCurrentDescriptionGroup": "Antal medlemmar som finns i mötets nuvarande röstlängd. Samma deltagare kan räknas i flera grupper.",
+    "added": "Tillagda",
+    "removed": "Borttagna",
+    "changedWeight": "Ändrad vikt",
+    "compare": "Jämför röstlängder",
+    "compareMenu": "Jämför",
+    "identical": "Röstlängderna har samma röstberättigade med samma vikt."
   },
   "erMethods": {
     "auto_always": {
