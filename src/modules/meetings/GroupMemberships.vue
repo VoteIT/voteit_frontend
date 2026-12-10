@@ -208,7 +208,8 @@ const setRole = handler(
       v-if="editable"
       :filter="filterUser"
       :params="{ meeting: meetingId }"
-      immediate
+      :label="$t('meeting.addParticipant')"
+      instant
       @submit="addUser"
     />
     <v-alert
