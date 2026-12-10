@@ -78,9 +78,15 @@ export function parseRestError<T extends {} = {}>(e: unknown): RestError<T> {
   if (e instanceof NetworkError)
     return nonFieldErrors(['No response from server'])
   if (!isApiError(e)) return nonFieldErrors(['Unknown error'])
+  const { data } = e
+  // Show why permission was denied, when the server says
+  if (
+    e.status === 403 &&
+    typeof (data as { detail?: unknown } | null)?.detail === 'string'
+  )
+    return nonFieldErrors([(data as { detail: string }).detail])
   const statusError = statusErrors[e.status]
   if (statusError) return nonFieldErrors([statusError])
-  const { data } = e
   if (typeof data === 'string') return nonFieldErrors([data.slice(0, 200)])
   if (Array.isArray(data)) return nonFieldErrors(data)
   if (data === null || typeof data !== 'object')
