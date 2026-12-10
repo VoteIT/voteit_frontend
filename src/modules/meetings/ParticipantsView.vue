@@ -89,9 +89,9 @@ async function removeConfirm(userPk: number, role?: MeetingRole) {
   return true
 }
 
-const omitIds = computed(() => getUserIds(meetingId.value))
-function searchFilter(user: IUser): boolean {
-  return !omitIds.value.includes(user.pk)
+const participantIds = computed(() => new Set(getUserIds(meetingId.value)))
+function userDisabledReason({ pk }: IUser): string | undefined {
+  if (participantIds.value.has(pk)) return t('meeting.alreadyParticipant')
 }
 
 const { currentTab } = useTabRoute(
@@ -219,18 +219,15 @@ function filterParticipants(_value: unknown, _query: string, item: any) {
               </div>
             </template>
           </RoleMatrix>
-          <div v-if="canChangeRoles" class="d-flex flex-wrap mt-6">
+          <div v-if="canChangeRoles" class="d-flex flex-wrap mt-6 ga-1">
             <UserSearch
               v-if="orgStore.isOrganisationManager"
               :label="$t('meeting.addParticipant')"
               class="flex-grow-1"
               @submit="addUser"
-              :filter="searchFilter"
-            >
-              <template #hint>
-                {{ $t('invites.addUserInvitesWarning') }}
-              </template>
-            </UserSearch>
+              :disabled-reason="userDisabledReason"
+              :hint="$t('invites.addUserInvitesWarning')"
+            />
             <div v-else class="flex-grow-1">
               <i18n-t keypath="invites.invitesGoTo">
                 <template #link>
@@ -243,29 +240,31 @@ function filterParticipants(_value: unknown, _query: string, item: any) {
                 </template>
               </i18n-t>
             </div>
-            <v-menu>
-              <template #activator="{ props }">
-                <v-btn
-                  color="primary"
-                  prepend-icon="mdi-download"
-                  :text="$t('download')"
-                  variant="tonal"
-                  v-bind="props"
-                />
-              </template>
-              <v-list>
-                <v-list-item
-                  :href="getDownloadUrl('csv')"
-                  append-icon="mdi-file-download"
-                  :title="`${t('meeting.participants')} (CSV)`"
-                />
-                <v-list-item
-                  :href="getDownloadUrl('json')"
-                  append-icon="mdi-file-download"
-                  :title="`${t('meeting.participants')} (JSON)`"
-                />
-              </v-list>
-            </v-menu>
+            <div class="ms-auto d-flex justify-end">
+              <v-menu>
+                <template #activator="{ props }">
+                  <v-btn
+                    color="primary"
+                    prepend-icon="mdi-download"
+                    :text="$t('download')"
+                    variant="tonal"
+                    v-bind="props"
+                  />
+                </template>
+                <v-list>
+                  <v-list-item
+                    :href="getDownloadUrl('csv')"
+                    append-icon="mdi-file-download"
+                    :title="`${t('meeting.participants')} (CSV)`"
+                  />
+                  <v-list-item
+                    :href="getDownloadUrl('json')"
+                    append-icon="mdi-file-download"
+                    :title="`${t('meeting.participants')} (JSON)`"
+                  />
+                </v-list>
+              </v-menu>
+            </div>
           </div>
         </v-window-item>
 

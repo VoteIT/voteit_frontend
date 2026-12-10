@@ -506,6 +506,7 @@
   "meeting": {
     "addParticipant": "Add participant",
     "advancedSettings": "Advanced",
+    "alreadyParticipant": "Already a participant",
     "cantRemoveSelf": "You cannot remove yourself from the meeting.",
     "cantRemoveSelfModerator": "You cannot remove the moderator role from your own user.",
     "confirmRemoveParticipant": "It's usually a bad idea to remove users from a meeting. There might be proposals and other content. It's better to remove permissions.\nDo you still want to remove user?",

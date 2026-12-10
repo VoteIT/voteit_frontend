@@ -506,6 +506,7 @@
   "meeting": {
     "addParticipant": "Tilføj deltager",
     "advancedSettings": "Avanceret",
+    "alreadyParticipant": "Allerede deltager",
     "cantRemoveSelf": "Du kan ikke fjerne dig selv fra mødet.",
     "cantRemoveSelfModerator": "Du kan ikke fjerne moderatorrollen fra din egen bruger.",
     "confirmRemoveParticipant": "Det er som regel en dårlig idé at fjerne brugere fra et møde. Der kan være forslag og andet indhold. Det er bedre at fjerne rettigheder.\nVil du stadig fjerne brugeren?",

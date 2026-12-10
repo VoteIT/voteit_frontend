@@ -101,9 +101,9 @@ if (props.instant) watch(selected, submit)
 </script>
 
 <template>
-  <div>
+  <div class="user-search-input">
     <v-form
-      class="user-search d-flex"
+      class="user-search d-flex flex-grow-1"
       :class="{ instant }"
       @submit.prevent="submit"
     >
@@ -142,13 +142,16 @@ if (props.instant) watch(selected, submit)
         v-bind="btnProps"
       />
     </v-form>
-    <slot name="hint"></slot>
+    <div v-if="hint" class="v-input__details">
+      <v-messages active :messages="hint" />
+    </div>
   </div>
 </template>
 
 <style lang="sass" scoped>
-.user-search
+.user-search-input
   max-width: 480px
+.user-search
   &:not(.instant) :deep(.v-field)
     border-top-right-radius: 0
   .v-btn
