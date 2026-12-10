@@ -195,7 +195,8 @@ export default class ContentType<
     const { set } = this.useContextRoles()
     const query = {
       context: pk,
-      user_id_in: users
+      // The backend's "in" filters take one comma-separated value
+      user_id_in: users?.join(',')
     }
     const data = await this.rolesApi.list(query)
     for (const { user, assigned } of data) {
