@@ -1,5 +1,11 @@
 <script lang="ts" setup>
-import { ComponentPublicInstance, computed, shallowRef, watch } from 'vue'
+import {
+  ComponentPublicInstance,
+  computed,
+  onBeforeUnmount,
+  shallowRef,
+  watch
+} from 'vue'
 
 import { getFullName } from '@/utils'
 import { userType } from '@/modules/organisations/contentTypes'
@@ -50,20 +56,32 @@ const query = shallowRef('')
 const results = shallowRef<AnnotatedUser[]>([])
 const selected = shallowRef<number | null>(null)
 
+// A new search aborts the one in flight, so only the latest may set results
+let searchController: AbortController | undefined
+function abortSearch() {
+  searchController?.abort()
+  searchController = undefined
+}
 async function search() {
+  abortSearch()
   if (!query.value) {
     results.value = []
     return
   }
+  const controller = new AbortController()
+  searchController = controller
+  const { signal } = controller
   try {
-    const data = await userType.api.list({
-      ...props.params,
-      search: query.value
-    })
+    const data = await userType.api.list(
+      { ...props.params, search: query.value },
+      { signal }
+    )
+    if (signal.aborted) return
     results.value = (props.filter ? data.filter(props.filter) : data).map(
       annotate
     )
   } catch (e) {
+    if (signal.aborted) return
     // Typeahead: a dialog per keystroke would be worse than no results
     results.value = []
     console.warn(e)
@@ -78,7 +96,13 @@ watch(query, () => {
   }, TYPE_DELAY)
 })
 
+onBeforeUnmount(() => {
+  clearTimeout(typeTimeout)
+  abortSearch()
+})
+
 function deSelect() {
+  abortSearch()
   selected.value = null
   query.value = ''
   results.value = []

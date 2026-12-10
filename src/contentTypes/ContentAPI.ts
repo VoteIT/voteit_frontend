@@ -31,8 +31,11 @@ export default class ContentAPI<
     return this.call('post', this.endpoint, { body: data })
   }
 
-  public list<RT = T[]>(params?: Record<string, unknown>): Promise<RT> {
-    return this.call('get', this.endpoint, { params })
+  public list<RT = T[]>(
+    params?: Record<string, unknown>,
+    config?: RequestConfig
+  ): Promise<RT> {
+    return this.call('get', this.endpoint, { ...config, params })
   }
 
   public retrieve(pk: K): Promise<T> {
