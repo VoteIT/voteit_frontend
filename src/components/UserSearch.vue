@@ -112,6 +112,7 @@ if (props.instant) watch(selected, submit)
         clearable
         hide-details
         hide-no-data
+        no-filter
         item-title="fullName"
         item-value="pk"
         ref="inputField"
