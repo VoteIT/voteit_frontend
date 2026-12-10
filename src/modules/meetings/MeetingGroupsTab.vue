@@ -18,12 +18,23 @@ import DataTableSelectAll from '@/components/DataTableSelectAll.vue'
 
 import useAuthStore from '../auth/useAuthStore'
 import useUserDetails from '../organisations/useUserDetails'
-import useProposalStore from '../proposals/useProposalStore'
 
 import useMeeting from './useMeeting'
 import useMeetingGroups from './useMeetingGroups'
 import { meetingGroupType } from './contentTypes'
-import { MeetingGroup, MeetingGroupColumn } from './types'
+import {
+  BulkDeleteGroupsResult,
+  GroupDeleteBlockers,
+  GroupDeleteInfo,
+  MeetingGroup,
+  MeetingGroupColumn
+} from './types'
+import {
+  describeBlockers,
+  describeDetach,
+  getDeleteBlockers,
+  isBlocked
+} from './groupDeletion'
 import GroupMemberships from './GroupMemberships.vue'
 import { groupImportRule } from './groupImportRule'
 import { meetingGroupTablePlugins } from './registry'
@@ -34,7 +45,6 @@ const { meeting, meetingId } = useMeeting()
 const { meetingGroups, canChangeMeeting } = useMeetingGroups(meetingId)
 const authStore = useAuthStore()
 const { getUser } = useUserDetails(meetingId)
-const proposalStore = useProposalStore()
 const rules = useRules(t)
 
 const groupFilter = reactive<{
@@ -133,7 +143,9 @@ const headers = computed(() => {
 
 const groupImportMultiline = groupImportRule(rules)
 
-const { handled, handler } = useErrorHandler({ target: 'dialog' })
+const { handled, handler, handleRestError } = useErrorHandler({
+  target: 'dialog'
+})
 
 /**
  * Request group import, then report how many groups were created and updated.
@@ -174,14 +186,42 @@ function changeGroup(pk: number) {
   return (data: Partial<MeetingGroup>) => meetingGroupType.api.patch(pk, data)
 }
 
-const deleteGroup = handler((group: MeetingGroup) =>
-  meetingGroupType.api.delete(group.pk)
-)
+function alertBlocked(title: string, blocked: GroupDeleteBlockers) {
+  return dialogAlert(
+    t('meeting.groups.deleteBlocked', {
+      title,
+      reasons: describeBlockers(t, blocked)
+    })
+  )
+}
+
+async function deleteGroup(group: MeetingGroup) {
+  try {
+    await meetingGroupType.api.delete(group.pk)
+  } catch (e) {
+    // Something was added after we checked
+    const blocked = getDeleteBlockers(e)
+    if (blocked) await alertBlocked(group.title, blocked)
+    else handleRestError(e)
+  }
+}
 
 async function confirmDeleteGroup(group: MeetingGroup) {
+  const info = await handled(() =>
+    meetingGroupType.api.action<GroupDeleteInfo>(
+      'delete-info',
+      group.pk,
+      undefined,
+      { method: 'get' }
+    )
+  )
+  if (!info) return
+  if (isBlocked(info)) return alertBlocked(group.title, info.blocked)
+  const confirm = t('meeting.groups.deleteConfirm', { ...group })
+  const warning = describeDetach(t, info.detach)
   if (
     await dialogQuery({
-      title: t('meeting.groups.deleteConfirm', { ...group }),
+      title: warning ? `${confirm}\n\n${warning}` : confirm,
       theme: ThemeColor.Warning
     })
   )
@@ -230,34 +270,25 @@ watch(meetingGroups, (groups) => {
   selected.value = selected.value.filter((id) => existingIds.has(id))
 })
 
-const groupsWithProposals = computed(
-  () =>
-    new Set(
-      proposalStore
-        .filterProposals(
-          (p) =>
-            p.m === meetingId.value && p.as_group && p.meeting_group !== null
-        )
-        .map((p) => p.meeting_group!)
-    )
-)
-
-const groupsToDelete = computed(() =>
-  selected.value.filter((id) => !groupsWithProposals.value.has(id))
-)
-
-const skippedGroups = computed(() =>
-  meetingGroups.value.filter(
-    (g) => selected.value.includes(g.pk) && groupsWithProposals.value.has(g.pk)
-  )
-)
-
 const deleteSelected = handler(async () => {
-  await meetingGroupType.api.listAction('bulk-delete', {
-    meeting: meetingId.value,
-    pks: groupsToDelete.value
-  })
-  selected.value = []
+  const { skipped } = await meetingGroupType.api.listAction<BulkDeleteGroupsResult>(
+    'bulk-delete',
+    {
+      meeting: meetingId.value,
+      pks: selected.value
+    }
+  )
+  // Keep skipped groups selected, so they can be dealt with
+  selected.value = skipped.map((g) => g.pk)
+  if (skipped.length)
+    await dialogAlert(
+      [
+        t('meeting.groups.deleteSelectedSkipped', skipped.length),
+        ...skipped.map(
+          (g) => `${g.title}: ${describeBlockers(t, g.blocked)}`
+        )
+      ].join('\n')
+    )
 }, 'pks')
 </script>
 
@@ -574,19 +605,13 @@ const deleteSelected = handler(async () => {
           rounded
         >
           <h2>{{ $t('meeting.groups.count', selected.length) }}</h2>
-          <v-alert v-if="skippedGroups.length">
-            {{
-              $t('meeting.groups.deleteSelectedSkipped', skippedGroups.length)
-            }}
-            <em>{{ skippedGroups.map((g) => g.title).join(', ') }}</em>
-          </v-alert>
           <div>
             <QueryDialog
               color="warning"
               :text="
                 $t(
                   'meeting.groups.deleteSelectedConfirm',
-                  groupsToDelete.length
+                  selected.length
                 )
               "
               :confirm="deleteSelected"
@@ -594,7 +619,6 @@ const deleteSelected = handler(async () => {
               <template #activator="{ props }">
                 <v-btn
                   color="warning"
-                  :disabled="!groupsToDelete.length"
                   prepend-icon="mdi-delete"
                   :text="$t('content.delete')"
                   v-bind="props"

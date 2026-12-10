@@ -87,6 +87,29 @@ export interface MeetingGroup extends BaseContent {
   votes: null | number
 }
 
+/** Content that keeps a group from being deleted */
+export interface GroupDeleteBlockers {
+  proposals: number
+  discussion_posts: number
+  delegations: number
+}
+
+/** Answer from meeting-groups/<pk>/delete-info/ */
+export interface GroupDeleteInfo {
+  blocked: GroupDeleteBlockers
+  /** Content posted by users with the group, that loses the group on delete */
+  detach: {
+    proposals: number
+    discussion_posts: number
+  }
+}
+
+/** Answer from meeting-groups/bulk-delete/ */
+export interface BulkDeleteGroupsResult {
+  deleted: number
+  skipped: { pk: number; title: string; blocked: GroupDeleteBlockers }[]
+}
+
 export interface GroupRole extends BaseContent {
   roles: MeetingRole[]
   role_id: string
