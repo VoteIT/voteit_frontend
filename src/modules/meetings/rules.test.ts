@@ -3,8 +3,13 @@ import { computed, effect } from 'vue'
 
 import { ContextRoles } from '@/composables/types'
 
-import { Meeting, MeetingRole } from './types'
-import { canViewMeeting, hasMeetingRole, isModerator } from './rules'
+import { Meeting, MeetingRole, MeetingState } from './types'
+import {
+  canViewMeeting,
+  hasMeetingRole,
+  isArchivedMeeting,
+  isModerator
+} from './rules'
 
 const { mockRegisterTypeHandler } = vi.hoisted(() => ({
   mockRegisterTypeHandler: vi.fn()
@@ -80,4 +85,15 @@ test('losing one role of several leaves the rest answering', () => {
 
   expect(isModerator(meeting)).toBe(false)
   expect(canViewMeeting(meeting)).toBe(true)
+})
+
+test.each([
+  [MeetingState.Upcoming, false],
+  [MeetingState.Ongoing, false],
+  [MeetingState.Closed, false],
+  [MeetingState.Archiving, true],
+  [MeetingState.Archived, true],
+  [MeetingState.Deleting, true]
+])('a meeting that is %s counts as archived: %s', (state, archived) => {
+  expect(isArchivedMeeting({ pk: MEETING, state } as Meeting)).toBe(archived)
 })

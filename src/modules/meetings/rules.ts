@@ -8,16 +8,24 @@ import { MeetingInvite } from '../meetingInvites/types'
 import { isOrganisationManager } from '../organisations/rules'
 
 import useMeetingStore from './useMeetingStore'
-import { meetingType } from './contentTypes'
 
 const { hasRole } = useContextRoles<MeetingRole>('meeting')
 
-const FINISHED_STATES = [
+const FINISHED_STATES: readonly MeetingState[] = [
   MeetingState.Closed,
   MeetingState.Archiving,
   MeetingState.Archived
 ]
-const ACTIVE_STATES = [MeetingState.Upcoming, MeetingState.Ongoing]
+// Same as archived_states in the backend's MeetingStateMachine
+const ARCHIVED_STATES: readonly MeetingState[] = [
+  MeetingState.Archiving,
+  MeetingState.Archived,
+  MeetingState.Deleting
+]
+const ACTIVE_STATES: readonly MeetingState[] = [
+  MeetingState.Upcoming,
+  MeetingState.Ongoing
+]
 
 type MeetingT = Meeting | number | undefined
 
@@ -95,10 +103,13 @@ export function isOngoingMeeting(meeting: MeetingT): boolean {
   return meeting?.state === MeetingState.Ongoing
 }
 
+/**
+ * Archived, or on its way to be archived or deleted.
+ */
 export function isArchivedMeeting(meeting: MeetingT): boolean {
   if (typeof meeting === 'number')
     meeting = useMeetingStore().getMeeting(meeting)
-  return !!meeting && !!meetingType.sm.getState(meeting.state).final
+  return !!meeting && ARCHIVED_STATES.includes(meeting.state)
 }
 
 export function isFinishedMeeting(meeting: MeetingT): boolean {
