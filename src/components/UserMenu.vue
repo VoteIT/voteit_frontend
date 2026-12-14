@@ -52,6 +52,7 @@ const langs = computed(() =>
 </script>
 
 <template>
+  <!-- With a pending removal, `removalGate` turns every route back to the abort page - so links are disabled -->
   <v-navigation-drawer
     v-if="authStore.user"
     location="right"
@@ -71,6 +72,7 @@ const langs = computed(() =>
       <slot name="prependProfile"></slot>
       <v-divider class="my-3" />
       <v-list-item
+        :disabled="authStore.hasRequestedRemoval"
         prepend-icon="mdi-account"
         :title="$t('profile.profile')"
         :to="{ name: 'profile' }"
@@ -115,6 +117,7 @@ const langs = computed(() =>
     <template #append>
       <v-list nav density="comfortable">
         <v-list-item
+          :disabled="authStore.hasRequestedRemoval"
           prepend-icon="mdi-information-outline"
           :to="{ name: 'about' }"
           :title="$t('about.title')"

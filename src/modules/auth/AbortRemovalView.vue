@@ -6,6 +6,7 @@ import { cols } from '@/utils/defaults'
 import { DATETIME_LONG, formatDate } from '@/utils/dates'
 import { parseRestError } from '@/utils/restApi'
 import AppBar from '@/components/AppBar.vue'
+import UserMenu from '@/components/UserMenu.vue'
 import { profileType } from '@/modules/organisations/contentTypes'
 
 import useAuthStore from './useAuthStore'
@@ -69,9 +70,10 @@ function abortWithToken() {
 </script>
 
 <template>
+  <AppBar :title="$t('auth.abortRemoval.title')" />
+  <UserMenu />
   <v-main>
     <v-container>
-      <AppBar :title="$t('auth.abortRemoval.title')" />
       <v-row class="my-6">
         <v-col v-bind="cols.default">
           <h1 class="mb-3">{{ $t('auth.abortRemoval.title') }}</h1>
