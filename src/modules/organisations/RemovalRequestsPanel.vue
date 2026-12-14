@@ -85,7 +85,7 @@ const postponeMeta: Record<
 
 /**
  * Counters worth a chip when non-zero, in order of how much they matter.
- * Keys spelled out in full, so extractLocales can find them.
+ * Keys spelled out in full, so ESLint can check them.
  */
 const counters: {
   key: keyof Pick<

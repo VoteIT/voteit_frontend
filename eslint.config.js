@@ -1,5 +1,9 @@
+import pluginVueI18n from '@intlify/eslint-plugin-vue-i18n'
 import pluginVue from 'eslint-plugin-vue'
-import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
+import {
+  defineConfigWithVueTs,
+  vueTsConfigs
+} from '@vue/eslint-config-typescript'
 import skipFormatting from '@vue/eslint-config-prettier/skip-formatting'
 
 export default defineConfigWithVueTs(
@@ -16,6 +20,7 @@ export default defineConfigWithVueTs(
   pluginVue.configs['flat/essential'],
   vueTsConfigs.base,
   vueTsConfigs.eslintRecommended,
+  ...pluginVueI18n.configs.base,
   skipFormatting,
 
   {
@@ -32,6 +37,33 @@ export default defineConfigWithVueTs(
       'vue/valid-v-slot': ['error', { allowModifiers: true }],
       'vue/return-in-computed-property': 'off',
       '@typescript-eslint/no-unused-vars': 'warn'
+    }
+  },
+
+  {
+    name: 'app/i18n',
+    settings: {
+      'vue-i18n': {
+        localeDir: './src/locales/*.json',
+        messageSyntaxVersion: '^11.0.0'
+      }
+    },
+    rules: {
+      '@intlify/vue-i18n/no-dynamic-keys': 'error',
+      '@intlify/vue-i18n/no-missing-keys': 'error',
+      '@intlify/vue-i18n/no-missing-keys-in-other-locales': 'error',
+      '@intlify/vue-i18n/no-unused-keys': [
+        'error',
+        {
+          src: './src',
+          extensions: ['.ts', '.vue'],
+          ignores: [
+            // Only used in code that is commented out for now
+            'exportImport.options.useExistingGroups',
+            'minutes.showAIBody'
+          ]
+        }
+      ]
     }
   }
 )

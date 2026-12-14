@@ -65,12 +65,12 @@ export const i18n = createI18n<[typeof en], 'en'>({
  * requirements and other module-level code. `i18n.global` is a Composer here
  * (legacy mode is off), which the shared `I18n` type doesn't narrow to.
  *
- * Named `t` because that is what vue-i18n-extract looks for: it finds keys by
- * matching the call, not the import, and anything else leaves every key used
- * out here reported as unused - which `extractLocales:remove` would then
- * delete. Import it as it is.
+ * Named `t` because that is what the vue-i18n ESLint rules look for: they find
+ * keys by matching the call, not the import, and anything else leaves every key
+ * used out here unchecked and reported as unused. Import it as it is.
  */
 export function t(key: string): string {
+  // eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys
   return (i18n.global as unknown as { t: (key: string) => string }).t(key)
 }
 

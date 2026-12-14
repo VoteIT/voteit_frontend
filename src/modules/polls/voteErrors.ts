@@ -35,7 +35,7 @@ export function getInvalidVoteDetail(e: unknown): string | undefined {
 }
 
 /**
- * Keys spelled out in full, so extractLocales can find them.
+ * Keys spelled out in full, so ESLint can check them.
  */
 export function translateVoteError(
   kind: VoteErrorKind,

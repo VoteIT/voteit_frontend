@@ -57,7 +57,7 @@ Both are run automatically in CI on every push and PR.
 Translation files are in `src/locales/`. After adding new keys, run:
 
 ```bash
-npm run extractLocales
+npm run lint
 ```
 
 This reports missing or unused translation keys across all locale files.

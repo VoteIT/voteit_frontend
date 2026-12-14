@@ -59,14 +59,13 @@ VITE_PROXY_HOST=voteit.localhost:8000   # Backend host:port to proxy requests to
 
 ## Available scripts
 
-| Command                  | What it does                                 |
-| ------------------------ | -------------------------------------------- |
-| `npm run dev`            | Start dev server on port 3000                |
-| `npm run build`          | Type-check and build for production          |
-| `npm test`               | Run unit tests with Vitest                   |
-| `npm run lint`           | Run ESLint (use `--no-fix` in CI)            |
-| `npm run typeCheck`      | Run TypeScript type checker without building |
-| `npm run extractLocales` | Report missing/unused translation keys       |
+| Command             | What it does                                                        |
+| ------------------- | ------------------------------------------------------------------- |
+| `npm run dev`       | Start dev server on port 3000                                       |
+| `npm run build`     | Type-check and build for production                                 |
+| `npm test`          | Run unit tests with Vitest                                          |
+| `npm run lint`      | Run ESLint, including translation key checks (use `--no-fix` in CI) |
+| `npm run typeCheck` | Run TypeScript type checker without building                        |
 
 ## Run test suite
 
