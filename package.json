@@ -43,7 +43,7 @@
     "@vue/eslint-config-prettier": "^10.2.0",
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.2.10",
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.11.1",
     "happy-dom": "^21.0.4",
     "prettier": "3.8.4",
