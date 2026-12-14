@@ -50,6 +50,7 @@ const {
   userVote,
   userVoteCleared,
   canChange,
+  canChangeState,
   canDelete,
   canVote,
   resultComponent,
@@ -57,7 +58,7 @@ const {
   pollPlugin,
   voteCount
 } = usePoll(pollId)
-const { isModerator, meeting, meetingId } = useMeeting()
+const { meeting, meetingId } = useMeeting()
 const { agendaItem, agendaItemRoute } = useAgendaItem(
   computed(() => poll.value?.agenda_item)
 )
@@ -182,7 +183,7 @@ const erPreliminary = computed(() => poll.value?.state === PollState.Upcoming)
               {{ $t('poll.cantVote') }}
             </span>
             <WorkflowState
-              :admin="isModerator"
+              :admin="canChangeState"
               :contentType="pollType"
               :object="poll"
             />

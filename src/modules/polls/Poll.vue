@@ -26,6 +26,7 @@ const { t } = useI18n()
 const { isModerator } = useMeeting()
 const { getPollStatus, getUserVote } = usePollStore()
 const {
+  canChangeState,
   canVote,
   approved,
   denied,
@@ -85,7 +86,7 @@ const resultDialogs = computed(() => [...resultDialogGen()])
     </template>
     <template #append v-if="isModerator">
       <WorkflowState
-        admin
+        :admin="canChangeState"
         :object="poll"
         :contentType="pollType"
         right

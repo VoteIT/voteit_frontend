@@ -2,7 +2,6 @@ import { AgendaItem, AgendaState } from '../agendas/types'
 import { isAIModerator, isArchivedAI, isFinishedAI } from '../agendas/rules'
 import useAgendaStore from '../agendas/useAgendaStore'
 import useAuthStore from '../auth/useAuthStore'
-import useMeetingStore from '../meetings/useMeetingStore'
 import {
   isArchivedMeeting,
   isFinishedMeeting,
@@ -39,9 +38,17 @@ function isAgendaItem(context: Meeting | AgendaItem): context is AgendaItem {
 export function canAddPoll(context: Meeting | AgendaItem): boolean {
   // TODO Adding to different contexts needs better architecture
   if (isAgendaItem(context))
-    return !isFinishedAI(context) && !!isAIModerator(context)
+    return (
+      !isFinishedAI(context) &&
+      !isArchivedMeeting(context.meeting) &&
+      !!isAIModerator(context)
+    )
   // Else meeting
-  return !isFinishedMeeting(context) && !!isModerator(context)
+  return (
+    !isFinishedMeeting(context) &&
+    !isArchivedMeeting(context) &&
+    !!isModerator(context)
+  )
 }
 
 /**
@@ -56,21 +63,36 @@ export function meetingAndAiOngoing(agendaItem: AgendaItem): boolean {
   )
 }
 
+/**
+ * Whether the poll's meeting or agenda item is archived. Both are checked,
+ * since agenda items keep their state while the meeting is archiving or deleting.
+ */
+function isPollContextArchived(poll: Poll): boolean {
+  const agendaItem = useAgendaStore().getAgendaItem(poll.agenda_item)
+  return (
+    isArchivedMeeting(poll.meeting) ||
+    (!!agendaItem && isArchivedAI(agendaItem))
+  )
+}
+
+export function canChangePollState(poll: Poll): boolean {
+  return !isPollContextArchived(poll) && !!isModerator(poll.meeting)
+}
+
 export function canChangePoll(poll: Poll): boolean {
   const agendaItem = useAgendaStore().getAgendaItem(poll.agenda_item)
   if (!agendaItem) return false
-  return isPermissiveState(poll) && !!isModerator(agendaItem.meeting)
+  return (
+    isPermissiveState(poll) &&
+    !isPollContextArchived(poll) &&
+    !!isModerator(agendaItem.meeting)
+  )
 }
 
 export function canDeletePoll(poll: Poll): boolean {
   const agendaItem = useAgendaStore().getAgendaItem(poll.agenda_item)
   if (!agendaItem) return false
-  const meeting = useMeetingStore().getMeeting(agendaItem.meeting)
-  return (
-    !isArchivedMeeting(meeting) &&
-    !isArchivedAI(agendaItem) &&
-    !!isModerator(agendaItem.meeting)
-  )
+  return !isPollContextArchived(poll) && !!isModerator(agendaItem.meeting)
 }
 
 export function canVote(poll: Poll): boolean {

@@ -9,6 +9,7 @@ import useProposalStore from '../proposals/useProposalStore'
 
 import {
   canChangePoll,
+  canChangePollState,
   canDeletePoll,
   canVote as _canVote,
   isPollVoter
@@ -80,6 +81,9 @@ export default function usePoll(pollRef: Ref<number | undefined>) {
   )
 
   const canChange = computed(() => poll.value && canChangePoll(poll.value))
+  const canChangeState = computed(
+    () => !!poll.value && canChangePollState(poll.value)
+  )
   const canDelete = computed(() => poll.value && canDeletePoll(poll.value))
   const canVote = computed(() => poll.value && _canVote(poll.value))
 
@@ -126,6 +130,7 @@ export default function usePoll(pollRef: Ref<number | undefined>) {
     electoralRegister,
     erMethod,
     canChange,
+    canChangeState,
     canDelete,
     canVote,
     isFinished,

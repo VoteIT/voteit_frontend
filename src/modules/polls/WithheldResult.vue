@@ -15,7 +15,9 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const { handled } = useErrorHandler({ target: 'dialog' })
-const { resultComponent, poll } = usePoll(computed(() => props.pollId))
+const { canChangeState, resultComponent, poll } = usePoll(
+  computed(() => props.pollId)
+)
 
 async function publishNow() {
   if (!poll.value) return
@@ -57,6 +59,7 @@ const showResult = ref(false)
             class="mb-6"
           />
           <QueryDialog
+            v-if="canChangeState"
             :text="$t('poll.result.withheldPublishConfirm')"
             :confirm="publishNow"
           >
