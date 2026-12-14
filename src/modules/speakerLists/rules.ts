@@ -47,6 +47,9 @@ export function isSystemModerator(system: SpeakerSystem): boolean | undefined {
   )
 }
 
+/**
+ * Any role that allows the user to speak. Mirrors has_speaker_role in the backend.
+ */
 export function isSystemSpeaker(
   system: SpeakerSystem,
   user?: number
@@ -56,7 +59,12 @@ export function isSystemSpeaker(
       system.meeting,
       system.meeting_roles_to_speaker,
       user
-    ) || hasRole(system.pk, SpeakerSystemRole.Speaker, user)
+    ) ||
+    hasRole(
+      system.pk,
+      [SpeakerSystemRole.Speaker, SpeakerSystemRole.ListModerator],
+      user
+    )
   )
 }
 
