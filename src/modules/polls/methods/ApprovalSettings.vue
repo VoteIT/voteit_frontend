@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useDisplay } from 'vuetify'
 
 import type { ApprovalPoll } from './types'
+import useProposalLimits, { limitRange } from './useProposalLimits'
 
 const props = defineProps<{
   modelValue: ApprovalPoll['settings']
@@ -23,6 +24,13 @@ const settings = shallowReactive(props.modelValue)
 
 watch(settings, (value) => emit('update:modelValue', value))
 
+// Requiring all proposals isn't allowed
+const { applyLimits, choice, choose } = useProposalLimits(
+  settings,
+  () => props.proposals,
+  (choice, proposals) => limitRange(choice, proposals - 1, proposals)
+)
+
 function notAll([min]: [number, number]) {
   return min !== props.proposals || t('poll.dutt.cantRequireAll')
 }
@@ -36,12 +44,12 @@ const hint = computed(() => {
 })
 
 function resetSlider() {
-  Object.assign(settings, initialValue)
+  Object.assign(choice, initialValue)
+  applyLimits()
 }
 
 function setRange([min, max]: [number, number]) {
-  settings.min = min
-  settings.max = max === props.proposals ? 0 : max
+  choose({ min, max: max === props.proposals ? 0 : max })
 }
 </script>
 
@@ -62,7 +70,7 @@ function setRange([min, max]: [number, number]) {
     <template #append>
       <v-btn
         :disabled="
-          settings.min === initialValue.min && settings.max === initialValue.max
+          choice.min === initialValue.min && choice.max === initialValue.max
         "
         icon="mdi-undo"
         size="small"

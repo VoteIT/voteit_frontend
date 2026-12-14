@@ -3,6 +3,7 @@ import { shallowReactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ScottishSTVPoll } from './types'
+import useProposalLimits from './useProposalLimits'
 
 const props = defineProps<{
   modelValue: ScottishSTVPoll['settings']
@@ -22,6 +23,14 @@ function multipleWinners(value: number) {
 const settings = shallowReactive(props.modelValue)
 
 watch(settings, (value) => emit('update:modelValue', value))
+
+const { choose } = useProposalLimits(
+  settings,
+  () => props.proposals,
+  ({ winners }, proposals) => ({
+    winners: Math.min(winners, Math.max(2, proposals - 1))
+  })
+)
 </script>
 
 <template>
@@ -31,7 +40,8 @@ watch(settings, (value) => emit('update:modelValue', value))
     min="1"
     :rules="[multipleWinners]"
     step="1"
-    v-model="settings.winners"
+    :model-value="settings.winners"
+    @update:model-value="choose({ winners: $event })"
   >
     <template #append>
       <v-avatar color="secondary" :text="settings.winners.toString()" />

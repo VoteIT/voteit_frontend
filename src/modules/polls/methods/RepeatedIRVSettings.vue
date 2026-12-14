@@ -5,6 +5,7 @@ import { useDisplay } from 'vuetify'
 
 import useRules from '@/composables/useRules'
 import type { RepeatedIRVPoll } from './types'
+import useProposalLimits, { limitRange } from './useProposalLimits'
 
 const props = defineProps<{
   modelValue: RepeatedIRVPoll['settings']
@@ -25,6 +26,24 @@ const settings = shallowReactive(props.modelValue)
 
 watch(settings, (value) => emit('update:modelValue', value))
 
+const { applyLimits, choice, choose } = useProposalLimits(
+  settings,
+  () => props.proposals,
+  (choice, proposals) => {
+    const maxWinners = Math.max(2, proposals)
+    return {
+      ...limitRange(choice, proposals, proposals),
+      // Not Math.min, as that turns an empty text field into 0
+      winners: choice.winners > maxWinners ? maxWinners : choice.winners
+    }
+  }
+)
+
+const winners = computed({
+  get: () => settings.winners,
+  set: (winners) => choose({ winners })
+})
+
 const hint = computed(() => {
   if (settings.min === props.proposals) return t('poll.IRV.limitAll')
   if ((settings.max || props.proposals) === settings.min)
@@ -35,12 +54,12 @@ const hint = computed(() => {
 })
 
 function setRange([min, max]: [number, number]) {
-  settings.min = min
-  settings.max = max === props.proposals ? 0 : max
+  choose({ min, max: max === props.proposals ? 0 : max })
 }
 
 function resetSlider() {
-  Object.assign(settings, initialValue)
+  Object.assign(choice, initialValue)
+  applyLimits()
 }
 </script>
 
@@ -51,7 +70,7 @@ function resetSlider() {
     min="2"
     :rules="[max(proposals), min(2), required]"
     type="number"
-    v-model="settings.winners"
+    v-model.number="winners"
   />
   <v-checkbox
     hide-details
@@ -73,7 +92,7 @@ function resetSlider() {
     <template #append>
       <v-btn
         :disabled="
-          settings.min === initialValue.min && settings.max === initialValue.max
+          choice.min === initialValue.min && choice.max === initialValue.max
         "
         icon="mdi-undo"
         size="small"
