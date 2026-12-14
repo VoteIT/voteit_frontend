@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, shallowRef } from 'vue'
+import { computed, shallowRef, watchEffect } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { cols } from '@/utils/defaults'
@@ -10,10 +10,14 @@ import UserMenu from '@/components/UserMenu.vue'
 import { profileType } from '@/modules/organisations/contentTypes'
 
 import useAuthStore from './useAuthStore'
+import useLogout from './useLogout'
+import useLogoutOnClose from './useLogoutOnClose'
 
 const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
+const logout = useLogout()
+useLogoutOnClose(() => authStore.hasRequestedRemoval)
 
 const token = computed(() => {
   const { token } = route.query
@@ -41,6 +45,13 @@ async function run(fn: () => Promise<void>) {
   }
   working.value = false
 }
+
+// Logged out, here or by a reload (see useLogoutOnClose): without a token there
+// is no telling whether a removal is pending
+watchEffect(() => {
+  if (authStore.isAnonymous && !token.value && !doneMessage.value)
+    router.replace({ name: 'home' })
+})
 
 /** Signed in, the session is enough. */
 function abortSignedIn() {
@@ -86,7 +97,14 @@ function abortWithToken() {
               type="warning"
             />
             <v-alert v-if="error" class="mb-4" :text="error" type="error" />
-            <div class="d-flex justify-end">
+            <div class="d-flex ga-1 flex-wrap justify-end">
+              <v-btn
+                :disabled="working"
+                prepend-icon="mdi-logout"
+                :text="$t('auth.logout')"
+                variant="text"
+                @click="run(logout)"
+              />
               <v-btn
                 color="primary"
                 :loading="working"

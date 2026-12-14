@@ -6,7 +6,7 @@ import useContextRoles from '@/composables/useContextRoles' // Import order impo
 import { profileType } from '../organisations/contentTypes' // ^
 import { IOrganisationUser, OrganisationRole } from '../organisations/types'
 
-import restApi, { isApiError } from '@/utils/restApi'
+import restApi, { isApiError, type RequestConfig } from '@/utils/restApi'
 
 export default defineStore('auth', () => {
   const alternateUsers = shallowRef<IOrganisationUser[]>([])
@@ -72,9 +72,10 @@ export default defineStore('auth', () => {
     alternateUsers.value = []
   }
 
-  async function logout() {
+  /** @param config `keepalive` lets the request outlive the page */
+  async function logout(config?: Pick<RequestConfig, 'keepalive'>) {
     if (!isAuthenticated.value) return
-    await profileType.api.listAction('logout')
+    await profileType.api.listAction('logout', undefined, config)
     clearUser()
   }
 

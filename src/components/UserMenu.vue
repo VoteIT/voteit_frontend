@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
 
 import { capFirst, getFullName } from '@/utils'
 import { languages, currentLocale } from '@/utils/locales'
@@ -10,14 +9,14 @@ import { toggleUserMenu } from './events'
 import UserAvatar from './UserAvatar.vue'
 import useAuthStore from '@/modules/auth/useAuthStore'
 import useLoginMethods from '@/modules/auth/useLoginMethods'
+import useLogout from '@/modules/auth/useLogout'
 import SwitchProfileDialog from '@/modules/organisations/SwitchProfileDialog.vue'
-
-const router = useRouter()
 
 const authStore = useAuthStore()
 // Which provider's pages to offer follows the one that opened this session,
 // which the user payload names.
-const { logoutURL, manageAccountURL, sessionProvider } = useLoginMethods()
+const { manageAccountURL, sessionProvider } = useLoginMethods()
+const endSession = useLogout()
 
 const userMenuOpen = ref(false)
 toggleUserMenu.on(() => {
@@ -31,13 +30,7 @@ function setCurrentLocale(locale: string, close: () => void) {
 
 async function logout() {
   userMenuOpen.value = false
-  // Ending the provider's session too, where we can tell whose it was -
-  // otherwise the next login would go through without asking anything. Read
-  // before logging out: the URL is derived from the user we're about to drop.
-  const providerLogoutURL = logoutURL.value
-  await authStore.logout()
-  if (providerLogoutURL) location.assign(providerLogoutURL)
-  else router.push({ name: 'home' })
+  await endSession()
 }
 
 const langs = computed(() =>
