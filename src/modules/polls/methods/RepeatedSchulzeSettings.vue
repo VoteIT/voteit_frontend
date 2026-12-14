@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, shallowReactive, watch } from 'vue'
+import { computed, shallowReactive, shallowRef, watch, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 interface Settings {
@@ -23,8 +23,21 @@ const settings = shallowReactive(props.modelValue)
 
 watch(settings, (value) => emit('update:modelValue', value))
 
+// Two proposals require the deny proposal. The moderator's own choice is kept,
+// so it's back if more proposals are selected.
+const denyProposal = shallowRef(settings.deny_proposal)
+const winners = shallowRef(settings.winners)
+watchEffect(() => {
+  const deny = props.proposals === 2 || denyProposal.value
+  settings.deny_proposal = deny
+  // More winners than the poll method accepts means ranking all
+  const maxWinners = deny ? props.proposals : props.proposals - 1
+  settings.winners =
+    winners.value && winners.value <= maxWinners ? winners.value : null
+})
+
 function setWinners(value: number) {
-  settings.winners = value === props.proposals ? null : value
+  winners.value = value === props.proposals ? null : value
 }
 
 const winnersHint = computed(() => {
@@ -69,6 +82,7 @@ const winnersHint = computed(() => {
     :disabled="proposals === 2"
     hide-details
     :label="$t('poll.schulze.addDenyProposal')"
-    v-model="settings.deny_proposal"
+    :model-value="settings.deny_proposal"
+    @update:model-value="denyProposal = !!$event"
   />
 </template>

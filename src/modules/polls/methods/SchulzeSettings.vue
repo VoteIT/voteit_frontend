@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { shallowReactive, watch } from 'vue'
+import { shallowReactive, shallowRef, watch, watchEffect } from 'vue'
 
 interface Settings {
   deny_proposal: boolean
@@ -18,6 +18,13 @@ const emit = defineEmits<{
 const settings = shallowReactive(props.modelValue)
 
 watch(settings, (value) => emit('update:modelValue', value))
+
+// Two proposals require the deny proposal. The moderator's own choice is kept,
+// so it's back if more proposals are selected.
+const denyProposal = shallowRef(settings.deny_proposal)
+watchEffect(() => {
+  settings.deny_proposal = props.proposals === 2 || denyProposal.value
+})
 </script>
 
 <template>
@@ -37,6 +44,7 @@ watch(settings, (value) => emit('update:modelValue', value))
     :disabled="proposals === 2"
     hide-details
     :label="$t('poll.schulze.addDenyProposal')"
-    v-model="settings.deny_proposal"
+    :model-value="settings.deny_proposal"
+    @update:model-value="denyProposal = !!$event"
   />
 </template>
