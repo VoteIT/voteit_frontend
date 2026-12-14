@@ -1,18 +1,20 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { computed } from 'vue'
 
 import { ApiError, NetworkError } from '@/utils/restApi'
 
 import type { ElectoralRegister } from './types'
 
-const { mockRetrieve, changedHandlers } = vi.hoisted(() => ({
+const { mockList, mockRetrieve, changedHandlers } = vi.hoisted(() => ({
+  mockList: vi.fn(),
   mockRetrieve: vi.fn(),
   changedHandlers: [] as ((er: { pk: number }) => void)[]
 }))
 
 vi.mock('../contentTypes', () => ({
   electoralRegisterType: {
-    api: { retrieve: mockRetrieve, list: vi.fn() },
+    api: { retrieve: mockRetrieve, list: mockList },
     updateMap: vi.fn(),
     onChanged: (handler: (er: { pk: number }) => void) => {
       changedHandlers.push(handler)
@@ -40,6 +42,7 @@ async function ask(store: ReturnType<typeof useERStore>) {
 beforeEach(() => {
   vi.useFakeTimers()
   vi.spyOn(console, 'error').mockImplementation(() => {})
+  mockList.mockReset()
   mockRetrieve.mockReset()
   changedHandlers.length = 0
   setActivePinia(createPinia())
@@ -60,27 +63,51 @@ describe('getRegister', () => {
   })
 
   test('backs off after a server error instead of asking on every call', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0) // Jitter is always 250 ms
     mockRetrieve.mockRejectedValue(serverError())
     const store = useERStore()
-    await ask(store)
+
+    /** Let time pass while recomputing every 250 ms, as a poll list might */
+    async function keepAsking(ms: number) {
+      for (let t = 0; t < ms; t += 250) {
+        store.getRegister(PK)
+        await vi.advanceTimersByTimeAsync(250)
+      }
+    }
+
+    await keepAsking(250)
     expect(mockRetrieve).toHaveBeenCalledTimes(1)
 
-    // Recomputed again and again, as a poll list would
-    for (let i = 0; i < 5; i++) await ask(store)
+    // First back off is 10 s, plus jitter
+    await keepAsking(9_750)
     expect(mockRetrieve).toHaveBeenCalledTimes(1)
-
-    // First back off is 10 s
-    await vi.advanceTimersByTimeAsync(10_000)
-    await ask(store)
+    await keepAsking(500)
     expect(mockRetrieve).toHaveBeenCalledTimes(2)
 
     // The next one is longer: 20 s
-    await vi.advanceTimersByTimeAsync(10_000)
-    await ask(store)
+    await keepAsking(19_500)
     expect(mockRetrieve).toHaveBeenCalledTimes(2)
-    await vi.advanceTimersByTimeAsync(10_000)
-    await ask(store)
+    await keepAsking(750)
     expect(mockRetrieve).toHaveBeenCalledTimes(3)
+  })
+
+  test.each([
+    ['server', serverError()],
+    ['network', new NetworkError()]
+  ])('retries by itself after a %s error', async (_, error) => {
+    mockRetrieve.mockRejectedValueOnce(error)
+    mockRetrieve.mockResolvedValue(register)
+    const store = useERStore()
+    // Cached until the register arrives, so it won't ask a second time
+    const cached = computed(() => store.getRegister(PK))
+    expect(cached.value).toBeUndefined()
+    await vi.advanceTimersByTimeAsync(JITTER_MS)
+    expect(mockRetrieve).toHaveBeenCalledTimes(1)
+    expect(cached.value).toBeUndefined()
+
+    await vi.advanceTimersByTimeAsync(10_000 + JITTER_MS)
+    expect(mockRetrieve).toHaveBeenCalledTimes(2)
+    expect(cached.value).toBe(register)
   })
 
   test('backs off after a network error too', async () => {
@@ -120,5 +147,25 @@ describe('getRegister', () => {
     for (const handler of changedHandlers) handler({ pk: PK })
     await ask(store)
     expect(mockRetrieve).toHaveBeenCalledTimes(2)
+  })
+
+  test('a register arriving over the socket cancels the retry', async () => {
+    mockRetrieve.mockRejectedValue(serverError())
+    const store = useERStore()
+    await ask(store)
+    for (const handler of changedHandlers) handler({ pk: PK })
+    await vi.advanceTimersByTimeAsync(60_000)
+    expect(mockRetrieve).toHaveBeenCalledTimes(1)
+  })
+
+  test('a register arriving with the meeting cancels the retry', async () => {
+    mockRetrieve.mockRejectedValue(serverError())
+    mockList.mockResolvedValue([register])
+    const store = useERStore()
+    await ask(store)
+    expect(vi.getTimerCount()).toBe(1)
+    await store.fetchMeetingRegisters(1)
+    expect(vi.getTimerCount()).toBe(0)
+    expect(store.getRegister(PK)).toBe(register)
   })
 })

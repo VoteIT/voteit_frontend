@@ -50,11 +50,21 @@ export default defineStore('electoralRegisters', () => {
   /**
    * Registers that failed to load, and when we may ask again. Without this,
    * every re-evaluation of a computed asking for a broken register would fire
-   * off another request.
+   * off another request. The retry is scheduled rather than left to the next
+   * caller, as a cached computed won't ask again until the register arrives.
    */
-  const failedRegisters = new Map<number, { tries: number; retryAt: number }>()
+  const failedRegisters = new Map<
+    number,
+    { tries: number; retryAt: number; timer?: ReturnType<typeof setTimeout> }
+  >()
+
+  function clearFailure(pk: number) {
+    clearTimeout(failedRegisters.get(pk)?.timer)
+    failedRegisters.delete(pk)
+  }
+
   // A register arriving by other means needs no more asking for
-  electoralRegisterType.onChanged((er) => failedRegisters.delete(er.pk))
+  electoralRegisterType.onChanged((er) => clearFailure(er.pk))
 
   function registerFailed(pk: number, error: unknown) {
     console.error(`Fetching electoral register ${pk} failed`, error)
@@ -64,9 +74,11 @@ export default defineStore('electoralRegisters', () => {
       return
     }
     const tries = (failedRegisters.get(pk)?.tries ?? 0) + 1
+    const delay = Math.min(2 ** tries * 5_000, MAX_RETRY_DELAY_MS)
     failedRegisters.set(pk, {
       tries,
-      retryAt: Date.now() + Math.min(2 ** tries * 5_000, MAX_RETRY_DELAY_MS)
+      retryAt: Date.now() + delay,
+      timer: setTimeout(() => fetchRegister(pk), delay)
     })
   }
 
@@ -78,7 +90,7 @@ export default defineStore('electoralRegisters', () => {
     fetchingRegisters.add(pk)
     try {
       registers.set(pk, await electoralRegisterType.api.retrieve(pk))
-      failedRegisters.delete(pk)
+      clearFailure(pk)
     } catch (e) {
       registerFailed(pk, e)
     } finally {
@@ -88,7 +100,10 @@ export default defineStore('electoralRegisters', () => {
 
   async function fetchMeetingRegisters(meeting: number) {
     const data = await electoralRegisterType.api.list({ meeting })
-    for (const er of data) registers.set(er.pk, er)
+    for (const er of data) {
+      registers.set(er.pk, er)
+      clearFailure(er.pk)
+    }
   }
 
   function getRegister(pk: number) {
