@@ -173,10 +173,17 @@ const allTags = computed(
 )
 provide(TagsKey, allTags)
 
+/**
+ * An emptied number field holds an empty string, but the API requires null
+ */
+function emptyVotesToNull(data: Partial<MeetingGroup>): Partial<MeetingGroup> {
+  return (data.votes as unknown) === '' ? { ...data, votes: null } : data
+}
+
 async function createGroup(data: Partial<MeetingGroup>) {
   if (!authStore.user) throw new Error('User not authenticated')
   await meetingGroupType.api.add({
-    ...data,
+    ...emptyVotesToNull(data),
     meeting: meetingId.value
     // body: '',
     // tags: [],
@@ -184,7 +191,8 @@ async function createGroup(data: Partial<MeetingGroup>) {
 }
 
 function changeGroup(pk: number) {
-  return (data: Partial<MeetingGroup>) => meetingGroupType.api.patch(pk, data)
+  return (data: Partial<MeetingGroup>) =>
+    meetingGroupType.api.patch(pk, emptyVotesToNull(data))
 }
 
 function alertBlocked(title: string, blocked: GroupDeleteBlockers) {
@@ -421,7 +429,7 @@ const deleteSelected = handler(async () => {
                 min="0"
                 :rules="[rules.min(0)]"
                 type="number"
-                v-model="formData.votes"
+                v-model.number="formData.votes"
               />
             </DefaultForm>
           </template>
@@ -596,7 +604,7 @@ const deleteSelected = handler(async () => {
                   min="0"
                   :rules="[rules.min(0)]"
                   type="number"
-                  v-model="formData.votes"
+                  v-model.number="formData.votes"
                 />
               </DefaultForm>
             </template>

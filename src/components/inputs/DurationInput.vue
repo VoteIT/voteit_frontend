@@ -5,12 +5,13 @@ defineProps<{ errorMessages?: string | string[] }>()
 const model = defineModel<number>({ default: 0 })
 
 const duration = reactive({
-  minutes: String(Math.floor(model.value / 60)),
-  seconds: String(model.value % 60)
+  minutes: Math.floor(model.value / 60),
+  seconds: model.value % 60
 })
 
 watch(duration, ({ minutes, seconds }) => {
-  model.value = Number(minutes) * 60 + Number(seconds)
+  // An emptied field holds '', which would turn the sum into a string
+  model.value = minutes * 60 + (seconds || 0)
 })
 </script>
 
@@ -23,7 +24,7 @@ watch(duration, ({ minutes, seconds }) => {
         :error="!!errorMessages?.length"
         hide-details
         :label="$t('input.minutes')"
-        v-model="duration.minutes"
+        v-model.number="duration.minutes"
       />
       <div class="mr-1"></div>
       <v-text-field
@@ -33,7 +34,7 @@ watch(duration, ({ minutes, seconds }) => {
         :error="!!errorMessages?.length"
         hide-details
         :label="$t('input.seconds')"
-        v-model="duration.seconds"
+        v-model.number="duration.seconds"
       />
     </div>
   </v-input>

@@ -22,7 +22,8 @@ export default function useRules(t: ComposerTranslation) {
 
   function required(value: unknown) {
     if (Array.isArray(value)) return !!value.length || t('rules.required')
-    return !!value || t('rules.required')
+    // Numeric fields may hold 0, which is a value
+    return value === 0 || !!value || t('rules.required')
   }
 
   function max(max: number) {
@@ -35,8 +36,10 @@ export default function useRules(t: ComposerTranslation) {
   }
 
   function min(min: number) {
-    return (value: string) =>
-      !value || Number(value) >= min || t('rules.minValue', min)
+    return (value: string | number | null | undefined) =>
+      // Only skip empty values, 0 must be checked
+      (!value && value !== 0) ||
+      Number(value) >= min || t('rules.minValue', min)
   }
 
   function minLength(min: number) {

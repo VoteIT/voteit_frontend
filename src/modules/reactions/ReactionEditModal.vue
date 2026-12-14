@@ -62,7 +62,7 @@ const transformedData = computed(() => {
 })
 const previewActive = ref(true)
 const previewCount = computed(() => {
-  const selected = Number(formData.target) || 100
+  const selected = formData.target || 100
   return previewActive.value ? selected : selected - 1
 })
 const submitting = ref(false)
@@ -173,7 +173,7 @@ async function save() {
         </div>
         <v-text-field
           type="number"
-          v-model="formData.target"
+          v-model.number="formData.target"
           :label="$t('reaction.threshold')"
           :rules="[rules.min(0)]"
           :hint="$t('reaction.thresholdHint')"

@@ -8,6 +8,9 @@ const rules = useRules(((key: string) => key) as ComposerTranslation)
 test('Required rule', () => {
   expect(rules.required('any')).toBe(true)
   expect(rules.required('')).toBe('rules.required')
+  expect(rules.required(null)).toBe('rules.required')
+  expect(rules.required(undefined)).toBe('rules.required')
+  expect(rules.required(0)).toBe(true)
 })
 
 test('Min max rules', () => {
@@ -15,6 +18,10 @@ test('Min max rules', () => {
   expect(rules.max(3)('4')).toBe('rules.maxValue')
   expect(rules.min(3)('3')).toBe(true)
   expect(rules.min(3)('2')).toBe('rules.minValue')
+  expect(rules.min(0)(0)).toBe(true)
+  expect(rules.min(1)(0)).toBe('rules.minValue')
+  expect(rules.min(1)('')).toBe(true)
+  expect(rules.min(1)(null)).toBe(true)
 })
 
 test('Min max length rules', () => {

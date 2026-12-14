@@ -14,7 +14,7 @@ export default function useVoteRetention() {
     () => !!orgStore.organisation?.auto_clear_votes
   )
 
-  const days = shallowRef<number | string | undefined>(savedDays.value)
+  const days = shallowRef(savedDays.value)
   const autoClear = shallowRef(savedAutoClear.value)
 
   // Follow saved values, without touching the draft when other organisation fields change
@@ -36,13 +36,15 @@ export default function useVoteRetention() {
       changed.value &&
       autoClear.value &&
       (!savedAutoClear.value ||
-        (savedDays.value !== undefined && Number(days.value) < savedDays.value))
+        (days.value !== undefined &&
+          savedDays.value !== undefined &&
+          days.value < savedDays.value))
   )
 
   async function save() {
     await orgStore.updateOrganisation({
       auto_clear_votes: autoClear.value,
-      vote_retention_days: Number(days.value)
+      vote_retention_days: days.value
     })
   }
 

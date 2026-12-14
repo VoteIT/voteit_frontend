@@ -72,7 +72,7 @@ async function purgeInactive() {
               min="0"
               max="72"
               type="number"
-              v-model="hours"
+              v-model.number="hours"
             />
             <v-btn
               class="rounded-s-0 h-auto"
