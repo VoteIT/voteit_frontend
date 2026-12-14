@@ -314,7 +314,6 @@
     },
     "mainSubstDelegate": {
       "change": "Ændr",
-      "confirmReturn": "Flyt stemmen tilbage fra {target} til {source}?",
       "display": "Vis",
       "from": "Fra",
       "handle": "Håndter",

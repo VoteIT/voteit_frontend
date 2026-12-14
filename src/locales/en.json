@@ -314,7 +314,6 @@
     },
     "mainSubstDelegate": {
       "change": "Change",
-      "confirmReturn": "Return the vote from {target} to {source}?",
       "display": "Display",
       "from": "From",
       "handle": "Handle",

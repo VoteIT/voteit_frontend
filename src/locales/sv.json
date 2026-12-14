@@ -314,7 +314,6 @@
     },
     "mainSubstDelegate": {
       "change": "Ändra",
-      "confirmReturn": "Flytta tillbaka rösten från {target} till {source}?",
       "display": "Visa",
       "from": "Från",
       "handle": "Hantera",
