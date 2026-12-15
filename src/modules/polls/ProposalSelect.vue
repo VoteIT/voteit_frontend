@@ -1,10 +1,17 @@
 <script setup lang="ts">
+import { computed, shallowRef, watch } from 'vue'
+import { createReusableTemplate } from '@vueuse/core'
 import type { ValidationRule } from 'vuetify'
+
+import Dropdown from '@/components/Dropdown.vue'
 
 import type { Proposal } from '../proposals/types'
 import ProposalSheet from '../proposals/ProposalSheet.vue'
 
-defineProps<{
+const props = defineProps<{
+  /** Proposals matching this are listed apart, in a dropdown */
+  dropdownFilter?: (p: Proposal) => boolean
+  dropdownTitle?: (selected: number, count: number) => string
   errorMessages?: string | string[]
   /** Show only the selected proposals, and don't allow changes */
   locked?: boolean
@@ -13,52 +20,87 @@ defineProps<{
 }>()
 
 const selected = defineModel<number[]>({ required: true })
+
+const [DefineItem, ReuseItem] = createReusableTemplate<{ p: Proposal }>()
+
+const mainProposals = computed(() => {
+  const filter = props.dropdownFilter
+  return filter ? props.proposals.filter((p) => !filter(p)) : props.proposals
+})
+const dropdownProposals = computed(() => {
+  const filter = props.dropdownFilter
+  return filter ? props.proposals.filter(filter) : []
+})
+const dropdownSelectedCount = computed(
+  () =>
+    dropdownProposals.value.filter((p) => selected.value.includes(p.pk)).length
+)
+const dropdownOpen = shallowRef(false)
+// Selected proposals stay in view while locked
+watch(
+  () => props.locked,
+  (locked) => {
+    if (locked && dropdownSelectedCount.value) dropdownOpen.value = true
+  }
+)
 </script>
 
 <template>
+  <DefineItem v-slot="{ p }">
+    <v-item :value="p.pk" v-slot="{ isSelected, toggle }">
+      <v-expand-transition>
+        <ProposalSheet
+          v-show="!locked || isSelected"
+          border
+          class="proposal-select"
+          :class="{
+            isSelected,
+            'cursor-pointer': !locked,
+            'cursor-not-allowed': locked
+          }"
+          :proposal="p"
+          @click="!locked && toggle?.()"
+        >
+          <template #actions>
+            <v-fade-transition>
+              <v-icon
+                v-if="isSelected"
+                :color="locked ? 'secondary' : 'success'"
+                icon="mdi-check-circle"
+                size="x-large"
+              />
+            </v-fade-transition>
+          </template>
+        </ProposalSheet>
+      </v-expand-transition>
+    </v-item>
+  </DefineItem>
   <v-input
     :error-messages="errorMessages"
     hide-details="auto"
     :model-value="selected"
     :rules="rules"
   >
+    <!-- One group for both lists: a group drops values it has no item for -->
     <v-item-group
       class="d-flex flex-column ga-3 flex-grow-1"
       multiple
       v-model="selected"
     >
-      <v-item
-        v-for="p in proposals"
-        :key="p.pk"
-        :value="p.pk"
-        v-slot="{ isSelected, toggle }"
+      <ReuseItem v-for="p in mainProposals" :key="p.pk" :p="p" />
+      <!-- Eager, so its items stay registered with the group while closed -->
+      <Dropdown
+        v-if="dropdownProposals.length && (!locked || dropdownSelectedCount)"
+        eager
+        :title="
+          dropdownTitle?.(dropdownSelectedCount, dropdownProposals.length)
+        "
+        v-model="dropdownOpen"
       >
-        <v-expand-transition>
-          <ProposalSheet
-            v-show="!locked || isSelected"
-            border
-            class="proposal-select"
-            :class="{
-              isSelected,
-              'cursor-pointer': !locked,
-              'cursor-not-allowed': locked
-            }"
-            :proposal="p"
-            @click="!locked && toggle?.()"
-          >
-            <template #actions>
-              <v-fade-transition>
-                <v-icon
-                  v-if="isSelected"
-                  :color="locked ? 'secondary' : 'success'"
-                  icon="mdi-check-circle"
-                  size="x-large"
-                />
-              </v-fade-transition>
-            </template>
-          </ProposalSheet>
-        </v-expand-transition>
-      </v-item>
+        <div class="d-flex flex-column ga-3 my-2">
+          <ReuseItem v-for="p in dropdownProposals" :key="p.pk" :p="p" />
+        </div>
+      </Dropdown>
     </v-item-group>
   </v-input>
 </template>
