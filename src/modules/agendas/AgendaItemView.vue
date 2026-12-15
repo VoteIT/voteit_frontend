@@ -26,7 +26,8 @@ import useDiscussionStore from '../discussions/useDiscussionStore'
 import useMeeting from '../meetings/useMeeting'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 import useProposalStore from '../proposals/useProposalStore'
-import { Proposal, ProposalState } from '../proposals/types'
+import { Proposal } from '../proposals/types'
+import { isPollable } from '../proposals/constants'
 import { TagClickHandlerKey, TagsKey } from '../meetings/useTags'
 import PollList from '../polls/PollList.vue'
 import usePollStore from '../polls/usePollStore'
@@ -153,8 +154,8 @@ function getAgendaMenuContext(menu: string) {
   }
 }
 
-const hasPublishedProposals = computed(() =>
-  anyAiProposal(agendaId.value, (p) => p.state === ProposalState.Published)
+const hasPollableProposals = computed(() =>
+  anyAiProposal(agendaId.value, isPollable)
 )
 
 const editDescription = shallowRef(false)
@@ -163,7 +164,7 @@ const menuItems = computed<MenuItem[]>(() => {
   const items: MenuItem[] = []
   if (canAddPoll.value) {
     items.push({
-      disabled: !hasPublishedProposals.value,
+      disabled: !hasPollableProposals.value,
       title: t('poll.new'),
       prependIcon: 'mdi-star-plus',
       to: toNewPoll.value
@@ -252,7 +253,7 @@ provide(TagClickHandlerKey, async (tagName) => {
         >
           <template #actions v-if="canAddPoll">
             <v-btn
-              :disabled="!hasPublishedProposals"
+              :disabled="!hasPollableProposals"
               icon="mdi-star-plus"
               size="small"
               :to="toNewPoll"
