@@ -4,7 +4,8 @@ import { useI18n } from 'vue-i18n'
 
 import Dropdown from '@/components/Dropdown.vue'
 import useErrorHandler from '@/composables/useErrorHandler'
-import { ProposalState } from '../proposals/types'
+import { isPollable } from '../proposals/constants'
+import { Proposal, ProposalState } from '../proposals/types'
 import useProposalStore from '../proposals/useProposalStore'
 
 import { pollType } from './contentTypes'
@@ -41,10 +42,18 @@ const selectedProposals = shallowRef([...props.poll.proposals])
 const availableProposals = computed(() =>
   getAiProposals(
     props.poll.agenda_item,
-    (p) =>
-      p.state === ProposalState.Published || props.poll.proposals.includes(p.pk)
+    (p) => isPollable(p) || props.poll.proposals.includes(p.pk)
   )
 )
+// Approved, denied or in another vote, and not in this poll: listed apart
+function isOtherProposal(p: Proposal) {
+  return (
+    p.state !== ProposalState.Published && !props.poll.proposals.includes(p.pk)
+  )
+}
+function getOtherTitle(selected: number, count: number) {
+  return t('poll.otherStateProposals', { selected, count }, count)
+}
 
 function proposalCountRule(value: number[]) {
   if (!pollMethod.value || acceptsProposalCount(pollMethod.value, value.length))
@@ -136,6 +145,8 @@ async function save() {
       <ProposalSelect
         class="my-2"
         :error-messages="fieldErrors.proposals"
+        :dropdown-filter="isOtherProposal"
+        :dropdown-title="getOtherTitle"
         :proposals="availableProposals"
         :rules="[proposalCountRule]"
         v-model="selectedProposals"
