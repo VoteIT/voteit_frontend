@@ -4,7 +4,9 @@ import { createReusableTemplate } from '@vueuse/core'
 import type { ValidationRule } from 'vuetify'
 
 import Dropdown from '@/components/Dropdown.vue'
+import WorkflowState from '@/components/WorkflowState.vue'
 
+import { proposalType } from '../proposals/contentTypes'
 import type { Proposal } from '../proposals/types'
 import ProposalSheet from '../proposals/ProposalSheet.vue'
 
@@ -49,29 +51,28 @@ watch(
   <DefineItem v-slot="{ p }">
     <v-item :value="p.pk" v-slot="{ isSelected, toggle }">
       <v-expand-transition>
-        <ProposalSheet
+        <div
           v-show="!locked || isSelected"
-          border
-          class="proposal-select"
+          class="d-flex ga-1 proposal-select"
           :class="{
             isSelected,
             'cursor-pointer': !locked,
             'cursor-not-allowed': locked
           }"
-          :proposal="p"
           @click="!locked && toggle?.()"
         >
-          <template #actions>
-            <v-fade-transition>
-              <v-icon
-                v-if="isSelected"
-                :color="locked ? 'secondary' : 'success'"
-                icon="mdi-check-circle"
-                size="x-large"
-              />
-            </v-fade-transition>
-          </template>
-        </ProposalSheet>
+          <v-sheet
+            class="selected-marker flex-shrink-0"
+            :color="isSelected ? 'success' : 'secondary'"
+            rounded
+            width="16"
+          />
+          <ProposalSheet border class="flex-grow-1 sheet" :proposal="p">
+            <template #actions>
+              <WorkflowState right :content-type="proposalType" :object="p" />
+            </template>
+          </ProposalSheet>
+        </div>
       </v-expand-transition>
     </v-item>
   </DefineItem>
@@ -108,8 +109,13 @@ watch(
 <style scoped lang="sass">
 .proposal-select
   opacity: .6
-  transition: opacity 250ms, border-color 250ms
+  transition: opacity 250ms
+  .sheet
+    transition: border-color 250ms
   &.isSelected
     opacity: 1
-    border-color: rgb(var(--v-theme-success)) !important
+    .sheet
+      border-color: rgb(var(--v-theme-success)) !important
+  .selected-marker
+    transition: background-color 250ms
 </style>
