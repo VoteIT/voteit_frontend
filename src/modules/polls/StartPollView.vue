@@ -51,7 +51,9 @@ const pollableAgendaItems = computed(() => {
     .filter((ai) => canAddPoll(ai) && getPollableProposals(ai.pk).length)
     .map((ai) => ({
       ai,
-      to: { name: 'pollStartAI', params: { aid: ai.pk } },
+      to: agendaId.value
+        ? undefined
+        : { name: 'pollStartAI', params: { aid: ai.pk } },
       subtitle: t('proposal.proposalCount', getPollableProposals(ai.pk).length),
       title: ai.title
     }))
@@ -175,31 +177,34 @@ watch(agendaId, () => {
       <header class="mb-4">
         <h1>{{ $t('poll.start') }}</h1>
       </header>
-      <h2 class="mb-2">
-        {{ $t('step', 1) }}: {{ $t('poll.selectAgendaItem') }}
-      </h2>
+      <div class="d-flex mb-2">
+        <h2 class="flex-grow-1">
+          {{ $t('step', 1) }}: {{ $t('poll.selectAgendaItem') }}
+        </h2>
+        <v-fade-transition>
+          <v-btn
+            v-if="agendaId"
+            prepend-icon="mdi-undo-variant"
+            size="small"
+            :text="$t('poll.selectAgendaItem')"
+            :to="{ name: 'pollStart' }"
+            variant="tonal"
+          />
+        </v-fade-transition>
+      </div>
       <v-alert
         class="mt-4"
         v-if="!pollableAgendaItems.length"
         type="info"
         :text="$t('poll.noPollableAgendaItems')"
       />
-      <v-list bg-color="transparent">
+      <v-list>
         <v-list-item
           v-show="!agendaId || agendaId === ai.pk"
-          v-for="{ ai, ...bind } in pollableAgendaItems"
+          v-for="{ ai, ...props } in pollableAgendaItems"
           :key="ai.pk"
-          v-bind="bind"
-        >
-          <template #append v-if="agendaId === ai.pk">
-            <v-btn
-              size="small"
-              variant="text"
-              icon="mdi-close"
-              :to="{ name: 'pollStart' }"
-            />
-          </template>
-        </v-list-item>
+          v-bind="props"
+        />
       </v-list>
       <template v-if="agendaId">
         <div class="d-flex my-2">
