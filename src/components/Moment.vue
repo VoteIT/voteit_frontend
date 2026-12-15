@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watchEffect } from 'vue'
-import { useIntervalFn } from '@vueuse/shared'
+import { useIntervalFn } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 
 import { durationToString } from '@/utils'
