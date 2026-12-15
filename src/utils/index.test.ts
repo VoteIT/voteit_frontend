@@ -9,6 +9,7 @@ import {
   durationToString,
   getFieldSorter,
   getFullName,
+  naturalCompare,
   orderBy,
   setEquals,
   shared,
@@ -115,6 +116,26 @@ test('getFullName', () => {
       anonymised: '2026-12-01T00:00:00Z'
     })
   ).toEqual('Removed user (7)')
+})
+
+test('naturalCompare', () => {
+  expect(['Item 10', 'item 2', 'Item 1'].sort(naturalCompare('en'))).toEqual([
+    'Item 1',
+    'item 2',
+    'Item 10'
+  ])
+  expect(['ö', 'å', 'ä', 'z'].sort(naturalCompare('sv'))).toEqual([
+    'z',
+    'å',
+    'ä',
+    'ö'
+  ])
+  // Defaults to the current locale
+  expect(['§ 10', '§ 2', '§ 1'].sort(naturalCompare())).toEqual([
+    '§ 1',
+    '§ 2',
+    '§ 10'
+  ])
 })
 
 test('getFieldSorter', () => {

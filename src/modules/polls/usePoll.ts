@@ -1,7 +1,7 @@
 import { computed, Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { orderBy, stripHTML } from '@/utils'
+import { naturalCompare, orderBy, stripHTML } from '@/utils'
 import useAuthStore from '../auth/useAuthStore'
 import useElectoralRegister from '../meetings/electoralRegisters/useElectoralRegister'
 import type { Proposal } from '../proposals/types'
@@ -18,6 +18,21 @@ import { pollPlugins } from './registry'
 import { PollState } from './types'
 import usePollStore from './usePollStore'
 import { isClearedVote } from './utils'
+
+/**
+ * Sort proposals by text, with numbers in number order. Ties keep chronological order.
+ */
+function sortAlphabetically(proposals: Proposal[]) {
+  const compare = naturalCompare()
+  return proposals
+    .map((proposal) => ({ proposal, text: stripHTML(proposal.body) }))
+    .sort(
+      (a, b) =>
+        compare(a.text, b.text) ||
+        a.proposal.created.localeCompare(b.proposal.created)
+    )
+    .map(({ proposal }) => proposal)
+}
 
 export default function usePoll(pollRef: Ref<number | undefined>) {
   const { t } = useI18n()
@@ -97,23 +112,17 @@ export default function usePoll(pollRef: Ref<number | undefined>) {
   const voteComponent = computed(() => pollPlugin.value?.voteComponent)
   const resultComponent = computed(() => pollPlugin.value?.resultComponent)
 
-  /**
-   * Get sorting value for proposal, based on poll settings
-   */
-  function getProposalSortValue(proposal: Proposal) {
-    switch (poll.value?.p_ord) {
-      case 'a':
-        return stripHTML(proposal.body).toLocaleLowerCase()
-      case 'r':
-        return getUserRandomSortValue(proposal.pk)
-      default:
-        return proposal.created
-    }
-  }
-
   const proposals = computed(() => {
     if (!poll.value) return []
-    return orderBy(getProposals(poll.value.proposals), getProposalSortValue)
+    const items = getProposals(poll.value.proposals)
+    switch (poll.value.p_ord) {
+      case 'a':
+        return sortAlphabetically(items)
+      case 'r':
+        return orderBy(items, (p) => getUserRandomSortValue(p.pk))
+      default:
+        return orderBy(items, 'created')
+    }
   })
   const approved = computed(() => {
     if (!poll.value?.result) return []

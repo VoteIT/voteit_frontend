@@ -146,6 +146,7 @@
     "itemCount": "Mötet har inga dagordningspunkter | Mötet har en dagordningspunkt | Mötet har {count} dagordningspunkter",
     "newItem": "Ny dagordningspunkt",
     "ordering": "Ändra ordning",
+    "sortAlphabetically": "Sortera alfabetiskt",
     "setTo": "Sätt som",
     "tagEditInfo": "Taggar - används som filter i dagordningsmenyn",
     "proposalBlocked": {

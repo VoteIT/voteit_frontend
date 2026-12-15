@@ -8,7 +8,7 @@ import { agendaItemType } from './contentTypes'
 import useAgenda from './useAgenda'
 import { AgendaItem } from './types'
 import { meetingType } from '../meetings/contentTypes'
-import { arrayEquals, dialogAlert, minTime } from '@/utils'
+import { arrayEquals, dialogAlert, minTime, naturalCompare } from '@/utils'
 import useAgendaStore from './useAgendaStore'
 
 const emit = defineEmits<{
@@ -34,6 +34,13 @@ const agendaItems = computed({
     agendaItemOrder.value = agendaItems.map((ai) => ai.pk)
   }
 })
+
+function sortAlphabetically() {
+  const compare = naturalCompare()
+  agendaItems.value = [...agendaItems.value].sort((a, b) =>
+    compare(a.title, b.title)
+  )
+}
 
 const listElement = ref<ComponentPublicInstance | null>(null)
 useSortable(listElement, agendaItems)
@@ -67,6 +74,14 @@ watch(agenda, (agendaItems) => {
 
 <template>
   <div>
+    <div class="mb-2">
+      <v-btn
+        prepend-icon="mdi-sort-alphabetical-ascending"
+        :text="$t('agenda.sortAlphabetically')"
+        variant="text"
+        @click="sortAlphabetically"
+      />
+    </div>
     <v-list class="mb-3" ref="listElement" border density="compact" rounded>
       <v-list-item
         v-for="element in agendaItems"

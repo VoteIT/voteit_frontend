@@ -4,6 +4,10 @@ Document notable changes here.
 
 Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, API changes accours on minor version bumps, but never on patch version bumps.
 
+## 1.10.1 (unreleased)
+
+- Sorting: Alphabetical proposal order in polls sorts numbers by value ("2" before "10") and follows the language's alphabet. Agenda ordering has a button that sorts the items alphabetically the same way. [#459](https://github.com/VoteIT/voteit_frontend/issues/459)
+
 ## 1.10.0 (2026-12-15)
 
 Version 1.9 is skipped, to keep frontend and backend versions in sync.

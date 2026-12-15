@@ -146,6 +146,7 @@
     "itemCount": "Mødet har ingen dagsordenspunkter | Mødet har ét dagsordenspunkt | Mødet har {count} dagsordenspunkter",
     "newItem": "Nyt dagsordenspunkt",
     "ordering": "Ændr rækkefølge",
+    "sortAlphabetically": "Sortér alfabetisk",
     "setTo": "Sæt til",
     "tagEditInfo": "Tags - bruges som filtre i dagsordensmenuen",
     "proposalBlocked": {
