@@ -4,7 +4,7 @@ Document notable changes here.
 
 Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, API changes accours on minor version bumps, but never on patch version bumps.
 
-## 1.10.0 (unreleased)
+## 1.10.0 (2026-12-15)
 
 Version 1.9 is skipped, to keep frontend and backend versions in sync.
 
