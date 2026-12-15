@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
 
 import { type Author, isGroupAuthor, isUserAuthor } from './types'
 import useMeeting from './useMeeting'
@@ -8,6 +8,7 @@ import User from '@/components/User.vue'
 import useUserDetails from '../organisations/useUserDetails'
 import { useI18n } from 'vue-i18n'
 import { getDisplayName } from '@/utils'
+import { UserPopupKey } from '@/injectionKeys'
 
 const { t } = useI18n()
 const { isModerator, meetingId } = useMeeting()
@@ -19,6 +20,8 @@ const props = defineProps<{
   prependText?: string
   icon?: boolean
 }>()
+
+const noPopup = !inject(UserPopupKey, true)
 
 const group = computed(() =>
   props.author.meeting_group
@@ -51,11 +54,12 @@ const groupUserId = computed(() => {
     location-strategy="connected"
     location="top center"
     origin="auto"
+    :disabled="noPopup"
     :scrim="false"
     :transition="false"
   >
     <template #activator="{ props }">
-      <span v-bind="props" class="cursor-pointer">
+      <span v-bind="props" :class="{ 'cursor-pointer': !noPopup }">
         <v-icon v-if="icon" size="small" class="mr-1" style="margin-top: -1px"
           >mdi-account-multiple</v-icon
         >

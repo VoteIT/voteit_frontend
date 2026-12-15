@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
 
+import { UserPopupKey } from '@/injectionKeys'
 import { getFullName } from '@/utils'
 import useMeetingId from '@/modules/meetings/useMeetingId'
 import useUserDetails from '@/modules/organisations/useUserDetails'
@@ -13,12 +14,14 @@ const props = defineProps<{
   userid?: boolean
 }>()
 
+const popup = inject(UserPopupKey, true)
+
 const { getUser } = useUserDetails(useMeetingId())
 const user = computed(() => getUser(props.pk))
 </script>
 
 <template>
-  <span v-if="noPopup && user" v-bind="props">
+  <span v-if="(noPopup || !popup) && user" v-bind="props">
     {{ getFullName(user) }}
     <small v-if="userid && user.userid" class="text-secondary">
       ({{ user.userid }})

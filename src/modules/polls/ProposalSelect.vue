@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, shallowRef, watch } from 'vue'
+import { computed, provide, shallowRef, watch } from 'vue'
 import { createReusableTemplate } from '@vueuse/core'
 import type { ValidationRule } from 'vuetify'
 
+import { UserPopupKey } from '@/injectionKeys'
 import Dropdown from '@/components/Dropdown.vue'
 import WorkflowState from '@/components/WorkflowState.vue'
 
@@ -22,6 +23,9 @@ const props = defineProps<{
 }>()
 
 const selected = defineModel<number[]>({ required: true })
+
+// A click anywhere on a proposal selects it
+provide(UserPopupKey, false)
 
 const [DefineItem, ReuseItem] = createReusableTemplate<{ p: Proposal }>()
 
