@@ -3,7 +3,7 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
-import { dialogAlert, slugify } from '@/utils'
+import { dialogAlert, slugify, stripHTML } from '@/utils'
 import { ThemeColor } from '@/utils/types'
 
 import useErrorHandler from '@/composables/useErrorHandler'
@@ -15,7 +15,7 @@ import useAgendaItem from '../agendas/useAgendaItem'
 import useMeeting from '../meetings/useMeeting'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 import useProposalStore from '../proposals/useProposalStore'
-import { Proposal, ProposalState } from '../proposals/types'
+import { isDiffProposal, Proposal, ProposalState } from '../proposals/types'
 import { isPollable } from '../proposals/constants'
 
 import { Conditional, PollBaseSettings, PollCriteria } from './methods/types'
@@ -27,6 +27,7 @@ import { pollType } from './contentTypes'
 import { PollPlugin, pollPlugins } from './registry'
 import ProposalSelect from './ProposalSelect.vue'
 import StartPollForm from './StartPollForm.vue'
+import Tag from '@/components/Tag.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -65,6 +66,10 @@ function isOtherProposal(p: Proposal) {
 }
 function getOtherTitle(selected: number, count: number) {
   return t('poll.otherStateProposals', { selected, count }, count)
+}
+// Diff proposals have a plain text body
+function getProposalText(p: Proposal) {
+  return isDiffProposal(p) ? p.body : stripHTML(p.body)
 }
 const selectedProposals = computed(() =>
   availableProposals.value.filter((p) =>
@@ -212,11 +217,22 @@ watch(agendaId, () => {
             />
           </v-fade-transition>
         </div>
+        <v-list v-if="pickMethod" class="mb-4">
+          <v-list-item
+            v-for="p in selectedProposals"
+            :key="p.pk"
+            :subtitle="getProposalText(p)"
+          >
+            <template #title>
+              <Tag :name="p.prop_id" />
+            </template>
+          </v-list-item>
+        </v-list>
         <ProposalSelect
+          v-else
           class="mb-4"
           :dropdown-filter="isOtherProposal"
           :dropdown-title="getOtherTitle"
-          :locked="pickMethod"
           :proposals="availableProposals"
           v-model="selectedProposalIds"
         />

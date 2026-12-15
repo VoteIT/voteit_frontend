@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, provide, shallowRef, watch } from 'vue'
+import { computed, provide, shallowRef } from 'vue'
 import { createReusableTemplate } from '@vueuse/core'
 import type { ValidationRule } from 'vuetify'
 
@@ -16,8 +16,6 @@ const props = defineProps<{
   dropdownFilter?: (p: Proposal) => boolean
   dropdownTitle?: (selected: number, count: number) => string
   errorMessages?: string | string[]
-  /** Show only the selected proposals, and don't allow changes */
-  locked?: boolean
   proposals: Proposal[]
   rules?: ValidationRule[]
 }>()
@@ -42,42 +40,28 @@ const dropdownSelectedCount = computed(
     dropdownProposals.value.filter((p) => selected.value.includes(p.pk)).length
 )
 const dropdownOpen = shallowRef(false)
-// Selected proposals stay in view while locked
-watch(
-  () => props.locked,
-  (locked) => {
-    if (locked && dropdownSelectedCount.value) dropdownOpen.value = true
-  }
-)
 </script>
 
 <template>
   <DefineItem v-slot="{ p }">
     <v-item :value="p.pk" v-slot="{ isSelected, toggle }">
-      <v-expand-transition>
-        <div
-          v-show="!locked || isSelected"
-          class="d-flex ga-1 proposal-select"
-          :class="{
-            isSelected,
-            'cursor-pointer': !locked,
-            'cursor-not-allowed': locked
-          }"
-          @click="!locked && toggle?.()"
-        >
-          <v-sheet
-            class="selected-marker flex-shrink-0"
-            :color="isSelected ? 'success' : 'secondary'"
-            rounded
-            width="16"
-          />
-          <ProposalSheet border class="flex-grow-1 sheet" :proposal="p">
-            <template #actions>
-              <WorkflowState right :content-type="proposalType" :object="p" />
-            </template>
-          </ProposalSheet>
-        </div>
-      </v-expand-transition>
+      <div
+        class="d-flex ga-1 cursor-pointer proposal-select"
+        :class="{ isSelected }"
+        @click="toggle?.()"
+      >
+        <v-sheet
+          class="selected-marker flex-shrink-0"
+          :color="isSelected ? 'success' : 'secondary'"
+          rounded
+          width="16"
+        />
+        <ProposalSheet border class="flex-grow-1 sheet" :proposal="p">
+          <template #actions>
+            <WorkflowState right :content-type="proposalType" :object="p" />
+          </template>
+        </ProposalSheet>
+      </div>
     </v-item>
   </DefineItem>
   <v-input
@@ -95,7 +79,7 @@ watch(
       <ReuseItem v-for="p in mainProposals" :key="p.pk" :p="p" />
       <!-- Eager, so its items stay registered with the group while closed -->
       <Dropdown
-        v-if="dropdownProposals.length && (!locked || dropdownSelectedCount)"
+        v-if="dropdownProposals.length"
         eager
         :title="
           dropdownTitle?.(dropdownSelectedCount, dropdownProposals.length)

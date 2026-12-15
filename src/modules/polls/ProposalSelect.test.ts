@@ -82,11 +82,4 @@ describe('ProposalSelect', () => {
     await wrapper.vm.$nextTick()
     expect(rule).toHaveBeenLastCalledWith([1, 4])
   })
-
-  test('hides the dropdown when locked without selections in it', async () => {
-    const wrapper = mountSelect({ locked: true, modelValue: [1] })
-    expect(wrapper.find('.dropdown-content').exists()).toBe(false)
-    await wrapper.setProps({ modelValue: [1, 3] })
-    expect(wrapper.find('.dropdown-content').exists()).toBe(true)
-  })
 })
