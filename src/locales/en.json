@@ -913,7 +913,7 @@
     "chooseMethod": "Choose voting method",
     "createAndStart": "Create and start",
     "noPublishedPolls": "There are no polls in this meeting yet.",
-    "noAiPublishedProposals": "This agenda item has no published proposals",
+    "noAiPollableProposals": "This agenda item has no proposals that can be voted on",
     "viewAndChangeVote": "View and change vote",
     "votedProgress": "No one has voted | {percentage} % has voted ({voted} / {total}) | {percentage} % has voted ({voted} / {total})",
     "voteAddedInfo": "Your vote has been accepted.\nYou can change your vote at any time until the poll is closed.",
@@ -1068,6 +1068,7 @@
     "proposalCountMin": "Select at least one proposal | Select at least {n} proposals",
     "proposalCountRange": "Select between {min} and {max} proposals",
     "selectedOfProposals": "{selected} out of {count} proposal | {selected} out of {count} proposals",
+    "otherStateProposals": "Approved, denied or in a vote: {selected} of {count} proposal | Approved, denied or in a vote: {selected} of {count} proposals",
     "methodNotChangeable": "The poll method can't be changed. If you want to use another method, delete this poll and start a new one.",
     "methodTitle": "Method: {method}"
   },

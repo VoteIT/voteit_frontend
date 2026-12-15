@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref, watch } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
@@ -9,6 +9,7 @@ import { ThemeColor } from '@/utils/types'
 import useErrorHandler from '@/composables/useErrorHandler'
 
 import usePermission from '@/composables/usePermission'
+import Dropdown from '@/components/Dropdown.vue'
 
 import useAgenda from '../agendas/useAgenda'
 import useAgendaItem from '../agendas/useAgendaItem'
@@ -16,6 +17,7 @@ import useMeeting from '../meetings/useMeeting'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 import useProposalStore from '../proposals/useProposalStore'
 import { ProposalState } from '../proposals/types'
+import { isPollable } from '../proposals/constants'
 
 import { Conditional, PollBaseSettings, PollCriteria } from './methods/types'
 import type { PollStartData } from './methods/types'
@@ -40,39 +42,55 @@ usePermission(isModerator, { to: meetingRoute }) // TODO canAddPoll might be dif
 
 useMeetingTitle(t('poll.start'))
 
-const selectedProposalIds = ref<number[]>([])
-function getPublishedProposals(agendaItem: number) {
-  return getAiProposals(agendaItem, (p) => p.state === ProposalState.Published)
+// One model per ProposalSelect: an item group drops values it has no item for
+const selectedPublishedIds = shallowRef<number[]>([])
+const selectedOtherIds = shallowRef<number[]>([])
+const selectedProposalIds = computed(() => [
+  ...selectedPublishedIds.value,
+  ...selectedOtherIds.value
+])
+function getPollableProposals(agendaItem: number) {
+  return getAiProposals(agendaItem, isPollable)
 }
 const pollableAgendaItems = computed(() => {
   return agenda.value
-    .filter((ai) => canAddPoll(ai) && getPublishedProposals(ai.pk).length)
+    .filter((ai) => canAddPoll(ai) && getPollableProposals(ai.pk).length)
     .map((ai) => ({
       ai,
       to: { name: 'pollStartAI', params: { aid: ai.pk } },
-      subtitle: t(
-        'proposal.proposalCount',
-        getPublishedProposals(ai.pk).length
-      ),
+      subtitle: t('proposal.proposalCount', getPollableProposals(ai.pk).length),
       title: ai.title
     }))
 })
-const availableProposals = computed(() => getPublishedProposals(agendaId.value))
+const availableProposals = computed(() => getPollableProposals(agendaId.value))
+const publishedProposals = computed(() =>
+  availableProposals.value.filter((p) => p.state === ProposalState.Published)
+)
+// Approved, denied or in another vote: listed apart, in a dropdown
+const otherProposals = computed(() =>
+  availableProposals.value.filter((p) => p.state !== ProposalState.Published)
+)
+const otherSelectedCount = computed(() => selectedOtherIds.value.length)
+const otherProposalsOpen = ref(false)
 const selectedProposals = computed(() =>
   availableProposals.value.filter((p) =>
     selectedProposalIds.value.includes(p.pk)
   )
 )
 
+// Toggles published proposals only, keeping any picked from the dropdown
 function toggleAll() {
-  if (selectedProposals.value.length === availableProposals.value.length) {
-    selectedProposalIds.value.length = 0
-  } else {
-    selectedProposalIds.value = availableProposals.value.map((p) => p.pk)
-  }
+  selectedPublishedIds.value =
+    selectedPublishedIds.value.length === publishedProposals.value.length
+      ? []
+      : publishedProposals.value.map((p) => p.pk)
 }
 
 const pickMethod = ref(false)
+// Selected proposals stay in view while picking a method
+watch(pickMethod, (value) => {
+  if (value && otherSelectedCount.value) otherProposalsOpen.value = true
+})
 
 function getCriterionProps(value: boolean | typeof Conditional) {
   if (value === Conditional) return { icon: 'mdi-help-circle' }
@@ -148,7 +166,9 @@ async function createPoll(
 
 watch(agendaId, () => {
   pickMethod.value = false
-  selectedProposalIds.value.length = 0
+  otherProposalsOpen.value = false
+  selectedPublishedIds.value = []
+  selectedOtherIds.value = []
 })
 </script>
 
@@ -203,14 +223,34 @@ watch(agendaId, () => {
         <ProposalSelect
           class="mb-4"
           :locked="pickMethod"
-          :proposals="availableProposals"
-          v-model="selectedProposalIds"
+          :proposals="publishedProposals"
+          v-model="selectedPublishedIds"
         />
+        <Dropdown
+          v-if="otherProposals.length && (!pickMethod || otherSelectedCount)"
+          class="mb-4"
+          :title="
+            $t(
+              'poll.otherStateProposals',
+              { selected: otherSelectedCount, count: otherProposals.length },
+              otherProposals.length
+            )
+          "
+          v-model="otherProposalsOpen"
+        >
+          <ProposalSelect
+            class="my-2"
+            :locked="pickMethod"
+            :proposals="otherProposals"
+            v-model="selectedOtherIds"
+          />
+        </Dropdown>
         <p v-if="!availableProposals.length">
-          <em>{{ $t('poll.noAiPublishedProposals') }}</em>
+          <em>{{ $t('poll.noAiPollableProposals') }}</em>
         </p>
         <div v-if="!pickMethod" class="btn-group mt-3">
           <v-btn
+            v-if="publishedProposals.length"
             color="primary"
             prepend-icon="mdi-check-all"
             :text="$t('all')"

@@ -913,7 +913,7 @@
     "chooseMethod": "Vælg afstemningsmetode",
     "createAndStart": "Opret og start",
     "noPublishedPolls": "Der er endnu ingen afstemninger i dette møde.",
-    "noAiPublishedProposals": "Dette dagsordenspunkt har ingen offentliggjorte forslag",
+    "noAiPollableProposals": "Dette dagsordenspunkt har ingen forslag, der kan stemmes om",
     "viewAndChangeVote": "Vis og ændr stemme",
     "votedProgress": "Ingen har stemt | {percentage} % har stemt ({voted} / {total}) | {percentage} % har stemt ({voted} / {total})",
     "voteAddedInfo": "Din stemme er modtaget.\nDu kan ændre din stemme når som helst, indtil afstemningen afsluttes.",
@@ -1068,6 +1068,7 @@
     "proposalCountMin": "Vælg mindst ét forslag | Vælg mindst {n} forslag",
     "proposalCountRange": "Vælg mellem {min} og {max} forslag",
     "selectedOfProposals": "{selected} ud af {count} forslag | {selected} ud af {count} forslag",
+    "otherStateProposals": "Vedtaget, forkastet eller til afstemning: {selected} ud af {count} forslag | Vedtaget, forkastet eller til afstemning: {selected} ud af {count} forslag",
     "methodNotChangeable": "Afstemningsmetoden kan ikke ændres. Hvis du vil bruge en anden metode, så slet denne afstemning og start en ny.",
     "methodTitle": "Metode: {method}"
   },

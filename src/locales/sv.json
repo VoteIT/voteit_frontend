@@ -913,7 +913,7 @@
     "chooseMethod": "Välj omröstningsmetod",
     "createAndStart": "Skapa och starta",
     "noPublishedPolls": "Det finns inga omröstningar i detta mötet ännu",
-    "noAiPublishedProposals": "Den här dagordningspunkten har inga förslag ännu",
+    "noAiPollableProposals": "Den här dagordningspunkten har inga förslag ännu",
     "viewAndChangeVote": "Visa och ändra röst",
     "votedProgress": "Ingen har röstat | {percentage} % har röstat ({voted} / {total}) | {percentage} % har röstat ({voted} / {total})",
     "voteAddedInfo": "Din röst har accepterats.\nDu kan ändra din röst fram till omröstningen avslutas.",
@@ -1068,6 +1068,7 @@
     "proposalCountMin": "Välj minst ett förslag | Välj minst {n} förslag",
     "proposalCountRange": "Välj mellan {min} och {max} förslag",
     "selectedOfProposals": "{selected} av {count} förslag | {selected} av {count} förslag",
+    "otherStateProposals": "Bifallna, avslagna eller under omröstning: {selected} av {count} förslag | Bifallna, avslagna eller under omröstning: {selected} av {count} förslag",
     "methodNotChangeable": "Omröstningsmetoden kan inte ändras. Om du vill använda en annan metod, radera den här omröstningen och starta en ny.",
     "methodTitle": "Metod: {method}"
   },
