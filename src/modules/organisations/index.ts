@@ -1,4 +1,5 @@
 import router from '@/router'
+import { createAtBoot } from '@/plugins/pinia'
 
 import { meetingListRequirement } from '../meetings/listRequirement'
 import AboutView from './AboutView.vue'
@@ -11,6 +12,7 @@ import {
 } from './useContactInfo'
 import { removalRequestsPanelRequirement } from './useRemovalRequests'
 import { tosPanelRequirement } from './useTermsOfService'
+import useOrgStore from './useOrgStore'
 
 router.addRoute({
   component: HomeView,
@@ -49,3 +51,6 @@ router.addRoute({
     ]
   }
 })
+
+// They listen to content types
+createAtBoot(useOrgStore)

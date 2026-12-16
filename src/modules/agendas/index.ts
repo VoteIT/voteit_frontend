@@ -1,5 +1,6 @@
 import { getApiLink } from '@/utils/restApi'
 import { noValidation, registerValidator } from '@/composables/useStateMachine'
+import { createAtBoot } from '@/plugins/pinia'
 
 import { meetingExportPlugins } from '../exportImport/registry'
 import { meetingSettingsPlugins } from '../meetings/registry'
@@ -10,6 +11,7 @@ import useMeetingStore from '../meetings/useMeetingStore'
 import useAgenda from './useAgenda'
 import { AgendaItem } from './types'
 import * as rules from './rules'
+import useAgendaStore from './useAgendaStore'
 
 meetingSettingsPlugins.register({
   id: 'agenda',
@@ -65,3 +67,6 @@ registerValidator(MACHINE, 'meeting_not_upcoming', (ai: AgendaItem, t) => {
     meeting?.state !== MeetingState.Upcoming || t('meeting.mustNotBeUpcoming')
   )
 })
+
+// They listen to content types
+createAtBoot(useAgendaStore)

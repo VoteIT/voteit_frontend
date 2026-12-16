@@ -1,4 +1,5 @@
 import router from '@/router'
+import { createAtBoot } from '@/plugins/pinia'
 import {
   meetingBubblePlugins,
   meetingSettingsPlugins
@@ -45,3 +46,6 @@ router.addRoute({
   // one channel stays with the view.
   meta: { load: [meetingRequirement, roomRequirement] }
 })
+
+// They listen to content types
+createAtBoot(userRoomStore)

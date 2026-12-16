@@ -6,7 +6,7 @@ import App from './App.vue'
 // import './registerServiceWorker'
 import router from './router'
 
-import pinia from './plugins/pinia'
+import pinia, { createBootStores } from './plugins/pinia'
 import { i18n } from './utils/locales'
 
 // REGISTER PLUGINS
@@ -39,6 +39,9 @@ import { startAppLoad } from './loader'
 import { startTagColors } from './modules/meetings/tagColors'
 
 const app = createApp(App).use(i18n).use(pinia).use(vuetify)
+
+// Stores listening to content types, so they're in place for the first message
+createBootStores()
 
 // Start the boot fetches now that pinia is installed. The guards await them,
 // so nothing is loaded or mounted until they're through.

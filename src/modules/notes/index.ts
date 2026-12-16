@@ -1,4 +1,5 @@
 import router from '@/router'
+import { createAtBoot } from '@/plugins/pinia'
 import { meetingNavPlugins, meetingSettingsPlugins } from '../meetings/registry'
 import { Meeting } from '../meetings/types'
 import useMeetingComponent from '../meetings/useMeetingComponent'
@@ -7,6 +8,7 @@ import { proposalButtonPlugins } from '../proposals/registry'
 import ControlPanel from './ControlPanel.vue'
 import ProposalNoteButton from './ProposalNoteButton.vue'
 import PersonalNotesView from './PersonalNotesView.vue'
+import useNotesStore from './useNotesStore'
 
 const COMPONENT_ID = 'notes'
 
@@ -49,3 +51,6 @@ router.addRoute('MeetingRouterView', {
   path: 'notes',
   component: PersonalNotesView
 })
+
+// They listen to content types
+createAtBoot(useNotesStore)

@@ -1,4 +1,7 @@
 import { any, filter } from 'itertools'
+
+import { createAtBoot } from '@/plugins/pinia'
+
 import { meetingSettingsPlugins } from '../meetings/registry'
 import { plenarySuggestions } from '../plenary/registry'
 import { proposalButtonPlugins } from '../proposals/registry'
@@ -55,3 +58,6 @@ plenarySuggestions.register({
     return t('reaction.flags', 2)
   }
 })
+
+// They listen to content types
+createAtBoot(useReactionStore)

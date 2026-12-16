@@ -2,6 +2,7 @@ import { sorted } from 'itertools'
 
 import { getApiLink } from '@/utils/restApi'
 import { registerValidator } from '@/composables/useStateMachine'
+import { createAtBoot } from '@/plugins/pinia'
 
 import { agendaItemType } from '../agendas/contentTypes'
 import { meetingExportPlugins } from '../exportImport/registry'
@@ -115,3 +116,6 @@ registerValidator(
   'has_retract_permission',
   (prop, t) => rules.canRetractProposal(prop) || t('proposal.cantRetract')
 )
+
+// They listen to content types
+createAtBoot(useProposalStore)

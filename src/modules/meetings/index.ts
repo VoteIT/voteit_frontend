@@ -3,14 +3,18 @@ import { toRef } from 'vue'
 import { getApiLink } from '@/utils/restApi'
 import { RoleMatrixColumn } from '@/components/types'
 import { noValidation, registerValidator } from '@/composables/useStateMachine'
+import { createAtBoot } from '@/plugins/pinia'
 
 import { meetingExportPlugins } from '../exportImport/registry'
 import { meetingInviteAnnotationPlugins } from '../meetingInvites/registry'
+import useInviteStore from '../meetingInvites/useInviteStore'
 import { speakerAnnotationRegistry } from '../speakerLists/registry'
 
 import FakeRolesBubble from './FakeRolesBubble.vue'
 import { meetingBubblePlugins, meetingRolePlugins } from './registry'
 import useGroupStore from './useGroupStore'
+import useMeetingStore from './useMeetingStore'
+import useERStore from './electoralRegisters/useERStore'
 import useElectoralRegisters from './electoralRegisters/useElectoralRegisters'
 import useMeetingGroups from './useMeetingGroups'
 import { hasFakeRoles } from './rules'
@@ -232,3 +236,6 @@ registerValidator(
 // Move?
 const INVITE_MACHINE = 'InviteStateMachine'
 registerValidator(INVITE_MACHINE, 'has_change_permission', noValidation)
+
+// They listen to content types
+createAtBoot(useMeetingStore, useGroupStore, useERStore, useInviteStore)

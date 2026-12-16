@@ -1,6 +1,9 @@
 import { getApiLink } from '@/utils/restApi'
+import { createAtBoot } from '@/plugins/pinia'
 
 import { meetingExportPlugins } from '../exportImport/registry'
+
+import useDiscussionStore from './useDiscussionStore'
 
 function getDownloadFormat(meeting: number, format: 'csv' | 'json') {
   return {
@@ -25,3 +28,6 @@ meetingExportPlugins.register({
     return t('discussion.discussions')
   }
 })
+
+// They listen to content types
+createAtBoot(useDiscussionStore)

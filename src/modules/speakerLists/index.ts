@@ -1,5 +1,6 @@
 import { getApiLink } from '@/utils/restApi'
 import { registerValidator } from '@/composables/useStateMachine'
+import { createAtBoot } from '@/plugins/pinia'
 
 import { agendaItemType } from '../agendas/contentTypes'
 import { meetingExportPlugins } from '../exportImport/registry'
@@ -68,3 +69,6 @@ registerValidator(
   'no_active_speaker',
   (s, t) => !rules.hasActiveSpeaker(s) || t('speaker.hasActiveSpeaker')
 )
+
+// They listen to content types
+createAtBoot(useSpeakerStore)

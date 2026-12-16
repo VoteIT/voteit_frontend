@@ -1,4 +1,5 @@
 import { noValidation, registerValidator } from '@/composables/useStateMachine'
+import { createAtBoot } from '@/plugins/pinia'
 import useAgendaStore from '../agendas/useAgendaStore'
 import { meetingBubblePlugins } from '../meetings/registry'
 
@@ -32,3 +33,6 @@ registerValidator(MACHINE, 'meeting_and_ai_ongoing', (poll: Poll, t) => {
     t('poll.meetingAndAgendaMustBeOngoing')
   )
 })
+
+// They listen to content types
+createAtBoot(usePollStore)
