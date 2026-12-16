@@ -154,6 +154,14 @@ Two rules follow, and breaking either fails **silently** (no error, just a view 
 
 Deep `reactive()` is still the right choice for local component form state, where `v-model` binds nested fields.
 
+### Listen to content types at boot
+
+A socket message that comes before anyone listens to its content type is dropped. So content type handlers
+(`updateMap`, `onChanged`, `.on(...)`) are registered before the socket connects: at import time, or in the setup of a
+store that its module's `index.ts` hands to `createAtBoot()` (`src/plugins/pinia.ts`). Handlers of an action add up.
+A component never registers one, since nothing would remove it: have the module turn the message into a `TypedEvent`
+and listen to that (see `meetingDialectChangedEvent`). In dev, `on()` warns when called after the socket connected.
+
 ## Role key encoding
 
 `useContextRoles` stores roles in a flat shallow-reactive `Map` keyed by a slash-delimited string:

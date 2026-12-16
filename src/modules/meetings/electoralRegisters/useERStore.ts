@@ -65,12 +65,8 @@ export default defineStore('electoralRegisters', () => {
     failedRegisters.delete(pk)
   }
 
-  // Replaces updateMap's changed handler: a ContentType keeps one per action
-  electoralRegisterType.onChanged((er) => {
-    registers.set(er.pk, er)
-    // A register arriving by other means needs no more asking for
-    clearFailure(er.pk)
-  })
+  // A register arriving by other means needs no more asking for
+  electoralRegisterType.onChanged((er) => clearFailure(er.pk))
 
   function registerFailed(pk: number, error: unknown) {
     console.error(`Fetching electoral register ${pk} failed`, error)

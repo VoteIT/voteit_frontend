@@ -1,12 +1,18 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, expect, test, vi } from 'vitest'
 
-const { mockRegisterTypeHandler } = vi.hoisted(() => ({
-  mockRegisterTypeHandler: vi.fn()
+type SocketHandler = (msg: { action: string; payload: object }) => void
+
+// Content types listening to the socket, by name
+const { typeHandlers } = vi.hoisted(() => ({
+  typeHandlers: new Map<string, SocketHandler>()
 }))
 
 vi.mock('@/socket', () => ({
-  socket: { registerTypeHandler: mockRegisterTypeHandler }
+  socket: {
+    registerTypeHandler: (name: string, handler: SocketHandler) =>
+      typeHandlers.set(name, handler)
+  }
 }))
 
 // First, as in main.ts: ContentType, useContextRoles and the organisation
@@ -17,17 +23,14 @@ import '@/modules/auth/useAuthStore'
 import useSpeakerStore from './useSpeakerStore'
 import { Speaker } from './types'
 
-// Other content types are registered by transitive imports, so find ours by name
-const socketHandler = mockRegisterTypeHandler.mock.calls.find(
-  ([name]) => name === 'speaker'
-)![1] as (msg: { action: string; payload: object }) => void
+/** Deliver a socket message to the speaker content type */
+function socketHandler(msg: Parameters<SocketHandler>[0]) {
+  typeHandlers.get('speaker')!(msg)
+}
 
 let nextPk = 1
 
-/**
- * What the backend sends on the room channel. Only 'changed', as in useOrgStore.test.ts:
- * the 'added' handler stays bound to the store of the first pinia.
- */
+/** What the backend sends on the room channel */
 function send(speaker: Partial<Speaker>) {
   socketHandler({
     action: 'changed',

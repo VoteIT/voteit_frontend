@@ -1,12 +1,18 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, expect, test, vi } from 'vitest'
 
-const { mockRegisterTypeHandler } = vi.hoisted(() => ({
-  mockRegisterTypeHandler: vi.fn()
+type SocketHandler = (msg: { action: string; payload: object }) => void
+
+// Content types listening to the socket, by name
+const { typeHandlers } = vi.hoisted(() => ({
+  typeHandlers: new Map<string, SocketHandler>()
 }))
 
 vi.mock('@/socket', () => ({
-  socket: { registerTypeHandler: mockRegisterTypeHandler }
+  socket: {
+    registerTypeHandler: (name: string, handler: SocketHandler) =>
+      typeHandlers.set(name, handler)
+  }
 }))
 vi.mock('@/utils/restApi', () => ({
   default: { get: vi.fn(), patch: vi.fn() },
@@ -25,19 +31,12 @@ const ORGANISATION = { pk: 1, title: 'Test org' }
 const get = vi.mocked(restApi.get)
 const patch = vi.mocked(restApi.patch)
 
-// Other content types are registered by transitive imports, so find ours by name
-const socketHandler = mockRegisterTypeHandler.mock.calls.find(
-  ([name]) => name === 'organisation'
-)![1] as (msg: { action: string; payload: object }) => void
+/** Deliver a socket message to the organisation content type */
+function socketHandler(msg: Parameters<SocketHandler>[0]) {
+  typeHandlers.get('organisation')!(msg)
+}
 
-/**
- * What the backend sends on the organisation channel.
- *
- * Only 'changed' - `onChanged` registers its 'added' handler without override,
- * so that one stays bound to the store of the pinia that was active when the
- * store was first used. The app has a single store for the life of the tab, so
- * it only makes a difference to a test giving every case a pinia of its own.
- */
+/** What the backend sends on the organisation channel */
 function send(action: 'changed', payload: object) {
   socketHandler({ action, payload })
 }

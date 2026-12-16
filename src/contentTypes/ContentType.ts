@@ -32,57 +32,53 @@ interface IContentType<
  */
 export class BaseContentType<T extends {}, Role extends string = never> {
   protected readonly contentType: IContentType<T, Role>
-  protected methodHandlers: Map<string, MethodHandler<any>>
+  private methodHandlers = new Map<string, Set<MethodHandler<any>>>()
   private _api?: ContentAPI<T>
-  private messageQueue: Map<string, object[]> // Payloads
 
   constructor(contentType: IContentType<T, Role>) {
     this.contentType = contentType
-    this.methodHandlers = new Map()
-    this.messageQueue = new Map()
-    socket.registerTypeHandler(this.name, this.handleMessage.bind(this))
   }
 
   public get name() {
     return this.contentType.name
   }
 
-  /**
-   * If we get a message that has no handler yet, queue that message for when/if we get a handler.
-   */
-  private queueMessage(method: string, payload: object) {
-    if (!this.messageQueue.has(method)) this.messageQueue.set(method, [])
-    this.messageQueue.get(method)!.push(payload)
-  }
-
-  /**
-   * Whenever a handler is registered, check for queued messages and send immediately.
-   * Queue will then be cleared.
-   */
-  private sendQueuedMessages(method: string, handler: MethodHandler<any>) {
-    const queuedMessages = this.messageQueue.get(method)
-    if (!queuedMessages) return
-    for (const payload of queuedMessages) handler(payload)
-    // Clear queue
-    this.messageQueue.delete(method)
-  }
-
   private handleMessage({ action, payload }: IChannelsMessage) {
-    const handler = this.methodHandlers.get(action)
-    if (handler) handler(payload)
-    else this.queueMessage(action, payload)
+    const handlers = this.methodHandlers.get(action)
+    if (handlers) for (const handler of handlers) handler(payload)
+    else if (import.meta.env.DEV)
+      console.warn(`No handler for '${this.name}.${action}', message dropped`)
   }
 
-  public on<LT = T>(method: string, fn: MethodHandler<LT>, override = true) {
-    if (override || !this.methodHandlers.has(method))
-      this.methodHandlers.set(method, fn)
-    this.sendQueuedMessages(method, fn)
+  /**
+   * Listen to an action of this content type. Every handler registered for
+   * the action is called.
+   *
+   * Register before the socket connects: at import time, or in the setup of a
+   * store created at boot (see createAtBoot). A message that comes before
+   * anyone listens is dropped. To react in a component, have the module turn
+   * the message into a TypedEvent, and listen to that.
+   */
+  public on<LT = T>(method: string, fn: MethodHandler<LT>) {
+    if (import.meta.env.DEV && socket.readyState !== undefined)
+      console.warn(
+        `Handler for '${this.name}.${method}' registered after the socket connected: messages before it were dropped`
+      )
+    // A content type only used for its REST api never listens
+    if (!this.methodHandlers.size)
+      socket.registerTypeHandler(this.name, this.handleMessage.bind(this))
+    let handlers = this.methodHandlers.get(method)
+    if (!handlers) {
+      handlers = new Set()
+      this.methodHandlers.set(method, handlers)
+    }
+    handlers.add(fn)
     return this
   }
 
+  /** Called with the whole object whenever one is created or updated */
   public onChanged(fn: MethodHandler<T>) {
-    // By default, send add events to change method. Register using .onAdded(fn) to handle separately.
-    return this.on('added', fn, false).on('changed', fn)
+    return this.on('changed', fn)
   }
 
   public onDeleted(fn: MethodHandler<T>) {

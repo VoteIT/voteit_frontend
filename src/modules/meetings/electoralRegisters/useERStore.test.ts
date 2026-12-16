@@ -11,20 +11,22 @@ type Handler = (er: ElectoralRegister) => void
 const { mockList, mockRetrieve, handlers } = vi.hoisted(() => ({
   mockList: vi.fn(),
   mockRetrieve: vi.fn(),
-  handlers: new Map<string, Handler>()
+  handlers: new Map<string, Handler[]>()
 }))
 
-// Like ContentType: one handler per action, a later one replaces the earlier
+// Like ContentType: handlers of an action add up, in registration order
+function addHandler(action: string, handler: Handler) {
+  handlers.set(action, [...(handlers.get(action) ?? []), handler])
+}
+
 vi.mock('../contentTypes', () => ({
   electoralRegisterType: {
     api: { retrieve: mockRetrieve, list: mockList },
     updateMap: (map: Map<number, ElectoralRegister>) => {
-      handlers.set('changed', (er) => map.set(er.pk, er))
-      handlers.set('deleted', (er) => map.delete(er.pk))
+      addHandler('changed', (er) => map.set(er.pk, er))
+      addHandler('deleted', (er) => map.delete(er.pk))
     },
-    onChanged: (handler: Handler) => {
-      handlers.set('changed', handler)
-    }
+    onChanged: (handler: Handler) => addHandler('changed', handler)
   },
   erMethodType: { api: { list: vi.fn() } }
 }))
@@ -40,7 +42,7 @@ const serverError = () => new ApiError(500, '', new Headers(), '500')
 
 /** Deliver a socket message the way ContentType would */
 function receive(action: 'changed' | 'deleted', er: ElectoralRegister) {
-  handlers.get(action)?.(er)
+  for (const handler of handlers.get(action) ?? []) handler(er)
 }
 
 /** Ask for the register, and wait out the jitter */

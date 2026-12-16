@@ -6,6 +6,7 @@ import ContentType, { BaseContentType } from './ContentType'
 // must be declared with vi.hoisted() to be available at hoist time.
 
 const {
+  mockSocket,
   mockRegisterTypeHandler,
   MockContentAPI,
   MockChannel,
@@ -22,8 +23,13 @@ const {
     listAction: vi.fn()
   }
 
+  const mockRegisterTypeHandler = vi.fn()
   return {
-    mockRegisterTypeHandler: vi.fn(),
+    mockSocket: {
+      registerTypeHandler: mockRegisterTypeHandler,
+      readyState: undefined as number | undefined
+    },
+    mockRegisterTypeHandler,
     MockContentAPI: vi.fn(function () {
       return mockApiInstance
     }),
@@ -37,9 +43,7 @@ const {
   }
 })
 
-vi.mock('@/socket', () => ({
-  socket: { registerTypeHandler: mockRegisterTypeHandler }
-}))
+vi.mock('@/socket', () => ({ socket: mockSocket }))
 vi.mock('./ContentAPI', () => ({ default: MockContentAPI }))
 vi.mock('./Channel', () => ({ default: MockChannel }))
 vi.mock('@/composables/useStateMachine', () => ({
@@ -70,9 +74,13 @@ beforeEach(() => {
 })
 
 describe('BaseContentType', () => {
-  test('registers a socket type handler on construction', () => {
-    new BaseContentType({ name: 'mytype' })
-    expect(mockRegisterTypeHandler).toHaveBeenCalledWith(
+  test('listens to the socket once, when the first handler is registered', () => {
+    const ct = new BaseContentType({ name: 'mytype' })
+    expect(mockRegisterTypeHandler).not.toHaveBeenCalled()
+
+    ct.on('changed', vi.fn()).on('deleted', vi.fn())
+
+    expect(mockRegisterTypeHandler).toHaveBeenCalledExactlyOnceWith(
       'mytype',
       expect.any(Function)
     )
@@ -86,64 +94,66 @@ describe('BaseContentType', () => {
   test('handleMessage dispatches to registered handler', () => {
     const ct = new BaseContentType({ name: 'mytype' })
     const handler = vi.fn()
-    ct.on('added', handler)
+    ct.on('changed', handler)
 
-    captureSocketHandler()({ action: 'added', payload: { pk: 1 } })
+    captureSocketHandler()({ action: 'changed', payload: { pk: 1 } })
 
     expect(handler).toHaveBeenCalledWith({ pk: 1 })
   })
 
-  test('handleMessage queues messages until a handler is registered, then replays them', () => {
-    const ct = new BaseContentType({ name: 'mytype' })
-    const socketHandler = captureSocketHandler()
-
-    socketHandler({ action: 'added', payload: { pk: 1 } })
-    socketHandler({ action: 'added', payload: { pk: 2 } })
-
-    const handler = vi.fn()
-    ct.on('added', handler)
-
-    expect(handler).toHaveBeenCalledTimes(2)
-    expect(handler).toHaveBeenNthCalledWith(1, { pk: 1 })
-    expect(handler).toHaveBeenNthCalledWith(2, { pk: 2 })
-  })
-
-  test('queue is cleared after replay so a second handler does not receive old messages', () => {
-    const ct = new BaseContentType({ name: 'mytype' })
-    captureSocketHandler()({ action: 'added', payload: { pk: 1 } })
-    ct.on('added', vi.fn())
-
-    const lateHandler = vi.fn()
-    ct.on('added', lateHandler)
-
-    expect(lateHandler).not.toHaveBeenCalled()
-  })
-
-  test('on with override=false does not replace an existing handler', () => {
+  test('handleMessage dispatches to every registered handler', () => {
     const ct = new BaseContentType({ name: 'mytype' })
     const first = vi.fn()
     const second = vi.fn()
+    ct.on('changed', first).on('changed', second)
 
-    ct.on('added', first)
-    ct.on('added', second, false)
-
-    captureSocketHandler()({ action: 'added', payload: { pk: 1 } })
+    captureSocketHandler()({ action: 'changed', payload: { pk: 1 } })
 
     expect(first).toHaveBeenCalledWith({ pk: 1 })
-    expect(second).not.toHaveBeenCalled()
+    expect(second).toHaveBeenCalledWith({ pk: 1 })
   })
 
-  test('onChanged registers handler for both changed and added (added as fallback)', () => {
+  test('handleMessage drops a message no handler takes, with a warning', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const ct = new BaseContentType({ name: 'mytype' })
+    const handler = vi.fn()
+    ct.on('changed', handler)
+    const socketHandler = captureSocketHandler()
+
+    socketHandler({ action: 'deleted', payload: { pk: 1 } })
+    ct.on('deleted', handler)
+
+    expect(handler).not.toHaveBeenCalled()
+    expect(warn).toHaveBeenCalledWith(
+      "No handler for 'mytype.deleted', message dropped"
+    )
+    warn.mockRestore()
+  })
+
+  test('on warns when registering after the socket connected', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const ct = new BaseContentType({ name: 'mytype' })
+    ct.on('changed', vi.fn())
+    expect(warn).not.toHaveBeenCalled()
+
+    mockSocket.readyState = WebSocket.OPEN
+    ct.on('deleted', vi.fn())
+
+    expect(warn).toHaveBeenCalledWith(
+      "Handler for 'mytype.deleted' registered after the socket connected: messages before it were dropped"
+    )
+    mockSocket.readyState = undefined
+    warn.mockRestore()
+  })
+
+  test('onChanged registers handler for changed events', () => {
     const ct = new BaseContentType({ name: 'mytype' })
     const handler = vi.fn()
     ct.onChanged(handler)
 
-    const socketHandler = captureSocketHandler()
-    socketHandler({ action: 'changed', payload: { pk: 1 } })
-    socketHandler({ action: 'added', payload: { pk: 2 } })
+    captureSocketHandler()({ action: 'changed', payload: { pk: 1 } })
 
-    expect(handler).toHaveBeenNthCalledWith(1, { pk: 1 })
-    expect(handler).toHaveBeenNthCalledWith(2, { pk: 2 })
+    expect(handler).toHaveBeenCalledWith({ pk: 1 })
   })
 
   test('onDeleted registers handler for deleted events', () => {
@@ -216,13 +226,13 @@ describe('ContentType', () => {
     expect(ct.getRole('admin' as never)).toBe(adminDef)
   })
 
-  test('updateMap keeps the map in sync with added, changed, and deleted events', () => {
+  test('updateMap keeps the map in sync with changed and deleted events', () => {
     const ct = new ContentType({ name: 'mytype' })
     const map = new Map<number, { pk: number; state?: string }>()
     ct.updateMap(map)
 
     const socketHandler = captureSocketHandler()
-    socketHandler({ action: 'added', payload: { pk: 1, state: 'draft' } })
+    socketHandler({ action: 'changed', payload: { pk: 1, state: 'draft' } })
     expect(map.get(1)).toEqual({ pk: 1, state: 'draft' })
 
     socketHandler({ action: 'changed', payload: { pk: 1, state: 'published' } })
@@ -230,6 +240,18 @@ describe('ContentType', () => {
 
     socketHandler({ action: 'deleted', payload: { pk: 1 } })
     expect(map.has(1)).toBe(false)
+  })
+
+  test('handlers chained after updateMap run alongside it', () => {
+    const ct = new ContentType({ name: 'mytype' })
+    const map = new Map<number, { pk: number }>([[1, { pk: 1 }]])
+    const onDeleted = vi.fn()
+    ct.updateMap(map).onDeleted(onDeleted)
+
+    captureSocketHandler()({ action: 'deleted', payload: { pk: 1 } })
+
+    expect(map.has(1)).toBe(false)
+    expect(onDeleted).toHaveBeenCalledWith({ pk: 1 })
   })
 
   test('updateMap registers channelMap with contentCleanup when provided', () => {
