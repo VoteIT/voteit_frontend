@@ -6,18 +6,24 @@ import { ApiError, NetworkError } from '@/utils/restApi'
 
 import type { ElectoralRegister } from './types'
 
-const { mockList, mockRetrieve, changedHandlers } = vi.hoisted(() => ({
+type Handler = (er: ElectoralRegister) => void
+
+const { mockList, mockRetrieve, handlers } = vi.hoisted(() => ({
   mockList: vi.fn(),
   mockRetrieve: vi.fn(),
-  changedHandlers: [] as ((er: { pk: number }) => void)[]
+  handlers: new Map<string, Handler>()
 }))
 
+// Like ContentType: one handler per action, a later one replaces the earlier
 vi.mock('../contentTypes', () => ({
   electoralRegisterType: {
     api: { retrieve: mockRetrieve, list: mockList },
-    updateMap: vi.fn(),
-    onChanged: (handler: (er: { pk: number }) => void) => {
-      changedHandlers.push(handler)
+    updateMap: (map: Map<number, ElectoralRegister>) => {
+      handlers.set('changed', (er) => map.set(er.pk, er))
+      handlers.set('deleted', (er) => map.delete(er.pk))
+    },
+    onChanged: (handler: Handler) => {
+      handlers.set('changed', handler)
     }
   },
   erMethodType: { api: { list: vi.fn() } }
@@ -32,6 +38,11 @@ const JITTER_MS = 1_500
 const register = { pk: PK, weights: [] } as unknown as ElectoralRegister
 const serverError = () => new ApiError(500, '', new Headers(), '500')
 
+/** Deliver a socket message the way ContentType would */
+function receive(action: 'changed' | 'deleted', er: ElectoralRegister) {
+  handlers.get(action)?.(er)
+}
+
 /** Ask for the register, and wait out the jitter */
 async function ask(store: ReturnType<typeof useERStore>) {
   const result = store.getRegister(PK)
@@ -44,7 +55,7 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
   mockList.mockReset()
   mockRetrieve.mockReset()
-  changedHandlers.length = 0
+  handlers.clear()
   setActivePinia(createPinia())
 })
 
@@ -138,13 +149,21 @@ describe('getRegister', () => {
     expect(mockRetrieve).toHaveBeenCalledTimes(2)
   })
 
+  test('a register arriving over the socket is served', async () => {
+    const store = useERStore()
+    receive('changed', register)
+    expect(await ask(store)).toBe(register)
+    expect(mockRetrieve).not.toHaveBeenCalled()
+  })
+
   test('a register arriving over the socket clears the failure', async () => {
     mockRetrieve.mockRejectedValueOnce(serverError())
     mockRetrieve.mockResolvedValue(register)
     const store = useERStore()
     await ask(store)
     // Arrived, then went away again: asking is fine at once
-    for (const handler of changedHandlers) handler({ pk: PK })
+    receive('changed', register)
+    receive('deleted', register)
     await ask(store)
     expect(mockRetrieve).toHaveBeenCalledTimes(2)
   })
@@ -153,7 +172,7 @@ describe('getRegister', () => {
     mockRetrieve.mockRejectedValue(serverError())
     const store = useERStore()
     await ask(store)
-    for (const handler of changedHandlers) handler({ pk: PK })
+    receive('changed', register)
     await vi.advanceTimersByTimeAsync(60_000)
     expect(mockRetrieve).toHaveBeenCalledTimes(1)
   })
