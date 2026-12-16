@@ -1,11 +1,11 @@
 import { noValidation, registerValidator } from '@/composables/useStateMachine'
+import useAgendaStore from '../agendas/useAgendaStore'
 import { meetingBubblePlugins } from '../meetings/registry'
 
 import UnvotedPollsBubble from './UnvotedPollsBubble.vue'
 import usePollStore from './usePollStore'
 import { Poll } from './types'
 import { meetingAndAiOngoing } from './rules'
-import useAgendaStore from '../agendas/useAgendaStore'
 
 meetingBubblePlugins.register({
   component: UnvotedPollsBubble,

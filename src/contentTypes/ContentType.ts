@@ -2,6 +2,7 @@ import { socket } from '@/socket'
 import type { IChannelsMessage } from '@/socket/types'
 import { ContextRole, ContextRoleDefinition } from '@/composables/types'
 import useContextRoles from '@/composables/useContextRoles'
+import useStateMachine from '@/composables/useStateMachine'
 
 import { IUser } from '@/modules/organisations/types'
 import useUserDetails from '@/modules/organisations/useUserDetails'
@@ -9,7 +10,6 @@ import useUserDetails from '@/modules/organisations/useUserDetails'
 import ContentAPI from './ContentAPI'
 import { ConditionalWorkflowStates } from './types'
 import contentCleanup, { ChannelMap } from './contentCleanup'
-import useStateMachine from '@/composables/useStateMachine'
 
 type MethodHandler<T> = (item: T) => void
 

@@ -5,7 +5,9 @@ import { computed, shallowReactive, shallowRef } from 'vue'
 import { shared, sleep } from '@/utils'
 import { localeChangedEvent } from '@/utils/events'
 import { isApiError } from '@/utils/restApi'
+
 import { electoralRegisterType, erMethodType } from '../contentTypes'
+
 import type { ElectoralRegister, ErMethod } from './types'
 
 /** Longest wait before asking again for a register the server failed on */
