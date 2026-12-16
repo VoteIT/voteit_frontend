@@ -8,6 +8,7 @@ import { PickByType } from '@/utils/types'
 import useAuthStore from '../auth/useAuthStore'
 
 import { meetingType } from './contentTypes'
+import { meetingDialectChangedEvent } from './events'
 import { Meeting, MeetingRole, MeetingState } from './types'
 
 type MeetingSortKeys = keyof PickByType<Meeting, Primitive | undefined | null>
@@ -22,7 +23,11 @@ export default defineStore('meetings', () => {
   const meetings = shallowReactive(new Map<number, Meeting>())
   const meetingRoles = meetingType.useContextRoles()
 
-  meetingType.updateMap(meetings)
+  meetingType
+    .updateMap(meetings)
+    .on<{ pk: number }>('dialect_changed', ({ pk }) =>
+      meetingDialectChangedEvent.emit(pk)
+    )
 
   const authStore = useAuthStore()
 

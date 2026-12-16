@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { openDialogEvent } from '@/utils/events'
@@ -19,7 +19,7 @@ import useMeetingGroups from './useMeetingGroups'
 import { MeetingRole } from './types'
 import { DEFAULT_ROLE_ORDER } from './constants'
 import { getMeetingRoleIcon, translateMeetingRole } from './utils'
-import { meetingType } from './contentTypes'
+import { meetingDialectChangedEvent } from './events'
 import { meetingFetchFailed } from './requirements'
 
 const { t } = useI18n()
@@ -78,9 +78,10 @@ function promptDialectReload() {
   })
 }
 
-meetingType.on<{ pk: number }>('dialect_changed', ({ pk }) => {
+const dialectChanged = meetingDialectChangedEvent.on((pk) => {
   if (pk === meetingId.value) promptDialectReload()
 })
+onBeforeUnmount(dialectChanged.dispose)
 </script>
 
 <template>
