@@ -81,7 +81,8 @@ export class BaseContentType<T extends {}, Role extends string = never> {
     return this.on('changed', fn)
   }
 
-  public onDeleted(fn: MethodHandler<T>) {
+  /** Called with the pk of an object that was deleted */
+  public onDeleted(fn: MethodHandler<{ pk: number }>) {
     return this.on('deleted', fn)
   }
 

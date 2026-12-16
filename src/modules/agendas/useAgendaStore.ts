@@ -16,7 +16,7 @@ export default defineStore('agendas', () => {
 
   agendaItemType
     .updateMap(agendaItems, { participants: 'meeting', moderators: 'meeting' })
-    .onDeleted((agendaItem) => agendaDeletedEvent.emit(agendaItem.pk))
+    .onDeleted(({ pk }) => agendaDeletedEvent.emit(pk))
 
   // Delete as first event
   agendaDeletedEvent.on((pk) => {
