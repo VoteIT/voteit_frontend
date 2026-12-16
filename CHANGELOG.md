@@ -7,7 +7,7 @@ Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, A
 ## 1.10.1 (2026-12-16)
 
 - Sorting: Alphabetical proposal order in polls sorts numbers by value ("2" before "10") and follows the language's alphabet. [#459](https://github.com/VoteIT/voteit_frontend/issues/459)
-- Bugfix: Changes to electoral registers show right away again. Since 1.10.0, a register changed on the server kept showing its old content until the page was reloaded
+- Bugfix: Changes to electoral registers show up right away again.
 
 ## 1.10.0 (2026-12-15)
 
