@@ -4,7 +4,7 @@ Document notable changes here.
 
 Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, API changes accours on minor version bumps, but never on patch version bumps.
 
-## Unreleased
+## 1.10.2 (2026-12-17)
 
 - Minutes and documents: Text body from agenda items can be included again. It's off by default, and fetched when turned on.
 - Minutes and documents: A Copy button next to Print copies the document as formatted text, ready to paste into a word processor or email. Older browsers that can't copy formatted text get a message asking to update the browser
