@@ -649,6 +649,10 @@
     }
   },
   "minutes": {
+    "copied": "Copied",
+    "copy": "Copy",
+    "copyFailed": "Could not copy to clipboard",
+    "copyUnsupported": "Your browser is too old to copy formatted text. Please update your browser.",
     "documents": "Meeting documents",
     "includeAgendaStates": "Include agenda items",
     "includeProposalStates": "Include proposals",

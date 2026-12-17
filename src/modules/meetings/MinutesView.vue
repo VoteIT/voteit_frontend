@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { orderBy } from '@/utils'
-import { computed, reactive, ref, shallowRef, watch } from 'vue'
+import { dialogAlert, orderBy } from '@/utils'
+import { computed, reactive, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import useCopyRichText from '@/composables/useCopyRichText'
 import useErrorHandler from '@/composables/useErrorHandler'
 import CheckboxMultipleSelect from '@/components/inputs/CheckboxMultipleSelect.vue'
 import Richtext from '@/components/Richtext.vue'
@@ -70,6 +71,20 @@ const { agenda } = useAgenda(meetingId)
 const { getAiProposals } = useProposalStore()
 const groupStore = useGroupStore()
 const { handled } = useErrorHandler({ target: 'dialog' })
+const { copied, copy, isSupported: canCopy } = useCopyRichText()
+
+const documentEl = useTemplateRef('documentEl')
+
+async function copyDocument() {
+  if (!documentEl.value) return
+  try {
+    await copy(documentEl.value)
+  } catch {
+    dialogAlert(
+      canCopy ? t('minutes.copyFailed') : t('minutes.copyUnsupported')
+    )
+  }
+}
 
 const baseSetting = ref<keyof typeof SETTING_DEFAULTS | null>(null)
 useMeetingTitle(
@@ -318,7 +333,16 @@ function getProposalBody(p: Proposal) {
           v-model="settings.showUnresolvedWarning"
           :label="$t('minutes.showUnresolvedWarning')"
         />
-        <div class="text-right">
+        <div class="d-flex justify-end ga-1">
+          <v-btn
+            :color="copied ? 'success' : 'primary'"
+            :disabled="loadingBodies && settings.showAgendaBody"
+            :prepend-icon="copied ? 'mdi-check' : 'mdi-content-copy'"
+            size="large"
+            :text="copied ? $t('minutes.copied') : $t('minutes.copy')"
+            variant="tonal"
+            @click="copyDocument"
+          />
           <v-btn
             color="primary"
             :disabled="loadingBodies && settings.showAgendaBody"
@@ -332,7 +356,7 @@ function getProposalBody(p: Proposal) {
         </div>
       </v-sheet>
     </v-expand-transition>
-    <template v-if="baseSetting">
+    <div v-if="baseSetting" ref="documentEl">
       <v-alert
         v-if="baseSetting === 'minutes' && !isFinishedMeeting"
         type="warning"
@@ -415,6 +439,6 @@ function getProposalBody(p: Proposal) {
           </div>
         </div>
       </div>
-    </template>
+    </div>
   </div>
 </template>

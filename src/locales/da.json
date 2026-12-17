@@ -649,6 +649,10 @@
     }
   },
   "minutes": {
+    "copied": "Kopieret",
+    "copy": "Kopiér",
+    "copyFailed": "Kunne ikke kopiere til udklipsholderen",
+    "copyUnsupported": "Din browser er for gammel til at kopiere formateret tekst. Opdater venligst din browser.",
     "documents": "Mødedokumenter",
     "includeAgendaStates": "Medtag dagsordenspunkter",
     "includeProposalStates": "Medtag forslag",

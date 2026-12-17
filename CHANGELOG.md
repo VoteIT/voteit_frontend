@@ -7,6 +7,7 @@ Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, A
 ## Unreleased
 
 - Minutes and documents: Text body from agenda items can be included again. It's off by default, and fetched when turned on.
+- Minutes and documents: A Copy button next to Print copies the document as formatted text, ready to paste into a word processor or email. Older browsers that can't copy formatted text get a message asking to update the browser
 
 ## 1.10.1 (2026-12-16)
 

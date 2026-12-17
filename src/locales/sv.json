@@ -649,6 +649,10 @@
     }
   },
   "minutes": {
+    "copied": "Kopierat",
+    "copy": "Kopiera",
+    "copyFailed": "Kunde inte kopiera till urklipp",
+    "copyUnsupported": "Din webbläsare är för gammal för att kopiera formaterad text. Uppdatera din webbläsare.",
     "documents": "Möteshandlingar",
     "includeAgendaStates": "Inkludera dagordningspunkter",
     "includeProposalStates": "Inkludera förslag",
