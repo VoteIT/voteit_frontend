@@ -11,16 +11,21 @@ meetingComponentType.updateMap(meetingComponents, {
   moderators: 'meeting'
 })
 
+/**
+ * A meeting's component by name, as currently in store
+ */
+export function getMeetingComponent(meeting: number, name: string) {
+  return first(
+    meetingComponents.values(),
+    (c) => c.meeting === meeting && c.component_name === name
+  )
+}
+
 export default function useMeetingComponent<T extends ComponentBase>(
   meeting: MaybeRefOrGetter<number>,
   name: string
 ) {
-  const component = computed(() =>
-    first(
-      meetingComponents.values(),
-      (c) => c.meeting === toValue(meeting) && c.component_name === name
-    )
-  )
+  const component = computed(() => getMeetingComponent(toValue(meeting), name))
   const componentActive = computed(() => component.value?.enabled ?? false)
 
   async function setComponentState(enabled: boolean) {
