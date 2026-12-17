@@ -7,12 +7,14 @@ import { NetworkError, parseRestError } from '@/utils/restApi'
 import QueryDialog from '@/components/QueryDialog.vue'
 import { meetingType } from '../contentTypes'
 import useMeeting from '../useMeeting'
+import useMeetingId from '../useMeetingId'
 
 import useElectoralRegisters from './useElectoralRegisters'
 import { iterErAttributes } from './utils'
 
 const { t } = useI18n()
-const { meeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 const { availableErMethods, erMethodLocked } = useElectoralRegisters(meetingId)
 
 const currentName = computed({

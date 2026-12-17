@@ -43,6 +43,7 @@ import StartOtherPollModal from './StartOtherPollModal.vue'
 import PollModal from './PollModal.vue'
 
 const props = defineProps<{
+  meetingId: number
   agendaId: number
   roomId: number
   tab: Tab
@@ -52,7 +53,8 @@ const { t } = useI18n()
 
 provide(LastReadKey, ref(new Date()))
 
-const { isModerator } = useMeeting()
+const meetingId = toRef(props, 'meetingId')
+const { isModerator } = useMeeting(meetingId)
 const agendaId = toRef(props, 'agendaId')
 const roomId = toRef(props, 'roomId')
 const currentTab = toRef(props, 'tab')
@@ -71,7 +73,7 @@ const { isBroadcastingAI, stateFilter, selectedProposals, getPlenaryRoute } =
 const { countAiProposals } = useProposalStore()
 const { getAiPolls, getPollMethod, getPollStatus } = usePollStore()
 
-useMeetingTitle(t('plenary.view'))
+useMeetingTitle(meetingId, t('plenary.view'))
 
 function getStateProposalCount(state: ProposalState) {
   return countAiProposals(agendaId.value, (p) => p.state === state)

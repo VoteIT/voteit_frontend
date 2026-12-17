@@ -47,7 +47,7 @@ interface SettingsPlugin extends MeetingPlugin {
    * Composable, called once in the setup of whatever shows attention - so a
    * panel may start fetching what it needs to know.
    */
-  useRequiresAttention?(): Ref<boolean | undefined>
+  useRequiresAttention?(meetingId: Ref<number>): Ref<boolean | undefined>
 }
 
 interface MeetingSlotPlugin extends MeetingPlugin {

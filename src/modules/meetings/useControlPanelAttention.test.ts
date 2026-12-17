@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, effectScope, nextTick, ref } from 'vue'
 import { expect, test, vi } from 'vitest'
 
 const canChange = ref(true)
@@ -10,7 +10,7 @@ vi.mock('./useMeeting', () => ({
 }))
 const componentOff = ref(false)
 vi.mock('./useRequiredComponent', () => ({
-  default: (name: string) => ({
+  default: (_meetingId: unknown, name: string) => ({
     warnRequired: name === 'some_component' ? componentOff : ref(false)
   })
 }))
@@ -21,13 +21,14 @@ import { meetingSettingsPlugins } from './registry'
 import useControlPanelAttention from './useControlPanelAttention'
 
 const needsCheck = ref(false)
+const useBAttention = vi.fn(() => needsCheck)
 const inactiveAttention = ref(true)
 
 meetingSettingsPlugins.register({
   id: 'b',
   icon: 'mdi-b',
   getTitle: () => 'B panel',
-  useRequiresAttention: () => needsCheck
+  useRequiresAttention: useBAttention
 })
 meetingSettingsPlugins.register({
   id: 'a',
@@ -48,7 +49,7 @@ meetingSettingsPlugins.register({
 })
 
 test('follows active panels requiring attention', () => {
-  const { hasAttention, requiresAttention } = useControlPanelAttention()
+  const { hasAttention, requiresAttention } = useControlPanelAttention(1)
   expect(hasAttention.value).toBe(false)
   expect(requiresAttention('inactive')).toBe(false)
 
@@ -62,7 +63,7 @@ test('follows active panels requiring attention', () => {
 })
 
 test('requires attention when a required component is off', () => {
-  const { hasAttention, requiresAttention } = useControlPanelAttention()
+  const { hasAttention, requiresAttention } = useControlPanelAttention(1)
   componentOff.value = true
   expect(requiresAttention('some_component')).toBe(true)
   expect(hasAttention.value).toBe(true)
@@ -71,11 +72,44 @@ test('requires attention when a required component is off', () => {
 })
 
 test('shows no attention to those who cannot change the meeting', () => {
-  const { hasAttention } = useControlPanelAttention()
+  const { hasAttention } = useControlPanelAttention(1)
   needsCheck.value = true
   canChange.value = false
   expect(hasAttention.value).toBe(false)
   canChange.value = true
   expect(hasAttention.value).toBe(true)
   needsCheck.value = false
+})
+
+test('runs the attention composables once per meeting, and follows the meeting', async () => {
+  useBAttention.mockClear()
+  const meetingId = ref(10)
+  const scope = effectScope()
+  scope.run(() => {
+    useControlPanelAttention(meetingId)
+    useControlPanelAttention(10)
+  })
+  expect(useBAttention).toHaveBeenCalledTimes(1)
+
+  meetingId.value = 11
+  await nextTick()
+  expect(useBAttention).toHaveBeenCalledTimes(2)
+  scope.stop()
+})
+
+test("stops a meeting's instance when its last user goes", () => {
+  useBAttention.mockClear()
+  const first = effectScope()
+  const second = effectScope()
+  first.run(() => useControlPanelAttention(20))
+  second.run(() => useControlPanelAttention(20))
+  first.stop()
+  second.run(() => useControlPanelAttention(20))
+  expect(useBAttention).toHaveBeenCalledTimes(1)
+
+  second.stop()
+  const third = effectScope()
+  third.run(() => useControlPanelAttention(20))
+  expect(useBAttention).toHaveBeenCalledTimes(2)
+  third.stop()
 })

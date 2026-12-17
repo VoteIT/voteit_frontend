@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 
 import { MeetingRole } from '../meetings/types'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import {
   SpeakerSystemEditable,
   SpeakerSystemMethod
@@ -28,7 +29,8 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const { roleItems } = useMeeting()
+const meetingId = useMeetingId()
+const { roleItems } = useMeeting(meetingId)
 
 const formData = reactive<SpeakerSystemEditable>(
   props.modelValue || {

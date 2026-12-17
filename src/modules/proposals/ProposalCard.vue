@@ -15,6 +15,7 @@ import useAgendaFilter from '../agendas/useAgendaFilter'
 import Comments from '../discussions/Comments.vue'
 import useDiscussionStore from '../discussions/useDiscussionStore'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import AuthorName from '../meetings/AuthorName.vue'
 
 import { proposalType } from './contentTypes'
@@ -37,7 +38,8 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const { handler } = useErrorHandler({ target: 'dialog' })
-const { isModerator } = useMeeting()
+const meetingId = useMeetingId()
+const { isModerator } = useMeeting(meetingId)
 const agendaId = computed(() => props.p.agenda_item)
 const { orderContent } = useAgendaFilter()
 const { canAddDiscussionPost } = useAgendaItem(agendaId)

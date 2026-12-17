@@ -9,6 +9,7 @@ import { userType } from '../organisations/contentTypes'
 
 import useGroupStore from './useGroupStore'
 import useMeeting from './useMeeting'
+import useMeetingId from './useMeetingId'
 import useMeetingGroups from './useMeetingGroups'
 import { Author, isGroupAuthor, isUserAuthor } from './types'
 import useAuthStore from '../auth/useAuthStore'
@@ -24,7 +25,8 @@ interface AutocompleteItem {
 const model = defineModel<Author>()
 
 const authStore = useAuthStore()
-const { isModerator, meetingId, postAs } = useMeeting()
+const meetingId = useMeetingId()
+const { isModerator, postAs } = useMeeting(meetingId)
 const { meetingGroups, postAsGroups } = useMeetingGroups(meetingId)
 const { getMeetingGroup } = useGroupStore()
 const { getUser } = useUserDetails(meetingId)

@@ -11,6 +11,7 @@ import useUserDetails from '../organisations/useUserDetails'
 import type { IUser } from '../organisations/types'
 
 import useMeeting from './useMeeting'
+import useMeetingId from './useMeetingId'
 import useMeetingGroups from './useMeetingGroups'
 import { groupMembershipType } from './contentTypes'
 import type { GroupMembership, MeetingGroup } from './types'
@@ -21,7 +22,8 @@ const props = defineProps<{
   group: MeetingGroup & { memberships: GroupMembership[] }
 }>()
 
-const { meeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 const { handler } = useErrorHandler({ target: 'dialog' })
 const { getUser } = useUserDetails(meetingId)
 const { groupRoles } = useMeetingGroups(meetingId)

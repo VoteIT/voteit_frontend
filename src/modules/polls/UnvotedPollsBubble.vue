@@ -5,13 +5,15 @@ import { slugify } from '@/utils'
 
 import BubbleHeader from '../meetings/BubbleHeader.vue'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import usePollStore from './usePollStore'
 import { pollPlugins } from './registry'
 
 const open = defineModel<boolean>()
 
 const { t } = useI18n()
-const { meeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 const { getUnvotedPolls } = usePollStore()
 
 const unvoted = computed(() => {

@@ -10,9 +10,11 @@ import { canAddPoll } from '@/modules/polls/rules'
 import usePollStore from '@/modules/polls/usePollStore'
 
 import useMeeting from '../useMeeting'
+import useMeetingId from '../useMeetingId'
 
 const { t } = useI18n()
-const { meeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 const { getUnvotedPolls } = usePollStore()
 
 const unvotedPolls = computed(() =>

@@ -7,6 +7,7 @@ import { durationToString } from '@/utils'
 import { getApiLink } from '@/utils/restApi'
 import User from '@/components/User.vue'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import useRoomStore from '../rooms/useRoomStore'
 
 import useSpeakerAnnotations from './useSpeakerAnnotations'
@@ -18,7 +19,8 @@ function getDownloadUrl(system: number, type: 'csv' | 'json') {
 }
 
 const { t } = useI18n()
-const { isModerator, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { isModerator } = useMeeting(meetingId)
 const { getRoom } = useRoomStore()
 const { allSpeakerSystems } = useSpeakerSystems(meetingId)
 const currentTab = ref('default')

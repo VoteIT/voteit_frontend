@@ -3,13 +3,15 @@ import { computed } from 'vue'
 
 import useErrorHandler from '@/composables/useErrorHandler'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import { Proposal, ProposalButtonMode } from '../proposals/types'
 
 import useReactionStore from './useReactionStore'
 import ReactionButton from './ReactionButton.vue'
 import { isFlagButton, IFlagButton } from './types'
 
-const { meetingId, isModerator } = useMeeting()
+const meetingId = useMeetingId()
+const { isModerator } = useMeeting(meetingId)
 const {
   getButtonReactionCount,
   getMeetingButtons,

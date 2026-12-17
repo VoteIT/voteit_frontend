@@ -6,6 +6,7 @@ import Moment from '@/components/Moment.vue'
 import useAgendaStore from '../agendas/useAgendaStore'
 import { getAgendaItemRoute } from '../agendas/utils'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 
 import useSpeakerSystem from './useSpeakerSystem'
 import EnterLeaveButton from './EnterLeaveButton.vue'
@@ -33,7 +34,8 @@ const { currentSpeaker, speakerGroups } = useSpeakerGroups(
 )
 
 const agendaItem = computed(() => getAgendaItem(list.value?.agenda_item ?? 0))
-const { meeting } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 
 type Annotated<T extends {}> = T & {
   annotations: { icon: string; text: string }[]

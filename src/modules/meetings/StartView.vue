@@ -17,6 +17,7 @@ import OrgLogo from '../organisations/OrgLogo.vue'
 
 import { meetingType } from './contentTypes'
 import useMeeting from './useMeeting'
+import useMeetingId from './useMeetingId'
 import { Meeting, MeetingState } from './types'
 import { meetingMenuPlugins } from './registry'
 
@@ -24,7 +25,8 @@ const { t } = useI18n()
 
 const editing = shallowRef(false)
 const saving = shallowRef(false)
-const { meeting, meetingId, canChange, isModerator } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting, canChange, isModerator } = useMeeting(meetingId)
 const rules = useRules(t)
 
 useTitle(computed(() => `${meeting.value?.title} | VoteIT`))

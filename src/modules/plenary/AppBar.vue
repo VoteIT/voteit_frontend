@@ -12,12 +12,14 @@ import AllowProposalsSwitch from '../agendas/AllowProposalsSwitch.vue'
 import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import useRoom from '../rooms/useRoom'
 import useRoomId from '../rooms/useRoomId'
 import usePlenary from './usePlenary'
 
 const router = useRouter()
-const { meeting, meetingRoute } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting, meetingRoute } = useMeeting(meetingId)
 const agendaId = useAgendaId()
 const {
   agendaItem,

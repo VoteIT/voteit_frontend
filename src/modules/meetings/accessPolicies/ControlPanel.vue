@@ -8,6 +8,7 @@ import useErrorHandler from '@/composables/useErrorHandler'
 import { AccessPolicyType } from '@/contentTypes/types'
 
 import useMeeting from '../useMeeting'
+import useMeetingId from '../useMeetingId'
 import { MeetingRole } from '../types'
 import { translateMeetingRole } from '../utils'
 
@@ -20,7 +21,8 @@ const NON_MODIFIABLE_ROLES = Object.freeze([
 ])
 
 const { t } = useI18n()
-const { meetingId, meeting, meetingDialect, meetingJoinUrl } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting, meetingDialect, meetingJoinUrl } = useMeeting(meetingId)
 const { handled } = useErrorHandler({ target: 'dialog' })
 const {
   accessPolicies,

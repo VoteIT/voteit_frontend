@@ -7,6 +7,7 @@ import useErrorHandler from '@/composables/useErrorHandler'
 import useMeetingGroups from '../useMeetingGroups'
 import { GroupMembership, MeetingGroup } from '../types'
 import useMeeting from '../useMeeting'
+import useMeetingId from '../useMeetingId'
 import { meetingGroupType } from '../contentTypes'
 import useGroupStore from '../useGroupStore'
 
@@ -14,7 +15,8 @@ const props = defineProps<{
   group: MeetingGroup & { memberships: GroupMembership[] }
 }>()
 
-const { canChange, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { canChange } = useMeeting(meetingId)
 const { meetingGroups } = useMeetingGroups(meetingId)
 const { getMeetingGroup } = useGroupStore()
 const { handled } = useErrorHandler({

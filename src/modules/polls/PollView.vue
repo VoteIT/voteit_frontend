@@ -18,6 +18,7 @@ import { agendaItemChannel } from '../agendas/contentTypes'
 import useAgendaStore from '../agendas/useAgendaStore'
 import { getAgendaItemRoute } from '../agendas/utils'
 import useMeetingTitle from '../meetings/useMeetingTitle'
+import useMeetingId from '../meetings/useMeetingId'
 import useMeeting from '../meetings/useMeeting'
 import ProposalCard from '../proposals/ProposalCard.vue'
 import { proposalButtonPlugins } from '../proposals/registry'
@@ -62,7 +63,8 @@ const {
   pollPlugin,
   voteCount
 } = usePoll(pollId)
-const { meeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 const { getAgendaItem } = useAgendaStore()
 const agendaItem = computed(
   () => poll.value && getAgendaItem(poll.value.agenda_item)
@@ -82,7 +84,10 @@ const subscribeAgendaItem = computed(() => {
   return poll.value?.agenda_item
 })
 useChannel(agendaItemChannel, subscribeAgendaItem)
-useMeetingTitle(computed(() => poll.value?.title ?? t('poll.poll', 2)))
+useMeetingTitle(
+  meetingId,
+  computed(() => poll.value?.title ?? t('poll.poll', 2))
+)
 
 const votingComplete = ref(!!userVote.value) // Set to false to allow changing vote
 watch(userVote, (value) => {

@@ -16,6 +16,7 @@ import { pollPlugins } from '@/modules/polls/registry'
 import { Poll, PollState } from '@/modules/polls/types'
 
 import useMeeting from '../useMeeting'
+import useMeetingId from '../useMeetingId'
 import useMeetingTitle from '../useMeetingTitle'
 import { MeetingRole } from '../types'
 import { electoralRegisterType, meetingType } from '../contentTypes'
@@ -28,7 +29,8 @@ import { hasWeightedVotes } from './utils'
 
 const { t } = useI18n()
 const { getRoleUserIds } = meetingType.useContextRoles()
-const { isModerator, isOngoingMeeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { isModerator, isOngoingMeeting } = useMeeting(meetingId)
 const {
   sortedRegisters,
   currentElectoralRegister,
@@ -39,7 +41,7 @@ const {
 const { getErMethod } = useERStore()
 const { anyPoll, filterPolls } = usePollStore()
 
-useMeetingTitle(t('electoralRegister.plural'))
+useMeetingTitle(meetingId, t('electoralRegister.plural'))
 
 /**
  * The open register panel, initially from ?er=<pk> (e.g. linked from a poll).

@@ -10,6 +10,7 @@ import { meetingSettingsPlugins } from './registry'
 import MeetingToolbar from './MeetingToolbar.vue'
 import useControlPanelAttention from './useControlPanelAttention'
 import useMeeting from './useMeeting'
+import useMeetingId from './useMeetingId'
 import useMeetingTitle from './useMeetingTitle'
 import './controlPanels'
 import type { Meeting } from './types'
@@ -17,10 +18,11 @@ import { cols } from '@/utils/defaults'
 
 const { t } = useI18n()
 const route = useRoute()
-const { isModerator, meeting } = useMeeting()
-const { requiresAttention } = useControlPanelAttention()
+const meetingId = useMeetingId()
+const { isModerator, meeting } = useMeeting(meetingId)
+const { requiresAttention } = useControlPanelAttention(meetingId)
 
-useMeetingTitle(t('settings'))
+useMeetingTitle(meetingId, t('settings'))
 usePermission(isModerator, { to: computed(() => ({ name: 'meeting' })) })
 
 const panelPlugins = computed(() => {

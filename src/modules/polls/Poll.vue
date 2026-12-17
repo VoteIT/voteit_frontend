@@ -9,6 +9,7 @@ import ProgressBar from '@/components/ProgressBar.vue'
 import WorkflowState from '@/components/WorkflowState.vue'
 
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import usePollStore from '../polls/usePollStore'
 import ProposalSheet from '../proposals/ProposalSheet.vue'
 
@@ -23,7 +24,8 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 
-const { isModerator } = useMeeting()
+const meetingId = useMeetingId()
+const { isModerator } = useMeeting(meetingId)
 const { getPollStatus, getUserVote } = usePollStore()
 const {
   canChangeState,

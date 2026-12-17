@@ -25,6 +25,7 @@ import AgendaProposals from '../proposals/AgendaProposals.vue'
 import TextDocuments from '../proposals/TextDocuments.vue'
 import useDiscussionStore from '../discussions/useDiscussionStore'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 import useProposalStore from '../proposals/useProposalStore'
 import { Proposal } from '../proposals/types'
@@ -55,7 +56,8 @@ const { t } = useI18n()
 const { getAiDiscussions } = useDiscussionStore()
 const { anyAiProposal, getAiProposals } = useProposalStore()
 const { getAiPolls } = usePollStore()
-const { meetingId, meeting } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 const { agenda } = useAgenda(meetingId)
 const { getAgendaItem, hasNewContent, updateLastRead } = useAgendaStore()
 const agendaId = toRef(props, 'agendaId')
@@ -102,7 +104,10 @@ const agendaItemExists = computed(() => {
   return !agendaId.value || !!agendaItem.value
 })
 usePermission(agendaItemExists, { to: { name: 'meeting' } })
-useMeetingTitle(computed(() => agendaItem.value?.title ?? t('agenda.item')))
+useMeetingTitle(
+  meetingId,
+  computed(() => agendaItem.value?.title ?? t('agenda.item'))
+)
 
 function proposalFilter(p: Proposal) {
   return tagIncluded(p.tags) && stateIncluded(p.state)

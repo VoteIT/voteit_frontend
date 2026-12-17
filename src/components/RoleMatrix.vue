@@ -10,6 +10,7 @@ import ContentType from '@/contentTypes/ContentType'
 import useAuthStore from '@/modules/auth/useAuthStore'
 import { meetingRolePlugins } from '@/modules/meetings/registry'
 import useMeeting from '@/modules/meetings/useMeeting'
+import useMeetingId from '@/modules/meetings/useMeetingId'
 import useUserDetails from '@/modules/organisations/useUserDetails'
 import useErrorHandler from '@/composables/useErrorHandler'
 
@@ -39,7 +40,8 @@ const props = withDefaults(
 const { t } = useI18n()
 const { handled } = useErrorHandler({ target: 'dialog' })
 const authStore = useAuthStore()
-const { meeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 const { getUser } = useUserDetails(meetingId)
 const contextRoles = props.contentType.useContextRoles()
 

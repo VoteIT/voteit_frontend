@@ -34,8 +34,8 @@ meetingSettingsPlugins.register({
   getTitle(t) {
     return t('accessPolicy.plural')
   },
-  useRequiresAttention() {
-    const { canChange, meeting, meetingId } = useMeeting()
+  useRequiresAttention(meetingId) {
+    const { canChange, meeting } = useMeeting(meetingId)
     const { hasActivePolicy, isLoaded } = useAccessPolicyState(meetingId)
     // Only those who can change the meeting may read its access policies.
     // Load quietly: this runs from the meeting menu, outside the control panel.

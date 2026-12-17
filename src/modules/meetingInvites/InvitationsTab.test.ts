@@ -57,10 +57,10 @@ vi.mock('../organisations/registry', () => {
   }
 })
 
+vi.mock('../meetings/useMeetingId', () => ({ default: () => ref(1) }))
 vi.mock('../meetings/useMeeting', () => ({
   default: () => ({
     isModerator: ref(true),
-    meetingId: ref(1),
     roleLabelsEditable: {}
   })
 }))

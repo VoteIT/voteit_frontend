@@ -2,7 +2,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
 /**
- * Minimal module to get just the meetingId value, instead of needing the full useMeeting()
+ * The meeting id from the current route's :id param
  */
 export default function useMeetingId() {
   const route = useRoute()

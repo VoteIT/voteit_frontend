@@ -3,6 +3,7 @@ import { computed, inject } from 'vue'
 
 import { type Author, isGroupAuthor, isUserAuthor } from './types'
 import useMeeting from './useMeeting'
+import useMeetingId from './useMeetingId'
 import useGroupStore from './useGroupStore'
 import User from '@/components/User.vue'
 import useUserDetails from '../organisations/useUserDetails'
@@ -11,7 +12,8 @@ import { getDisplayName } from '@/utils'
 import { UserPopupKey } from '@/injectionKeys'
 
 const { t } = useI18n()
-const { isModerator, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { isModerator } = useMeeting(meetingId)
 const { getUser } = useUserDetails(meetingId)
 const groupStore = useGroupStore()
 

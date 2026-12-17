@@ -20,6 +20,7 @@ import { PROPOSAL_STATE_ORDER } from '../proposals/constants'
 import { isUnresolved } from '../proposals/utils'
 
 import useMeeting from './useMeeting'
+import useMeetingId from './useMeetingId'
 import useMeetingTitle from './useMeetingTitle'
 import useGroupStore from './useGroupStore'
 
@@ -66,7 +67,8 @@ const SETTING_DEFAULTS = {
 } as const
 
 const { t } = useI18n()
-const { meetingId, isFinishedMeeting, meeting } = useMeeting()
+const meetingId = useMeetingId()
+const { isFinishedMeeting, meeting } = useMeeting(meetingId)
 const { agenda } = useAgenda(meetingId)
 const { getAiProposals } = useProposalStore()
 const groupStore = useGroupStore()
@@ -88,6 +90,7 @@ async function copyDocument() {
 
 const baseSetting = ref<keyof typeof SETTING_DEFAULTS | null>(null)
 useMeetingTitle(
+  meetingId,
   computed(() =>
     baseSetting.value === 'minutes'
       ? t('minutes.minutes')

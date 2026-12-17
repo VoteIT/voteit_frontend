@@ -14,6 +14,7 @@ import usePermission from '@/composables/usePermission'
 import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import useRoomStore from '../rooms/useRoomStore'
 
 import {
@@ -44,7 +45,8 @@ const props = withDefaults(
 
 const { t } = useI18n()
 
-const { meetingId, meetingRoute } = useMeeting()
+const meetingId = useMeetingId()
+const { meetingRoute } = useMeeting(meetingId)
 const { filterRooms } = useRoomStore()
 const roomId = useRoomId()
 const { meetingRoom, handleSpeaker } = useRoom(roomId)

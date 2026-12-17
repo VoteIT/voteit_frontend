@@ -5,6 +5,7 @@ import { getFullName } from '@/utils'
 import useAgendaStore from '@/modules/agendas/useAgendaStore'
 import { getAgendaItemRoute } from '@/modules/agendas/utils'
 import useMeeting from '@/modules/meetings/useMeeting'
+import useMeetingId from '@/modules/meetings/useMeetingId'
 import { TagClickHandlerKey } from '@/modules/meetings/useTags'
 import useGroupStore from '@/modules/meetings/useGroupStore'
 import { IUser } from '@/modules/organisations/types'
@@ -20,7 +21,8 @@ const props = defineProps<{
 
 const { filterProposals } = useProposalStore()
 const { getAgendaItems } = useAgendaStore()
-const { meeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 const { filterGroups, getGroupRole } = useGroupStore()
 
 const userGroups = computed(() =>

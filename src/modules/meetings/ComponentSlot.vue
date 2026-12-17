@@ -4,8 +4,10 @@ import { computed } from 'vue'
 
 import { meetingSlotPlugins } from './registry'
 import useMeeting from './useMeeting'
+import useMeetingId from './useMeetingId'
 
-const { meeting } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 
 const props = defineProps<{ name: string }>()
 

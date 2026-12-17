@@ -9,6 +9,7 @@ import type { RestError, ValueOf } from '@/utils/types'
 import CheckboxMultipleSelect from '@/components/inputs/CheckboxMultipleSelect.vue'
 import useRules from '@/composables/useRules'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import { MeetingRole } from '../meetings/types'
 
 import useInviteAnnotations from './useInviteAnnotations'
@@ -39,7 +40,8 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const rules = useRules(t)
-const { meeting: m, roleLabelsEditable } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting: m, roleLabelsEditable } = useMeeting(meetingId)
 const { allDataTypes } = useInviteAnnotations(m)
 const rolesRequired = [MeetingRole.Participant]
 

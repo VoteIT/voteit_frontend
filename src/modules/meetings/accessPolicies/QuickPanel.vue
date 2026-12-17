@@ -5,11 +5,13 @@ import { useClipboard } from '@vueuse/core'
 import { AccessPolicyType } from '@/contentTypes/types'
 
 import useMeeting from '../useMeeting'
+import useMeetingId from '../useMeetingId'
 
 import useAccessPolicies from './useAccessPolicies'
 
 const { copy, copied } = useClipboard()
-const { meetingId, meetingJoinUrl } = useMeeting()
+const meetingId = useMeetingId()
+const { meetingJoinUrl } = useMeeting(meetingId)
 const { accessPolicies } = useAccessPolicies(meetingId)
 
 const hasAutomatic = computed(() =>

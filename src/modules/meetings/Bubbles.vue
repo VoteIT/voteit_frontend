@@ -5,8 +5,10 @@ import { computed, ref, watch } from 'vue'
 import { meetingBubblePlugins } from './registry'
 
 import useMeeting from './useMeeting'
+import useMeetingId from './useMeetingId'
 
-const { meeting } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 const activePlugins = computed(() =>
   meeting.value
     ? orderBy(meetingBubblePlugins.getActivePlugins(meeting.value), 'order')

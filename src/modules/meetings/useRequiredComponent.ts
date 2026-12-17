@@ -1,4 +1,4 @@
-import { computed } from 'vue'
+import { computed, MaybeRef } from 'vue'
 
 import useMeeting from './useMeeting'
 import { isActiveMeeting } from './rules'
@@ -8,8 +8,11 @@ import useMeetingComponent from './useMeetingComponent'
  * Whether the meeting dialect blocks or requires a component, and whether a
  * required component is turned off.
  */
-export default function useRequiredComponent(componentName: string) {
-  const { meeting, meetingId } = useMeeting()
+export default function useRequiredComponent(
+  meetingId: MaybeRef<number>,
+  componentName: string
+) {
+  const { meeting } = useMeeting(meetingId)
   const isBlocked = computed(
     () => !!meeting.value?.dialect?.block_components?.includes(componentName)
   )

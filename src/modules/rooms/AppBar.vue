@@ -8,6 +8,7 @@ import ChoiceDialog from '@/components/ChoiceDialog.vue'
 import HeaderMenu from '@/components/HeaderMenu.vue'
 import useAgenda from '../agendas/useAgenda'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import useMeetingPolls from '../polls/useMeetingPolls'
 
 import RealTimePollModal from './RealTimePollModal.vue'
@@ -17,7 +18,8 @@ import useRoomId from './useRoomId'
 import RealTimeVotingModal from './RealTimeVotingModal.vue'
 
 const { t } = useI18n()
-const { isModerator, meeting, meetingId, meetingRoute } = useMeeting()
+const meetingId = useMeetingId()
+const { isModerator, meeting, meetingRoute } = useMeeting(meetingId)
 const { agenda } = useAgenda(meetingId)
 const roomId = useRoomId()
 const { meetingRoom, passiveMode, textSize, getRoomRoute } = useRoom(roomId)

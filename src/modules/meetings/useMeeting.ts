@@ -1,4 +1,4 @@
-import { computed, shallowReactive } from 'vue'
+import { computed, MaybeRefOrGetter, shallowReactive, toValue } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouteLocationRaw, useRouter } from 'vue-router'
 
@@ -8,13 +8,12 @@ import { Author, MeetingRole } from './types'
 import * as rules from './rules'
 import { meetingType } from './contentTypes'
 import { translateMeetingRole } from './utils'
-import useMeetingId from './useMeetingId'
 import useMeetingStore from './useMeetingStore'
 import { slugify } from '@/utils'
 
 const postAsStore = shallowReactive(new Map<number, Author>())
 
-export default function useMeeting() {
+export default function useMeeting(meetingId: MaybeRefOrGetter<number>) {
   const authStore = useAuthStore()
   const { getMeeting } = useMeetingStore()
   const router = useRouter()
@@ -40,13 +39,13 @@ export default function useMeeting() {
   const roleLabelsEditable = computed(() =>
     getRoleLabels((role) => !meetingDialect.value?.block_roles?.includes(role))
   )
-  const meetingId = useMeetingId()
-  const meeting = computed(() => getMeeting(meetingId.value))
+  const _meetingId = computed(() => toValue(meetingId))
+  const meeting = computed(() => getMeeting(_meetingId.value))
   const meetingDialect = computed(() => meeting.value?.dialect)
   const meetingRoute = computed(() => ({
     name: 'meeting',
     params: {
-      id: meetingId.value,
+      id: _meetingId.value,
       slug: slugify(meeting.value?.title ?? '')
     }
   }))
@@ -59,10 +58,12 @@ export default function useMeeting() {
 
   const userRoles = computed(
     () =>
-      meetingRoles.getUserRoles(meetingId.value) as Set<MeetingRole> | undefined
+      meetingRoles.getUserRoles(_meetingId.value) as
+        | Set<MeetingRole>
+        | undefined
   )
   function hasRole(role: MeetingRole, user?: number) {
-    return meetingRoles.hasRole(meetingId.value, role, user)
+    return meetingRoles.hasRole(_meetingId.value, role, user)
   }
 
   /**
@@ -71,12 +72,12 @@ export default function useMeeting() {
   const postAs = computed({
     get() {
       return (
-        postAsStore.get(meetingId.value) ??
+        postAsStore.get(_meetingId.value) ??
         ({ author: authStore.user?.pk } as Author)
       )
     },
     set(author) {
-      postAsStore.set(meetingId.value, author)
+      postAsStore.set(_meetingId.value, author)
     }
   })
 
@@ -97,7 +98,6 @@ export default function useMeeting() {
     isOngoingMeeting: computed(() => rules.isOngoingMeeting(meeting.value)),
     isModerator: computed(() => rules.isModerator(meeting.value)),
     meeting,
-    meetingId,
     meetingDialect,
     meetingJoinUrl,
     meetingRoute,

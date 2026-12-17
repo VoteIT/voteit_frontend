@@ -17,6 +17,7 @@ import QueryDialog from '@/components/QueryDialog.vue'
 import useRules from '@/composables/useRules'
 
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 
 interface IAPIKey {
   name: string
@@ -32,7 +33,8 @@ interface IAPIKey {
 
 const { t } = useI18n()
 const rules = useRules(t)
-const { meeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 
 const status = shallowReactive({
   fetching: false,

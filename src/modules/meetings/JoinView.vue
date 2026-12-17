@@ -22,6 +22,7 @@ import accessPolicies from './accessPolicies'
 import { accessPolicyType, meetingType } from './contentTypes'
 import { MeetingRole } from './types'
 import useMeeting from './useMeeting'
+import useMeetingId from './useMeetingId'
 import useMeetings from './useMeetings'
 import useMeetingStore from './useMeetingStore'
 import { canJoinMeeting } from './joinRules'
@@ -29,14 +30,15 @@ import { canBecomeModerator } from './rules'
 
 const { handled } = useErrorHandler({ target: 'dialog' })
 const authStore = useAuthStore()
-const { meetingId, meetingRoute } = useMeeting()
+const meetingId = useMeetingId()
+const { meetingRoute } = useMeeting(meetingId)
 const { getMeeting } = useMeetingStore()
 useMeetings()
 const router = useRouter()
 const policies = shallowRef<AccessPolicy[]>([])
-const policiesState = shallowRef<
-  'loading' | 'loaded' | 'notFound' | 'failed'
->('loading')
+const policiesState = shallowRef<'loading' | 'loaded' | 'notFound' | 'failed'>(
+  'loading'
+)
 const { invitesLoaded, matchedInvites, usedInvites } = usePolledInvites()
 
 const invites = computed(() =>

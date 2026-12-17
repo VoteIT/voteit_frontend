@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 
 import { proposalButtonPlugins } from './registry'
 import type { Proposal, ProposalButtonMode } from './types'
@@ -11,7 +12,8 @@ const props = defineProps<{
   proposal: Proposal
 }>()
 
-const { meeting } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 
 const plugins = computed(() =>
   meeting.value

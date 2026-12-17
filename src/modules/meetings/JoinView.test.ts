@@ -52,9 +52,9 @@ vi.mock('./contentTypes', () => {
   }
 })
 
+vi.mock('./useMeetingId', () => ({ default: () => shallowRef(1) }))
 vi.mock('./useMeeting', () => ({
   default: () => ({
-    meetingId: shallowRef(1),
     meetingRoute: shallowRef({
       name: 'meeting',
       params: { id: 1, slug: 'test-meeting' }

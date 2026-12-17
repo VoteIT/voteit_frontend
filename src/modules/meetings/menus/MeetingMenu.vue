@@ -5,11 +5,13 @@ import { useI18n } from 'vue-i18n'
 import CollapsibleMenu from '@/components/CollapsibleMenu.vue'
 import useControlPanelAttention from '../useControlPanelAttention'
 import useMeeting from '../useMeeting'
+import useMeetingId from '../useMeetingId'
 import { meetingNavPlugins } from '../registry'
 
 const { t } = useI18n()
-const { canChange, meeting, meetingRoute } = useMeeting()
-const { hasAttention } = useControlPanelAttention()
+const meetingId = useMeetingId()
+const { canChange, meeting, meetingRoute } = useMeeting(meetingId)
+const { hasAttention } = useControlPanelAttention(meetingId)
 
 function* iterMeetingItems() {
   if (!meeting.value) return

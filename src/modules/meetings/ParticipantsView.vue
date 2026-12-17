@@ -20,6 +20,7 @@ import useSpeakerSystems from '../speakerLists/useSpeakerSystems'
 
 import { DEFAULT_ROLE_ORDER } from './constants'
 import useMeeting from './useMeeting'
+import useMeetingId from './useMeetingId'
 import { MeetingRole } from './types'
 import { meetingType } from './contentTypes'
 import useMeetingTitle from './useMeetingTitle'
@@ -32,14 +33,15 @@ import useGroupStore from './useGroupStore'
 const { t } = useI18n()
 const { handler } = useErrorHandler({ target: 'dialog' })
 const authStore = useAuthStore()
-const { meetingId, meetingDialect, canChangeRoles, canViewMeetingInvite } =
-  useMeeting()
+const meetingId = useMeetingId()
+const { meetingDialect, canChangeRoles, canViewMeetingInvite } =
+  useMeeting(meetingId)
 const { getUserIds } = meetingType.useContextRoles()
 const { getUser } = useUserDetails(meetingId)
 const { hasSpeakerSystems } = useSpeakerSystems(meetingId)
 const orgStore = useOrgStore()
 
-useMeetingTitle(t('meeting.participants'))
+useMeetingTitle(meetingId, t('meeting.participants'))
 
 function getDownloadUrl(type: 'csv' | 'json') {
   return getApiLink(`export-participants/${meetingId.value}/${type}/`)

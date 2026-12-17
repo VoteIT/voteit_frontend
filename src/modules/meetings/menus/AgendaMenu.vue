@@ -15,11 +15,13 @@ import usePollStore from '@/modules/polls/usePollStore'
 import { PollState } from '@/modules/polls/types'
 import useProposalStore from '@/modules/proposals/useProposalStore'
 import useMeeting from '../useMeeting'
+import useMeetingId from '../useMeetingId'
 import { Proposal, ProposalState } from '@/modules/proposals/types'
 
 const { t } = useI18n()
 const route = useRoute()
-const { meeting, meetingId, isModerator } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting, isModerator } = useMeeting(meetingId)
 const { getAgendaItem, hasNewContent } = useAgendaStore()
 const { agenda, filteredAgenda } = useAgenda(
   meetingId,

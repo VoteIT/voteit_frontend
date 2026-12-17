@@ -14,6 +14,7 @@ import useAgenda from '../agendas/useAgenda'
 import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 import useProposalStore from '../proposals/useProposalStore'
 import { isDiffProposal, Proposal, ProposalState } from '../proposals/types'
@@ -33,7 +34,8 @@ import Tag from '@/components/Tag.vue'
 const { t } = useI18n()
 const router = useRouter()
 const { getAiProposals } = useProposalStore()
-const { isModerator, meetingRoute, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { isModerator, meetingRoute } = useMeeting(meetingId)
 const { agenda } = useAgenda(meetingId)
 const agendaId = useAgendaId()
 const { agendaItem, meetingAndAiOngoing, nextPollTitle } =
@@ -42,7 +44,7 @@ const { handled } = useErrorHandler({ target: 'dialog' })
 
 usePermission(isModerator, { to: meetingRoute }) // TODO canAddPoll might be different in the future
 
-useMeetingTitle(t('poll.start'))
+useMeetingTitle(meetingId, t('poll.start'))
 
 const selectedProposalIds = shallowRef<number[]>([])
 function getPollableProposals(agendaItem: number) {

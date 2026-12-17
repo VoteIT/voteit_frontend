@@ -6,13 +6,15 @@ import QueryDialog from '@/components/QueryDialog.vue'
 import useErrorHandler from '@/composables/useErrorHandler'
 
 import useMeeting from '../useMeeting'
+import useMeetingId from '../useMeetingId'
 import { translateMeetingRole } from '../utils'
 import useDialects from './useDialects'
 import { meetingType } from '../contentTypes'
 import { MeetingState } from '../types'
 
 const { t } = useI18n()
-const { meeting, meetingDialect, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting, meetingDialect } = useMeeting(meetingId)
 const { handled, handler } = useErrorHandler({ target: 'dialog' })
 const { installableDialects, loadDialects } = useDialects()
 

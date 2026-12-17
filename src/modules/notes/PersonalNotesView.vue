@@ -12,6 +12,7 @@ import useAgenda from '../agendas/useAgenda'
 import { getAgendaItemRoute } from '../agendas/utils'
 import MeetingToolbar from '../meetings/MeetingToolbar.vue'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import useProposalStore from '../proposals/useProposalStore'
 import ProposalSheet from '../proposals/ProposalSheet.vue'
 
@@ -20,7 +21,8 @@ import { IProposalNote, ProposalIntent } from './types'
 import NoteForm from './NoteForm.vue'
 import useNotesStore from './useNotesStore'
 
-const { meeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 const { agenda } = useAgenda(meetingId)
 const { getProposal } = useProposalStore()
 const store = useNotesStore()

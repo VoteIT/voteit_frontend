@@ -14,6 +14,7 @@ import usePermission from '@/composables/usePermission'
 
 import MeetingToolbar from '../meetings/MeetingToolbar.vue'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 import { MeetingState } from '../meetings/types'
 
@@ -27,7 +28,8 @@ import AgendaOrdering from './AgendaOrdering.vue'
 
 const { t } = useI18n()
 const agendaTag = ref<string | undefined>(undefined)
-const { isModerator, meeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { isModerator, meeting } = useMeeting(meetingId)
 const { createAgendaItem } = useAgendaStore()
 const { agenda, filteredAgenda } = useAgenda(meetingId, agendaTag)
 const { getState, getStateList } = agendaItemType.sm
@@ -40,7 +42,7 @@ const { handled, handler } = useErrorHandler({
 })
 
 usePermission(isModerator, { to: computed(() => ({ name: 'meeting' })) })
-useMeetingTitle(t('agenda.agenda'))
+useMeetingTitle(meetingId, t('agenda.agenda'))
 
 const pages = shallowReactive({
   current: 1,

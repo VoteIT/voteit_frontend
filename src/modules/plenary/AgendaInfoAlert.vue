@@ -10,6 +10,7 @@ import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import { AgendaState } from '../agendas/types'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import useRoom from '../rooms/useRoom'
 import useRoomId from '../rooms/useRoomId'
 import { agendaItemType } from '../agendas/contentTypes'
@@ -37,7 +38,8 @@ interface IAlertInfo {
 
 const { t } = useI18n()
 
-const { meeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 const { getUser } = useUserDetails(meetingId)
 const { getAiProposals } = useProposalStore()
 const agendaId = useAgendaId()

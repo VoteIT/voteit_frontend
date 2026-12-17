@@ -19,6 +19,7 @@ import useMeetingGroups from '../useMeetingGroups'
 import useVoteTransfers from '../electoralRegisters/useVoteTransfers'
 import useGroupStore from '../useGroupStore'
 import useMeeting from '../useMeeting'
+import useMeetingId from '../useMeetingId'
 
 const props = defineProps<{
   group: MeetingGroup & { memberships: GroupMembership[] }
@@ -27,7 +28,8 @@ const props = defineProps<{
 const { allGroupMembers } = useMeetingGroups(props.group.meeting)
 const { getMeetingGroup, getGroupRole } = useGroupStore()
 const authStore = useAuthStore()
-const { isModerator, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { isModerator } = useMeeting(meetingId)
 const { getUser } = useUserDetails(meetingId)
 const {
   api,

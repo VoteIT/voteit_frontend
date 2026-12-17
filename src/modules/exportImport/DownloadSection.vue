@@ -5,10 +5,12 @@ import { useI18n } from 'vue-i18n'
 
 import { meetingExportPlugins } from './registry'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 
 const { t } = useI18n()
 
-const { meeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 
 function* iterDownloads(
   defaultTitle: string,

@@ -46,8 +46,9 @@ vi.mock('./rules', () => ({
 }))
 vi.mock('./AgendaOrdering.vue', () => ({ default: { template: '<div />' } }))
 
+vi.mock('../meetings/useMeetingId', () => ({ default: () => ref(1) }))
 vi.mock('../meetings/useMeeting', () => ({
-  default: () => ({ isModerator: ref(true), meeting: ref(), meetingId: ref(1) })
+  default: () => ({ isModerator: ref(true), meeting: ref() })
 }))
 vi.mock('../meetings/useMeetingTitle', () => ({ default: vi.fn() }))
 vi.mock('../meetings/MeetingToolbar.vue', () => ({

@@ -1,7 +1,9 @@
 <script lang="ts" setup>
 import useMeeting from '../useMeeting'
+import useMeetingId from '../useMeetingId'
 
-const { meeting } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 </script>
 
 <template>

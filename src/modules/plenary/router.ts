@@ -12,6 +12,7 @@ router.addRoute({
   name: 'room:broadcast',
   component: Plenary,
   props: (route) => ({
+    meetingId: Number(route.params.id),
     agendaId: Number(route.params.aid),
     roomId: Number(route.params.roomId),
     tab: (route.params.tab || 'decisions') as Tab

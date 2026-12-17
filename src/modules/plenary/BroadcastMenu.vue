@@ -8,6 +8,7 @@ import HeaderMenu from '@/components/HeaderMenu.vue'
 import RichtextEditor from '@/components/RichtextEditor.vue'
 
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import useRoom from '../rooms/useRoom'
 import useRoomId from '../rooms/useRoomId'
 import { roomType } from '../rooms/contentTypes'
@@ -22,7 +23,8 @@ const {
   handleSpeaker,
   setOpen
 } = useRoom(roomId)
-const { isModerator, meeting } = useMeeting()
+const meetingId = useMeetingId()
+const { isModerator, meeting } = useMeeting(meetingId)
 
 const pauseEdit = reactive({
   isOpen: false,

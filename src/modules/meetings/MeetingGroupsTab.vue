@@ -20,6 +20,7 @@ import useAuthStore from '../auth/useAuthStore'
 import useUserDetails from '../organisations/useUserDetails'
 
 import useMeeting from './useMeeting'
+import useMeetingId from './useMeetingId'
 import useMeetingGroups from './useMeetingGroups'
 import { meetingGroupType } from './contentTypes'
 import {
@@ -42,7 +43,8 @@ import { meetingGroupTablePlugins } from './registry'
 import { TagClickHandlerKey, TagsKey } from './useTags'
 
 const { t } = useI18n()
-const { meeting, meetingId } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 const { meetingGroups, canChangeMeeting } = useMeetingGroups(meetingId)
 const authStore = useAuthStore()
 const { getUser } = useUserDetails(meetingId)

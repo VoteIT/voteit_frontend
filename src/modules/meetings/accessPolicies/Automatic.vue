@@ -6,13 +6,15 @@ import { dialogAlert } from '@/utils'
 import type { AccessPolicy } from '@/contentTypes/types'
 
 import useMeeting from '../useMeeting'
+import useMeetingId from '../useMeetingId'
 import { automaticAccessType } from './contentTypes'
 import { meetingType } from '../contentTypes'
 
 const props = defineProps<{ policy: AccessPolicy }>()
 
 const router = useRouter()
-const { meetingRoute } = useMeeting()
+const meetingId = useMeetingId()
+const { meetingRoute } = useMeeting(meetingId)
 const submitting = ref(false)
 
 async function joinNow() {

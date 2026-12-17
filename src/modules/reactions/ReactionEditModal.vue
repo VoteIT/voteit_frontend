@@ -12,6 +12,7 @@ import useRules from '@/composables/useRules'
 
 import useAuthStore from '../auth/useAuthStore'
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import { MeetingRole } from '../meetings/types'
 
 import { ReactionButton } from './types'
@@ -52,7 +53,8 @@ function getDefaults(
 }
 
 const authStore = useAuthStore()
-const { meetingId, roleLabels } = useMeeting()
+const meetingId = useMeetingId()
+const { roleLabels } = useMeeting(meetingId)
 const formData = reactive(getDefaults(props.data))
 const transformedData = computed(() => {
   const data = { ...formData }

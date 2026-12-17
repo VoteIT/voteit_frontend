@@ -16,7 +16,6 @@ vi.mock('./useMeeting', async () => {
   const { computed } = await import('vue')
   return {
     default: () => ({
-      meetingId: state.meetingId,
       isFinishedMeeting: computed(() => true),
       meeting: computed(() => ({ title: 'Test Meeting', body: '' }))
     })
@@ -25,6 +24,7 @@ vi.mock('./useMeeting', async () => {
 vi.mock('@/composables/useContextRoles', () => ({
   default: vi.fn().mockReturnValue({ getUserRoles: vi.fn(), hasRole: vi.fn() })
 }))
+vi.mock('./useMeetingId', () => ({ default: () => state.meetingId }))
 vi.mock('./useMeetingTitle', () => ({ default: vi.fn() }))
 vi.mock('./useGroupStore', () => ({
   default: () => ({ getMeetingGroup: vi.fn() })

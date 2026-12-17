@@ -12,6 +12,7 @@ import useChannel from '@/socket/useChannel'
 import usePermission from '@/composables/usePermission'
 
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import { MeetingRole } from '../meetings/types'
 import InvitationModal from '../meetingInvites/InvitationModal.vue'
 import InvitationAnnotation from '../meetingInvites/InvitationAnnotation.vue'
@@ -30,7 +31,8 @@ const ITEMS_PER_PAGE = 25
 const emit = defineEmits(['denied'])
 
 const { t } = useI18n()
-const { isModerator, meetingId, roleLabelsEditable } = useMeeting()
+const meetingId = useMeetingId()
+const { isModerator, roleLabelsEditable } = useMeeting(meetingId)
 const { bulkDelete, bulkRevoke } = useInviteStore()
 const { meetingInvites } = useMeetingInvites(meetingId)
 const { copy, copied } = useClipboard()

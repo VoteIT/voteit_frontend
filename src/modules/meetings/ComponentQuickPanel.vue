@@ -2,9 +2,11 @@
 import { dialogAlert } from '@/utils'
 
 import useRequiredComponent from './useRequiredComponent'
+import useMeetingId from './useMeetingId'
 
 const props = defineProps<{ componentName: string; switchLabel: string }>()
 
+const meetingId = useMeetingId()
 const {
   component,
   componentActive,
@@ -13,7 +15,7 @@ const {
   warnRequired,
   addComponent,
   setComponentState
-} = useRequiredComponent(props.componentName)
+} = useRequiredComponent(meetingId, props.componentName)
 
 async function setActive(state: boolean) {
   try {

@@ -15,6 +15,7 @@ import ComponentSlot from './ComponentSlot.vue'
 import FakeRolesDialog from './FakeRolesDialog.vue'
 import NavigationDrawer from './NavigationDrawer.vue'
 import useMeeting from './useMeeting'
+import useMeetingId from './useMeetingId'
 import useMeetingGroups from './useMeetingGroups'
 import { MeetingRole } from './types'
 import { DEFAULT_ROLE_ORDER } from './constants'
@@ -24,7 +25,8 @@ import { meetingFetchFailed } from './requirements'
 
 const { t } = useI18n()
 const authStore = useAuthStore()
-const { meeting, meetingId, userRoles } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting, userRoles } = useMeeting(meetingId)
 
 const { groupRoles, userGroups } = useMeetingGroups(meetingId)
 
@@ -54,7 +56,7 @@ const groupList = computed(() => {
   })
 })
 
-const { canViewMeeting } = useMeeting()
+const { canViewMeeting } = useMeeting(meetingId)
 
 // The meeting and its channel are in before this view is mounted - see
 // meetingRequirement. This is the backstop for what the guard can't decide:

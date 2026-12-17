@@ -3,6 +3,7 @@ import { computed, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import useMeeting from '../meetings/useMeeting'
+import useMeetingId from '../meetings/useMeetingId'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 
 import PollList from './PollList.vue'
@@ -11,8 +12,9 @@ import { PollState } from './types'
 import MeetingToolbar from '../meetings/MeetingToolbar.vue'
 
 const { t } = useI18n()
-const { meeting } = useMeeting()
-useMeetingTitle(t('poll.all'))
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
+useMeetingTitle(meetingId, t('poll.all'))
 
 const pollStatesOpen = shallowRef(
   (history.state.pollStatesOpen as PollState[]) || [PollState.Ongoing]

@@ -10,6 +10,7 @@ import { agendaItemChannel } from '../agendas/contentTypes'
 import useAgendaStore from '../agendas/useAgendaStore'
 import { getAgendaItemRoute } from '../agendas/utils'
 import useMeetingTitle from '../meetings/useMeetingTitle'
+import useMeetingId from '../meetings/useMeetingId'
 import useMeeting from '../meetings/useMeeting'
 import ProposalSheet from '../proposals/ProposalSheet.vue'
 import { ProposalState } from '../proposals/types'
@@ -29,7 +30,8 @@ import { isTextHighlight, ProposalHighlight } from './types'
 const { t } = useI18n()
 
 const { getAgendaItem } = useAgendaStore()
-const { meeting } = useMeeting()
+const meetingId = useMeetingId()
+const { meeting } = useMeeting(meetingId)
 const roomId = useRoomId()
 const { highlightedProposals, meetingRoom, passiveMode, textSize } =
   useRoom(roomId)
@@ -44,7 +46,7 @@ useChannel(
   agendaItemChannel,
   computed(() => meetingRoom.value?.agenda_item || undefined) // null not acceptable in useChannel
 )
-useMeetingTitle(t('room.realTime'))
+useMeetingTitle(meetingId, t('room.realTime'))
 
 const targetTime = computed(() => {
   if (!meetingRoom.value?.body) return
