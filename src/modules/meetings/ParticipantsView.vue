@@ -280,7 +280,7 @@ function filterParticipants(_value: unknown, _query: string, item: any) {
         </v-window-item>
 
         <v-window-item value="groups">
-          <MeetingGroupsTab />
+          <MeetingGroupsTab :meeting-id="meetingId" />
         </v-window-item>
 
         <v-window-item value="speakerHistory" v-if="hasSpeakerSystems">

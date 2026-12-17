@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { flatmap, sorted } from 'itertools'
-import { computed, provide, reactive, shallowRef, watch } from 'vue'
+import { computed, provide, reactive, shallowRef, toRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { dialogAlert, dialogQuery, getFullName, minTime } from '@/utils'
@@ -20,7 +20,6 @@ import useAuthStore from '../auth/useAuthStore'
 import useUserDetails from '../organisations/useUserDetails'
 
 import useMeeting from './useMeeting'
-import useMeetingId from './useMeetingId'
 import useMeetingGroups from './useMeetingGroups'
 import { meetingGroupType } from './contentTypes'
 import {
@@ -42,8 +41,10 @@ import { groupImportRule } from './groupImportRule'
 import { meetingGroupTablePlugins } from './registry'
 import { TagClickHandlerKey, TagsKey } from './useTags'
 
+const props = defineProps<{ meetingId: number }>()
+
 const { t } = useI18n()
-const meetingId = useMeetingId()
+const meetingId = toRef(props, 'meetingId')
 const { meeting } = useMeeting(meetingId)
 const { meetingGroups, canChangeMeeting } = useMeetingGroups(meetingId)
 const authStore = useAuthStore()
