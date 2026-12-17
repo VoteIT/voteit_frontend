@@ -7,7 +7,7 @@ import { toggleNavDrawerEvent } from '@/utils/events'
 
 import { AgendaState } from '../agendas/types'
 import useAgenda from '../agendas/useAgenda'
-import useAgendaItem from '../agendas/useAgendaItem'
+import useAgendaId from '../agendas/useAgendaId'
 import useAgendaTags from '../agendas/useAgendaTags'
 import useMeetingId from '../meetings/useMeetingId'
 import usePollStore from '../polls/usePollStore'
@@ -21,7 +21,7 @@ import usePlenary from './usePlenary'
 const { t } = useI18n()
 const meetingId = useMeetingId()
 const { agenda, agendaStates } = useAgenda(meetingId)
-const { agendaId } = useAgendaItem()
+const agendaId = useAgendaId()
 const { agendaTags, selectedAgendaTag, aiMatchesTag } = useAgendaTags(agenda)
 const { speakerSystem, meetingRoom, getRoomRoute } = useRoom()
 const { currentTab, filterProposalStates } = usePlenary(agendaId)

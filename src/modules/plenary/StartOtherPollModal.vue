@@ -2,6 +2,7 @@
 import { computed, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import { Poll } from '../polls/types'
 import { PollPlugin, pollPlugins } from '../polls/registry'
@@ -20,7 +21,7 @@ defineEmits<{
 }>()
 
 const { t } = useI18n()
-const { meetingAndAiOngoing, nextPollTitle } = useAgendaItem()
+const { meetingAndAiOngoing, nextPollTitle } = useAgendaItem(useAgendaId())
 
 /**
  * Methods valid for the selected proposals, that aren't already quick start options

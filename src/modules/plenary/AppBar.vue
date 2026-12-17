@@ -9,6 +9,7 @@ import WorkflowState from '@/components/WorkflowState.vue'
 
 import { agendaItemType } from '../agendas/contentTypes'
 import AllowProposalsSwitch from '../agendas/AllowProposalsSwitch.vue'
+import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import useMeeting from '../meetings/useMeeting'
 import useRoom from '../rooms/useRoom'
@@ -16,14 +17,14 @@ import usePlenary from './usePlenary'
 
 const router = useRouter()
 const { meeting, meetingRoute } = useMeeting()
+const agendaId = useAgendaId()
 const {
-  agendaId,
   agendaItem,
   canChangeAgendaItem,
   nextAgendaItem,
   previousAgendaItem,
   agendaItemRoute
-} = useAgendaItem()
+} = useAgendaItem(agendaId)
 const { meetingRoom } = useRoom()
 
 const { getPlenaryRoute } = usePlenary(agendaId)

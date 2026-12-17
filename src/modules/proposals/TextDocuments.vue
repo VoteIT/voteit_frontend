@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import useAgendaItem from '../agendas/useAgendaItem'
+import useAgendaId from '../agendas/useAgendaId'
 
 import TextDocument from './TextDocument.vue'
 import useProposalStore from './useProposalStore'
 
-const { agendaId } = useAgendaItem()
+const agendaId = useAgendaId()
 const { getAiDocuments } = useProposalStore()
 const documents = computed(() => getAiDocuments(agendaId.value))
 </script>

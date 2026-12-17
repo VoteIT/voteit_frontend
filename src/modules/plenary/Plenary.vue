@@ -14,6 +14,7 @@ import { useI18n } from 'vue-i18n'
 import { openModal } from '@/utils/modal'
 import { LastReadKey } from '@/composables/useUnread'
 
+import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import useMeeting from '../meetings/useMeeting'
 import useMeetingTitle from '../meetings/useMeetingTitle'
@@ -45,7 +46,8 @@ const { t } = useI18n()
 provide(LastReadKey, ref(new Date()))
 
 const { isModerator } = useMeeting()
-const { agendaId, meetingAndAiOngoing } = useAgendaItem()
+const agendaId = useAgendaId()
+const { meetingAndAiOngoing } = useAgendaItem(agendaId)
 const {
   hasSpeakerLists,
   isBroadcasting,

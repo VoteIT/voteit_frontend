@@ -9,7 +9,7 @@ import DefaultDialog from '@/components/DefaultDialog.vue'
 import RichtextEditor from '@/components/RichtextEditor.vue'
 import TagEdit from '@/components/TagEdit.vue'
 
-import useAgendaItem from '../agendas/useAgendaItem'
+import useAgendaId from '../agendas/useAgendaId'
 import useMeetingId from '../meetings/useMeetingId'
 import PostAs from '../meetings/PostAs.vue'
 import useMeetingGroups from '../meetings/useMeetingGroups'
@@ -46,7 +46,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const { agendaId } = useAgendaItem()
+const agendaId = useAgendaId()
 const { canPostAs } = useMeetingGroups(useMeetingId())
 const { handled, handleRestError } = useErrorHandler({ target: 'dialog' })
 

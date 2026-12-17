@@ -3,6 +3,7 @@ import { computed, onMounted, shallowRef } from 'vue'
 
 import useErrorHandler from '@/composables/useErrorHandler'
 
+import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import useRoom from '../rooms/useRoom'
 import useMeetingId from '../meetings/useMeetingId'
@@ -29,7 +30,8 @@ defineEmits<{
 }>()
 
 const meetingId = useMeetingId()
-const { agendaId, nextPollTitle } = useAgendaItem()
+const agendaId = useAgendaId()
+const { nextPollTitle } = useAgendaItem(agendaId)
 const { isBroadcasting, handleBroadcast } = useRoom()
 const { meetingOngoingPolls } = useMeetingPolls(meetingId)
 const { createPoll: create, getPoll } = usePollStore()

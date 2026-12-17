@@ -11,6 +11,7 @@ import useErrorHandler from '@/composables/useErrorHandler'
 import usePermission from '@/composables/usePermission'
 
 import useAgenda from '../agendas/useAgenda'
+import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import useMeeting from '../meetings/useMeeting'
 import useMeetingTitle from '../meetings/useMeetingTitle'
@@ -34,8 +35,9 @@ const router = useRouter()
 const { getAiProposals } = useProposalStore()
 const { isModerator, meetingRoute, meetingId } = useMeeting()
 const { agenda } = useAgenda(meetingId)
-const { agendaId, agendaItem, meetingAndAiOngoing, nextPollTitle } =
-  useAgendaItem()
+const agendaId = useAgendaId()
+const { agendaItem, meetingAndAiOngoing, nextPollTitle } =
+  useAgendaItem(agendaId)
 const { handled } = useErrorHandler({ target: 'dialog' })
 
 usePermission(isModerator, { to: meetingRoute }) // TODO canAddPoll might be different in the future

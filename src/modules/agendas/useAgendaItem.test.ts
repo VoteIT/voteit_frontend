@@ -40,10 +40,6 @@ const { agendaItems } = vi.hoisted(() => {
   return { agendaItems }
 })
 
-vi.mock('vue-router', () => ({
-  useRoute: () => ({ params: { aid: '1' } })
-}))
-
 vi.mock('./useAgendaStore', () => ({
   default: () => ({
     getAgendaItem: (pk: number) => agendaItems.find((i) => i.pk === pk),

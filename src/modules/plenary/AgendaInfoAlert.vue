@@ -6,6 +6,7 @@ import { arrayEquals, dialogQuery } from '@/utils'
 import { ThemeColor } from '@/utils/types'
 import useErrorHandler from '@/composables/useErrorHandler'
 
+import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import { AgendaState } from '../agendas/types'
 import useMeeting from '../meetings/useMeeting'
@@ -38,8 +39,9 @@ const { t } = useI18n()
 const { meeting, meetingId } = useMeeting()
 const { getUser } = useUserDetails(meetingId)
 const { getAiProposals } = useProposalStore()
-const { agendaId, agendaItem, hasOngoingPolls, hasUnresolvedProposals } =
-  useAgendaItem()
+const agendaId = useAgendaId()
+const { agendaItem, hasOngoingPolls, hasUnresolvedProposals } =
+  useAgendaItem(agendaId)
 const {
   hasBroadcast,
   highlighted,

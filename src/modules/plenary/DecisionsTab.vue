@@ -16,6 +16,7 @@ import ChoiceDialog from '@/components/ChoiceDialog.vue'
 import Tag from '@/components/Tag.vue'
 import useErrorHandler from '@/composables/useErrorHandler'
 import { AgendaState } from '../agendas/types'
+import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import { TagClickHandlerKey } from '../meetings/useTags'
 import type { Proposal } from '../proposals/types'
@@ -40,7 +41,8 @@ const AVAILABLE_STATES = [
   ProposalState.Denied
 ] as Readonly<ProposalState[]>
 
-const { agendaId, agendaItem } = useAgendaItem()
+const agendaId = useAgendaId()
+const { agendaItem } = useAgendaItem(agendaId)
 const { aiProposalTexts } = useTextDocuments(agendaId)
 const { highlighted, isBroadcasting, meetingRoom, roomId, handleBroadcast } =
   useRoom()

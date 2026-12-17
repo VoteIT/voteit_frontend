@@ -1,5 +1,4 @@
-import { computed, MaybeRef, unref } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, MaybeRefOrGetter, toValue } from 'vue'
 
 import { autoEllipsis } from '@/utils'
 
@@ -25,14 +24,13 @@ import { AgendaItem } from './types'
 import useAgendaTags from './useAgendaTags'
 import { getAgendaItemRoute } from './utils'
 
-export default function useAgendaItem(agendaId?: MaybeRef<number | undefined>) {
+export default function useAgendaItem(agendaId: MaybeRefOrGetter<number>) {
   const { getAgendaItem, getAgendaItems, getAgendaBody, getLastRead } =
     useAgendaStore()
   const { anyAiProposal } = useProposalStore()
-  const route = useRoute()
   const { getMeeting } = useMeetingStore()
 
-  const _agendaId = computed(() => unref(agendaId) ?? Number(route.params.aid))
+  const _agendaId = computed(() => toValue(agendaId))
 
   const agendaItem = computed(() => getAgendaItem(_agendaId.value))
   const agendaBody = computed(() => getAgendaBody(_agendaId.value)?.body)
@@ -131,7 +129,6 @@ export default function useAgendaItem(agendaId?: MaybeRef<number | undefined>) {
   )
 
   return {
-    agendaId: _agendaId,
     agendaItem,
     agendaItemLastRead,
     agendaBody,

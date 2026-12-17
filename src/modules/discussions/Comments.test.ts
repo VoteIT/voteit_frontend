@@ -16,9 +16,9 @@ vi.mock('./contentTypes', () => ({
   discussionPostType: { api: { add: mockAdd } }
 }))
 
+vi.mock('../agendas/useAgendaId', () => ({ default: () => ref(1) }))
 vi.mock('../agendas/useAgendaItem', () => ({
   default: () => ({
-    agendaId: ref(1),
     agendaItem: ref({ pk: 1, block_discussion: false }),
     canAddDiscussionPost: computed(() => true)
   })

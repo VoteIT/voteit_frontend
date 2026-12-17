@@ -6,7 +6,7 @@ import { slugify } from '@/utils'
 import { closeModalEvent } from '@/utils/events'
 import useErrorHandler from '@/composables/useErrorHandler'
 
-import useAgendaItem from '../agendas/useAgendaItem'
+import useAgendaId from '../agendas/useAgendaId'
 
 import { ProposalText, proposalTextType } from './contentTypes'
 import useRules from '@/composables/useRules'
@@ -17,7 +17,7 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const { handled } = useErrorHandler({ target: 'dialog' })
-const { agendaId } = useAgendaItem()
+const agendaId = useAgendaId()
 const rules = useRules(t)
 const formData = reactive<Pick<ProposalText, 'base_tag' | 'body' | 'title'>>({
   base_tag: props.data?.base_tag ?? t('proposal.textBaseTagDefault'),

@@ -11,6 +11,7 @@ import DropdownMenu from '@/components/DropdownMenu.vue'
 import useErrorHandler from '@/composables/useErrorHandler'
 import usePermission from '@/composables/usePermission'
 
+import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import useMeeting from '../meetings/useMeeting'
 import useRoomStore from '../rooms/useRoomStore'
@@ -47,7 +48,8 @@ const { filterRooms } = useRoomStore()
 const { meetingRoom, handleSpeaker } = useRoom()
 const { listApi, getSpeakerLists } = useSpeakerStore()
 const { getUniqueListTitle } = useSpeakerLists(meetingId)
-const { agendaId, agendaItem } = useAgendaItem()
+const agendaId = useAgendaId()
+const { agendaItem } = useAgendaItem(agendaId)
 
 const {
   canManageSystem,

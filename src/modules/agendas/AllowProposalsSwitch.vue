@@ -5,9 +5,11 @@ import { minTime } from '@/utils'
 import useErrorHandler from '@/composables/useErrorHandler'
 
 import { agendaItemType } from './contentTypes'
+import useAgendaId from './useAgendaId'
 import useAgendaItem from './useAgendaItem'
 
-const { agendaId, agendaItem, canChangeAgendaItem } = useAgendaItem()
+const agendaId = useAgendaId()
+const { agendaItem, canChangeAgendaItem } = useAgendaItem(agendaId)
 const { handled } = useErrorHandler({ target: 'dialog' })
 
 const saving = shallowRef(false)

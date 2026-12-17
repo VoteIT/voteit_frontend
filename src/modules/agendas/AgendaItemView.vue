@@ -39,6 +39,7 @@ import useAgenda from './useAgenda'
 import AgendaFilters from './AgendaFilters.vue'
 import AllowProposalsSwitch from './AllowProposalsSwitch.vue'
 import useAgendaFilter from './useAgendaFilter'
+import useAgendaId from './useAgendaId'
 import useAgendaItem from './useAgendaItem'
 import { agendaMenuPlugins } from './registry'
 import { agendaIdKey } from './injectionKeys'
@@ -53,8 +54,8 @@ const { getAiPolls } = usePollStore()
 const { meetingId, meeting } = useMeeting()
 const { agenda } = useAgenda(meetingId)
 const { getAgendaItem, hasNewContent, updateLastRead } = useAgendaStore()
+const agendaId = useAgendaId()
 const {
-  agendaId,
   agendaItem,
   agendaItemLastRead,
   agendaBody,
@@ -63,7 +64,7 @@ const {
   canAddProposal,
   canChangeAgendaItem,
   proposalBlockReason
-} = useAgendaItem()
+} = useAgendaItem(agendaId)
 const {
   agendaFilter,
   isModified,

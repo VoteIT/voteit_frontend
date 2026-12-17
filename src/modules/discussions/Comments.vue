@@ -3,6 +3,7 @@ import { ComponentPublicInstance, computed, ref } from 'vue'
 
 import { getDisplayName } from '@/utils'
 
+import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import { isGroupAuthor, MeetingRole } from '../meetings/types'
 import { hasMeetingRole } from '../meetings/rules'
@@ -23,7 +24,8 @@ defineProps<{
 
 const meetingId = useMeetingId()
 const { getUser } = useUserDetails(meetingId)
-const { agendaId, agendaItem, canAddDiscussionPost } = useAgendaItem()
+const agendaId = useAgendaId()
+const { agendaItem, canAddDiscussionPost } = useAgendaItem(agendaId)
 const { getMeetingButtons } = useReactionStore()
 
 const hasDiscusserRole = computed(() =>
