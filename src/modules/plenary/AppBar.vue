@@ -13,6 +13,7 @@ import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import useMeeting from '../meetings/useMeeting'
 import useRoom from '../rooms/useRoom'
+import useRoomId from '../rooms/useRoomId'
 import usePlenary from './usePlenary'
 
 const router = useRouter()
@@ -25,9 +26,10 @@ const {
   previousAgendaItem,
   agendaItemRoute
 } = useAgendaItem(agendaId)
-const { meetingRoom } = useRoom()
+const roomId = useRoomId()
+const { meetingRoom } = useRoom(roomId)
 
-const { getPlenaryRoute } = usePlenary(agendaId)
+const { getPlenaryRoute } = usePlenary(roomId, agendaId)
 
 /* Agenda navigation */
 function navigateAgendaItem(aid?: number) {

@@ -16,6 +16,7 @@ import { ProposalState } from '../proposals/types'
 import ButtonPlugins from '../proposals/ButtonPlugins.vue'
 import OrgLogo from '../organisations/OrgLogo.vue'
 import useRoom from '../rooms/useRoom'
+import useRoomId from '../rooms/useRoomId'
 import ActiveSpeakerList from '../speakerLists/ActiveSpeakerList.vue'
 import useSpeakerStore from '../speakerLists/useSpeakerStore'
 
@@ -29,7 +30,9 @@ const { t } = useI18n()
 
 const { getAgendaItem } = useAgendaStore()
 const { meeting } = useMeeting()
-const { highlightedProposals, meetingRoom, passiveMode, textSize } = useRoom()
+const roomId = useRoomId()
+const { highlightedProposals, meetingRoom, passiveMode, textSize } =
+  useRoom(roomId)
 const { findSpeakerSystem } = useSpeakerStore()
 provide(ReadonlyViewKey, passiveMode)
 

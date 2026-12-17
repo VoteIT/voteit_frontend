@@ -6,6 +6,7 @@ import useErrorHandler from '@/composables/useErrorHandler'
 import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import useRoom from '../rooms/useRoom'
+import useRoomId from '../rooms/useRoomId'
 import useMeetingId from '../meetings/useMeetingId'
 import { Poll } from '../polls/types'
 import { PollStartData } from '../polls/methods/types'
@@ -32,7 +33,8 @@ defineEmits<{
 const meetingId = useMeetingId()
 const agendaId = useAgendaId()
 const { nextPollTitle } = useAgendaItem(agendaId)
-const { isBroadcasting, handleBroadcast } = useRoom()
+const roomId = useRoomId()
+const { isBroadcasting, handleBroadcast } = useRoom(roomId)
 const { meetingOngoingPolls } = useMeetingPolls(meetingId)
 const { createPoll: create, getPoll } = usePollStore()
 const { fieldErrors, clearErrors, handleRestError } = useErrorHandler()

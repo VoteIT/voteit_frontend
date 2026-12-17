@@ -17,6 +17,7 @@ import usePoll from '../polls/usePoll'
 import { pollType } from '../polls/contentTypes'
 
 import useRoom from './useRoom'
+import useRoomId from './useRoomId'
 
 provide('buttonMode', 'presentation')
 
@@ -35,7 +36,8 @@ watch(contentRef, (el) => {
 useAutoScroll(scrollEl, { initialDelay: 1_500 })
 
 const currentPollId = computed(() => props.pollId)
-const { meetingRoom } = useRoom()
+const roomId = useRoomId()
+const { meetingRoom } = useRoom(roomId)
 const {
   isOngoing,
   isFinished,

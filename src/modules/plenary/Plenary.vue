@@ -63,11 +63,11 @@ const {
   meetingRoom,
   roomOpenPoll,
   handleBroadcast
-} = useRoom()
+} = useRoom(roomId)
 const { systemActiveList } = useSpeakerSystem(roomId, agendaId)
 
 const { isBroadcastingAI, stateFilter, selectedProposals, getPlenaryRoute } =
-  usePlenary(agendaId)
+  usePlenary(roomId, agendaId)
 const { countAiProposals } = useProposalStore()
 const { getAiPolls, getPollMethod, getPollStatus } = usePollStore()
 

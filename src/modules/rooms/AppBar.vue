@@ -13,12 +13,14 @@ import useMeetingPolls from '../polls/useMeetingPolls'
 import RealTimePollModal from './RealTimePollModal.vue'
 import { roomDisplayMode } from './displayOptions'
 import useRoom from './useRoom'
+import useRoomId from './useRoomId'
 import RealTimeVotingModal from './RealTimeVotingModal.vue'
 
 const { t } = useI18n()
 const { isModerator, meeting, meetingId, meetingRoute } = useMeeting()
 const { agenda } = useAgenda(meetingId)
-const { meetingRoom, passiveMode, textSize, getRoomRoute } = useRoom()
+const roomId = useRoomId()
+const { meetingRoom, passiveMode, textSize, getRoomRoute } = useRoom(roomId)
 const { firstUnvotedPoll, meetingHasPoll } = useMeetingPolls(meetingId)
 const { mobile } = useDisplay()
 

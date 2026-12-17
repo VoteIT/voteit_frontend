@@ -11,6 +11,7 @@ import useAgendaItem from '../agendas/useAgendaItem'
 import { AgendaState } from '../agendas/types'
 import useMeeting from '../meetings/useMeeting'
 import useRoom from '../rooms/useRoom'
+import useRoomId from '../rooms/useRoomId'
 import { agendaItemType } from '../agendas/contentTypes'
 import useUserDetails from '../organisations/useUserDetails'
 import { MeetingState } from '../meetings/types'
@@ -42,6 +43,7 @@ const { getAiProposals } = useProposalStore()
 const agendaId = useAgendaId()
 const { agendaItem, hasOngoingPolls, hasUnresolvedProposals } =
   useAgendaItem(agendaId)
+const roomId = useRoomId()
 const {
   hasBroadcast,
   highlighted,
@@ -49,9 +51,11 @@ const {
   isBroadcasting,
   meetingRoom,
   handleBroadcast
-} = useRoom()
-const { isBroadcastingAI, selectedProposalIds, selectProposalIds } =
-  usePlenary(agendaId)
+} = useRoom(roomId)
+const { isBroadcastingAI, selectedProposalIds, selectProposalIds } = usePlenary(
+  roomId,
+  agendaId
+)
 const { handled, handler } = useErrorHandler({ target: 'dialog' })
 
 /**

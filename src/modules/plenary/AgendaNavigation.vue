@@ -14,6 +14,7 @@ import usePollStore from '../polls/usePollStore'
 import { PollState } from '../polls/types'
 import useProposalStore from '../proposals/useProposalStore'
 import useRoom from '../rooms/useRoom'
+import useRoomId from '../rooms/useRoomId'
 import useSpeakerStore from '../speakerLists/useSpeakerStore'
 
 import usePlenary from './usePlenary'
@@ -23,8 +24,9 @@ const meetingId = useMeetingId()
 const { agenda, agendaStates } = useAgenda(meetingId)
 const agendaId = useAgendaId()
 const { agendaTags, selectedAgendaTag, aiMatchesTag } = useAgendaTags(agenda)
-const { speakerSystem, meetingRoom, getRoomRoute } = useRoom()
-const { currentTab, filterProposalStates } = usePlenary(agendaId)
+const roomId = useRoomId()
+const { speakerSystem, meetingRoom, getRoomRoute } = useRoom(roomId)
+const { currentTab, filterProposalStates } = usePlenary(roomId, agendaId)
 const { anyPoll } = usePollStore()
 const { countAiProposals } = useProposalStore()
 const { anySpeakerList } = useSpeakerStore()

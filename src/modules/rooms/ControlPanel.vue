@@ -19,7 +19,7 @@ import useSpeakerStore from '../speakerLists/useSpeakerStore'
 import { roomType } from './contentTypes'
 import { IMeetingRoom } from './types'
 import useRooms from './useRooms'
-import useRoom from './useRoom'
+import { getRoomRoute } from './utils'
 import RoomForm from './RoomForm.vue'
 import SpeakerRolesModal from './SpeakerRolesModal.vue'
 import useErrorHandler from '@/composables/useErrorHandler'
@@ -28,7 +28,6 @@ const { t } = useI18n()
 const meetingId = useMeetingId()
 const { agenda } = useAgenda(meetingId)
 const { meetingRooms } = useRooms(meetingId)
-const { getRoomRoute } = useRoom()
 const { findSpeakerSystem } = useSpeakerStore()
 const { handler } = useErrorHandler({ target: 'dialog' })
 

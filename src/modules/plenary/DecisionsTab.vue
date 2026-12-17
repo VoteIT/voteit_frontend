@@ -29,6 +29,7 @@ import ProposalExtraTags from '../proposals/ProposalExtraTags.vue'
 import ProposalSheet from '../proposals/ProposalSheet.vue'
 import { roomType } from '../rooms/contentTypes'
 import useRoom from '../rooms/useRoom'
+import useRoomId from '../rooms/useRoomId'
 import { ProposalHighlight } from '../rooms/types'
 
 import usePlenary, { isProposalInPool } from './usePlenary'
@@ -44,8 +45,9 @@ const AVAILABLE_STATES = [
 const agendaId = useAgendaId()
 const { agendaItem } = useAgendaItem(agendaId)
 const { aiProposalTexts } = useTextDocuments(agendaId)
-const { highlighted, isBroadcasting, meetingRoom, roomId, handleBroadcast } =
-  useRoom()
+const roomId = useRoomId()
+const { highlighted, isBroadcasting, meetingRoom, handleBroadcast } =
+  useRoom(roomId)
 
 const {
   broadcastFollowAgendaItem,
@@ -56,7 +58,7 @@ const {
   filterProposalStates,
   selectProposal,
   selectProposalIds
-} = usePlenary(agendaId)
+} = usePlenary(roomId, agendaId)
 
 const { t } = useI18n()
 const { getAiProposals } = useProposalStore()

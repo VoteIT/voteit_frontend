@@ -8,7 +8,7 @@ import useAgendaStore from '../agendas/useAgendaStore'
 import { getAgendaItemRoute } from '../agendas/utils'
 import useMeeting from '../meetings/useMeeting'
 import { roomChannel } from '../rooms/contentTypes'
-import useRoom from '../rooms/useRoom'
+import { getRoomRoute } from '../rooms/utils'
 import useRoomStore from '../rooms/useRoomStore'
 
 import EnterLeaveButton from './EnterLeaveButton.vue'
@@ -26,7 +26,6 @@ const { meeting } = useMeeting()
 const { getAgendaItem } = useAgendaStore()
 const { getRoom } = useRoomStore()
 const { getSpeakerList } = useSpeakerStore()
-const { getRoomRoute } = useRoom()
 
 function close() {
   open.value = false

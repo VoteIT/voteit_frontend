@@ -7,7 +7,7 @@ import DropdownMenu from '@/components/DropdownMenu.vue'
 import useMeetingId from '../meetings/useMeetingId'
 import useRooms from '../rooms/useRooms'
 import useRoomStore from '../rooms/useRoomStore'
-import useRoom from '../rooms/useRoom'
+import { getRoomRoute } from '../rooms/utils'
 import SpeakerList from '../speakerLists/SpeakerList.vue'
 import useSpeakerStore from '../speakerLists/useSpeakerStore'
 
@@ -21,7 +21,6 @@ const { getRoom } = useRoomStore()
 const { getSpeakerLists } = useSpeakerStore()
 
 const { activeSpeakerSystems, managingSpeakerSystems } = useRooms(meetingId)
-const { getRoomRoute } = useRoom()
 
 const speakerLists = computed(() =>
   getSpeakerLists(

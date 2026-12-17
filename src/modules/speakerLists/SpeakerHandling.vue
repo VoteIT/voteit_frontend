@@ -30,6 +30,7 @@ import SpeakerListHistory from './SpeakerListHistory.vue'
 import SpeakerListTitleModal from './SpeakerListTitleModal.vue'
 import useSpeakerStore from './useSpeakerStore'
 import useRoom from '../rooms/useRoom'
+import useRoomId from '../rooms/useRoomId'
 
 const props = withDefaults(
   defineProps<{
@@ -45,7 +46,8 @@ const { t } = useI18n()
 
 const { meetingId, meetingRoute } = useMeeting()
 const { filterRooms } = useRoomStore()
-const { meetingRoom, handleSpeaker } = useRoom()
+const roomId = useRoomId()
+const { meetingRoom, handleSpeaker } = useRoom(roomId)
 const { listApi, getSpeakerLists } = useSpeakerStore()
 const { getUniqueListTitle } = useSpeakerLists(meetingId)
 const agendaId = useAgendaId()

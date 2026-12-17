@@ -1,5 +1,5 @@
-import { computed } from 'vue'
-import { RouteLocationNamedRaw, useRoute } from 'vue-router'
+import { computed, MaybeRefOrGetter, toValue } from 'vue'
+import { RouteLocationNamedRaw } from 'vue-router'
 import { useStorage } from '@vueuse/core'
 
 import useAuthStore from '../auth/useAuthStore'
@@ -10,6 +10,7 @@ import useSpeakerStore from '../speakerLists/useSpeakerStore'
 
 import useRoomStore from './useRoomStore'
 import { roomType } from './contentTypes'
+import { RoomRouteParams } from './utils'
 
 /**
  * Set client to passive mode to disable interaction in real-time view (no speaker registration or voting)
@@ -22,16 +23,15 @@ const textSize = useStorage<'normal' | 'large' | 'x-large'>(
   'normal'
 )
 
-export default function useRoom() {
+export default function useRoom(roomId: MaybeRefOrGetter<number>) {
   const authStore = useAuthStore()
   const store = useRoomStore()
   const { findSpeakerSystem } = useSpeakerStore()
   const proposalStore = useProposalStore()
-  const route = useRoute()
-  const roomId = computed(() => Number(route.params.roomId))
+  const _roomId = computed(() => toValue(roomId))
 
-  const meetingRoom = computed(() => store.getRoom(roomId.value))
-  const highlighted = computed(() => store.getHighlighted(roomId.value))
+  const meetingRoom = computed(() => store.getRoom(_roomId.value))
+  const highlighted = computed(() => store.getHighlighted(_roomId.value))
   const highlightedProposals = computed(() =>
     highlighted.value ? proposalStore.getProposals(highlighted.value) : []
   )
@@ -58,7 +58,7 @@ export default function useRoom() {
    * Is current broadcasting session.
    */
   const isBroadcasting = computed(
-    () => store.hasRoomToken(roomId.value) && isBroadcaster.value
+    () => store.hasRoomToken(_roomId.value) && isBroadcaster.value
   )
 
   /**
@@ -69,7 +69,7 @@ export default function useRoom() {
   )
 
   async function setOpen(open: boolean) {
-    await roomType.api.patch(roomId.value, { open })
+    await roomType.api.patch(_roomId.value, { open })
   }
 
   /**
@@ -78,7 +78,7 @@ export default function useRoom() {
   function handleBroadcast(
     values: Parameters<(typeof store)['handleRoom']>[1]
   ) {
-    return store.handleRoom(roomId.value, values)
+    return store.handleRoom(_roomId.value, values)
   }
 
   /**
@@ -87,11 +87,11 @@ export default function useRoom() {
   function handleSpeaker(
     values: Parameters<(typeof store)['handleSpeaker']>[1]
   ) {
-    return store.handleSpeaker(roomId.value, values)
+    return store.handleSpeaker(_roomId.value, values)
   }
 
   const speakerSystem = computed(() =>
-    findSpeakerSystem((s) => s.room === roomId.value)
+    findSpeakerSystem((s) => s.room === _roomId.value)
   )
   const hasSpeakerLists = computed(
     () => speakerSystem.value?.state === SpeakerSystemState.Active
@@ -99,17 +99,12 @@ export default function useRoom() {
 
   function getRoomRoute(
     name: 'room:broadcast' | 'room:main',
-    params?: {
-      aid?: number
-      id?: number
-      roomId?: number
-      tab?: 'decisions' | 'discussion' | 'split'
-    }
+    params?: Partial<RoomRouteParams>
   ): RouteLocationNamedRaw {
     return {
       name,
       params: {
-        roomId: roomId.value,
+        roomId: _roomId.value,
         id: meetingRoom.value?.meeting,
         ...params
       }
@@ -128,7 +123,6 @@ export default function useRoom() {
     meetingRoom,
     passiveMode,
     realTimeRoute,
-    roomId,
     roomOpenPoll,
     speakerSystem,
     textSize,

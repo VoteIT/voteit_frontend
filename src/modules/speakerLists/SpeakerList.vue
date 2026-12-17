@@ -3,7 +3,7 @@ import { computed, toRef } from 'vue'
 
 import User from '@/components/User.vue'
 
-import useRoom from '../rooms/useRoom'
+import { getRoomRoute } from '../rooms/utils'
 import { IMeetingRoom } from '../rooms/types'
 
 import { canChangeSpeakerList } from './rules'
@@ -18,7 +18,6 @@ const props = defineProps<{
 }>()
 
 const { speakerSystem } = useSpeakerSystem(toRef(props.list, 'room'))
-const { getRoomRoute } = useRoom()
 
 const isActive = computed(
   () => speakerSystem.value?.active_list === props.list.pk

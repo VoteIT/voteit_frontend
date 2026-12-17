@@ -12,6 +12,7 @@ import usePoll from '../polls/usePoll'
 import { Poll } from '../polls/types'
 import { pollType } from '../polls/contentTypes'
 import useRoom from '../rooms/useRoom'
+import useRoomId from '../rooms/useRoomId'
 
 provide('buttonMode', 'presentation')
 
@@ -34,7 +35,8 @@ const {
   resultComponent,
   voteComponent
 } = usePoll(pollId)
-const { isBroadcasting, handleBroadcast } = useRoom()
+const roomId = useRoomId()
+const { isBroadcasting, handleBroadcast } = useRoom(roomId)
 
 const complete = computed(() => {
   if (!pollStatus.value) return false

@@ -9,9 +9,11 @@ import RichtextEditor from '@/components/RichtextEditor.vue'
 
 import useMeeting from '../meetings/useMeeting'
 import useRoom from '../rooms/useRoom'
+import useRoomId from '../rooms/useRoomId'
 import { roomType } from '../rooms/contentTypes'
 import { broadcastFollowAgendaItem } from './usePlenary'
 
+const roomId = useRoomId()
 const {
   hasSpeakerLists,
   isBroadcasting,
@@ -19,7 +21,7 @@ const {
   realTimeRoute,
   handleSpeaker,
   setOpen
-} = useRoom()
+} = useRoom(roomId)
 const { isModerator, meeting } = useMeeting()
 
 const pauseEdit = reactive({

@@ -79,10 +79,13 @@ function filterProposalStates(p: Proposal) {
 
 export type Tab = 'discussion' | 'decisions' | 'split'
 
-export default function usePlenary(agendaItem: MaybeRefOrGetter<number>) {
+export default function usePlenary(
+  roomId: MaybeRefOrGetter<number>,
+  agendaItem: MaybeRefOrGetter<number>
+) {
   const route = useRoute()
   const { getAiProposals, getProposal } = useProposalStore()
-  const { isBroadcasting, meetingRoom, getRoomRoute } = useRoom()
+  const { isBroadcasting, meetingRoom, getRoomRoute } = useRoom(roomId)
 
   function getPlenaryRoute(params: { aid?: number; tab?: Tab }) {
     return getRoomRoute('room:broadcast', {
