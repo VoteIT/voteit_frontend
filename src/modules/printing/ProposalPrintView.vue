@@ -14,19 +14,18 @@ import User from '@/components/User.vue'
 
 import useGroupStore from '../meetings/useGroupStore'
 import useMeetingTitle from '../meetings/useMeetingTitle'
-import useMeetingId from '../meetings/useMeetingId'
 import { ProposalState, isDiffProposal } from '../proposals/types'
 import useProposalStore from '../proposals/useProposalStore'
 
 import usePrinting from './usePrinting'
 
 const props = defineProps<{
+  meetingId: number
   agendaId: number
   propIds: number[]
 }>()
 
-const meetingId = useMeetingId()
-useMeetingTitle(meetingId, 'Printing') // TODO
+useMeetingTitle(() => props.meetingId, 'Printing') // TODO
 const { getAiProposals } = useProposalStore()
 const groupStore = useGroupStore()
 const router = useRouter()

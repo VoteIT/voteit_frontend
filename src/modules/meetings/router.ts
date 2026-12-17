@@ -20,6 +20,7 @@ router.addRoute({
   path: '/m/:id(\\d+)/:slug',
   name: 'MeetingRouterView',
   component: MeetingView,
+  props: (route) => ({ meetingId: Number(route.params.id) }),
   // Everything below lives inside the meeting, so the meeting and its channel
   // are loaded once here rather than by each of them
   meta: { load: meetingRequirement },
@@ -27,34 +28,40 @@ router.addRoute({
     {
       path: '',
       name: 'meeting',
-      component: StartView
+      component: StartView,
+      props: (route) => ({ meetingId: Number(route.params.id) })
     },
     {
       path: 'settings',
       name: 'settings',
       component: ControlPanelView,
+      props: (route) => ({ meetingId: Number(route.params.id) }),
       children: [
         {
           path: ':panel',
           name: 'controlPanel',
-          component: ControlPanelView
+          component: ControlPanelView,
+          props: (route) => ({ meetingId: Number(route.params.id) })
         }
       ]
     },
     {
       path: 'agenda',
       name: 'agendaEdit',
-      component: AgendaEditView
+      component: AgendaEditView,
+      props: (route) => ({ meetingId: Number(route.params.id) })
     },
     {
       path: 'p',
       name: 'participants',
       component: ParticipantsView,
+      props: (route) => ({ meetingId: Number(route.params.id) }),
       children: [
         {
           path: ':tabId',
           name: 'participantsTab',
-          component: ParticipantsView
+          component: ParticipantsView,
+          props: (route) => ({ meetingId: Number(route.params.id) })
         }
       ]
     },
@@ -62,19 +69,24 @@ router.addRoute({
       path: 'er',
       name: 'electoralRegisters',
       component: ElectoralRegistersView,
+      props: (route) => ({ meetingId: Number(route.params.id) }),
       meta: { load: electoralRegisterRequirement }
     },
     {
       path: 'minutes',
       name: 'meetingMinutes',
-      component: MinutesView
+      component: MinutesView,
+      props: (route) => ({ meetingId: Number(route.params.id) })
     },
     polls,
     {
       path: 'a/:aid(\\d+)/:aslug',
       name: 'agendaItem',
       component: AgendaItemView,
-      props: (route) => ({ agendaId: Number(route.params.aid) }),
+      props: (route) => ({
+        meetingId: Number(route.params.id),
+        agendaId: Number(route.params.aid)
+      }),
       meta: { load: agendaItemRequirement }
     }
   ]
@@ -85,6 +97,7 @@ router.addRoute({
   component: JoinMeeting,
   name: 'meeting:join',
   path: '/join/:id(\\d+)/:slug',
+  props: (route) => ({ meetingId: Number(route.params.id) }),
   // The meeting list is what tells the join view which meeting this is - the
   // user has no role here, so the meeting channel is out of reach. Signed out
   // it says so and offers a login, which is where `meetingRequirement` sends

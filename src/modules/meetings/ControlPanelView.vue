@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { sorted } from 'itertools'
-import { computed, ref, watch } from 'vue'
+import { computed, ref, toRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
@@ -10,15 +10,18 @@ import { meetingSettingsPlugins } from './registry'
 import MeetingToolbar from './MeetingToolbar.vue'
 import useControlPanelAttention from './useControlPanelAttention'
 import useMeeting from './useMeeting'
-import useMeetingId from './useMeetingId'
 import useMeetingTitle from './useMeetingTitle'
 import './controlPanels'
 import type { Meeting } from './types'
 import { cols } from '@/utils/defaults'
 
+const props = defineProps<{
+  meetingId: number
+}>()
+
 const { t } = useI18n()
 const route = useRoute()
-const meetingId = useMeetingId()
+const meetingId = toRef(props, 'meetingId')
 const { isModerator, meeting } = useMeeting(meetingId)
 const { requiresAttention } = useControlPanelAttention(meetingId)
 

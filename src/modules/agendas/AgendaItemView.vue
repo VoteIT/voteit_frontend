@@ -25,7 +25,6 @@ import AgendaProposals from '../proposals/AgendaProposals.vue'
 import TextDocuments from '../proposals/TextDocuments.vue'
 import useDiscussionStore from '../discussions/useDiscussionStore'
 import useMeeting from '../meetings/useMeeting'
-import useMeetingId from '../meetings/useMeetingId'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 import useProposalStore from '../proposals/useProposalStore'
 import { Proposal } from '../proposals/types'
@@ -49,6 +48,7 @@ import AgendaItemDescription from './AgendaItemDescription.vue'
 import useAgendaStore from './useAgendaStore'
 
 const props = defineProps<{
+  meetingId: number
   agendaId: number
 }>()
 
@@ -56,7 +56,7 @@ const { t } = useI18n()
 const { getAiDiscussions } = useDiscussionStore()
 const { anyAiProposal, getAiProposals } = useProposalStore()
 const { getAiPolls } = usePollStore()
-const meetingId = useMeetingId()
+const meetingId = toRef(props, 'meetingId')
 const { meeting } = useMeeting(meetingId)
 const { agenda } = useAgenda(meetingId)
 const { getAgendaItem, hasNewContent, updateLastRead } = useAgendaStore()

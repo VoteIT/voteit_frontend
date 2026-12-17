@@ -1,7 +1,15 @@
 <script lang="ts" setup>
 import { imap, partition, sorted, sum } from 'itertools'
 import { DATETIME_SHORT, formatDate } from '@/utils/dates'
-import { computed, nextTick, reactive, ref, shallowRef, watch } from 'vue'
+import {
+  computed,
+  nextTick,
+  reactive,
+  ref,
+  shallowRef,
+  toRef,
+  watch
+} from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 
@@ -16,7 +24,6 @@ import { pollPlugins } from '@/modules/polls/registry'
 import { Poll, PollState } from '@/modules/polls/types'
 
 import useMeeting from '../useMeeting'
-import useMeetingId from '../useMeetingId'
 import useMeetingTitle from '../useMeetingTitle'
 import { MeetingRole } from '../types'
 import { electoralRegisterType, meetingType } from '../contentTypes'
@@ -27,9 +34,13 @@ import RegisterDiffDialog from './RegisterDiffDialog.vue'
 import type { ElectoralRegister } from './types'
 import { hasWeightedVotes } from './utils'
 
+const props = defineProps<{
+  meetingId: number
+}>()
+
 const { t } = useI18n()
 const { getRoleUserIds } = meetingType.useContextRoles()
-const meetingId = useMeetingId()
+const meetingId = toRef(props, 'meetingId')
 const { isModerator, isOngoingMeeting } = useMeeting(meetingId)
 const {
   sortedRegisters,
@@ -159,7 +170,7 @@ function getInitialSelection() {
 
 const decimalPlaces = ref(0) // Maybe TODO
 const potentialVoters = computed(() =>
-  getRoleUserIds(meetingId.value, MeetingRole.PotentialVoter)
+  getRoleUserIds(props.meetingId, MeetingRole.PotentialVoter)
 )
 const createSelection = reactive(getInitialSelection())
 const selectedUsers = computed({
@@ -235,7 +246,7 @@ async function createRegister(close: () => void) {
   createErrors.clearErrors()
   try {
     await electoralRegisterType.api.listAction('manual-create', {
-      meeting: meetingId.value,
+      meeting: props.meetingId,
       weights
     })
     close()
@@ -246,7 +257,7 @@ async function createRegister(close: () => void) {
 
 function openCreateDialog() {
   createErrors.clearErrors()
-  meetingType.fetchRoles(meetingId.value)
+  meetingType.fetchRoles(props.meetingId)
 }
 
 // Trigger ER creation for some ER methods (w allow_trigger)

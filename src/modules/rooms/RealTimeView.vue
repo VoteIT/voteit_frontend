@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, provide, shallowRef } from 'vue'
+import { computed, onBeforeUnmount, provide, shallowRef, toRef } from 'vue'
 import { ReadonlyViewKey } from '@/injectionKeys'
 import { useI18n } from 'vue-i18n'
 
@@ -10,14 +10,12 @@ import { agendaItemChannel } from '../agendas/contentTypes'
 import useAgendaStore from '../agendas/useAgendaStore'
 import { getAgendaItemRoute } from '../agendas/utils'
 import useMeetingTitle from '../meetings/useMeetingTitle'
-import useMeetingId from '../meetings/useMeetingId'
 import useMeeting from '../meetings/useMeeting'
 import ProposalSheet from '../proposals/ProposalSheet.vue'
 import { ProposalState } from '../proposals/types'
 import ButtonPlugins from '../proposals/ButtonPlugins.vue'
 import OrgLogo from '../organisations/OrgLogo.vue'
 import useRoom from '../rooms/useRoom'
-import useRoomId from '../rooms/useRoomId'
 import ActiveSpeakerList from '../speakerLists/ActiveSpeakerList.vue'
 import useSpeakerStore from '../speakerLists/useSpeakerStore'
 
@@ -27,14 +25,19 @@ import { roomDisplayMode } from './displayOptions'
 import { proposalHighlightEvent } from './events'
 import { isTextHighlight, ProposalHighlight } from './types'
 
+const props = defineProps<{
+  meetingId: number
+  roomId: number
+}>()
+
 const { t } = useI18n()
 
 const { getAgendaItem } = useAgendaStore()
-const meetingId = useMeetingId()
+const meetingId = toRef(props, 'meetingId')
 const { meeting } = useMeeting(meetingId)
-const roomId = useRoomId()
-const { highlightedProposals, meetingRoom, passiveMode, textSize } =
-  useRoom(roomId)
+const { highlightedProposals, meetingRoom, passiveMode, textSize } = useRoom(
+  () => props.roomId
+)
 const { findSpeakerSystem } = useSpeakerStore()
 provide(ReadonlyViewKey, passiveMode)
 

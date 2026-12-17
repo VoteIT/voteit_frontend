@@ -49,7 +49,8 @@ meetingNavPlugins.register({
 router.addRoute('MeetingRouterView', {
   name: 'notes:list',
   path: 'notes',
-  component: PersonalNotesView
+  component: PersonalNotesView,
+  props: (route) => ({ meetingId: Number(route.params.id) })
 })
 
 // They listen to content types

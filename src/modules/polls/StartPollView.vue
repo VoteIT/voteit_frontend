@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref, shallowRef, watch } from 'vue'
+import { computed, ref, shallowRef, toRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
@@ -11,10 +11,8 @@ import useErrorHandler from '@/composables/useErrorHandler'
 import usePermission from '@/composables/usePermission'
 
 import useAgenda from '../agendas/useAgenda'
-import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import useMeeting from '../meetings/useMeeting'
-import useMeetingId from '../meetings/useMeetingId'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 import useProposalStore from '../proposals/useProposalStore'
 import { isDiffProposal, Proposal, ProposalState } from '../proposals/types'
@@ -31,15 +29,20 @@ import ProposalSelect from './ProposalSelect.vue'
 import StartPollForm from './StartPollForm.vue'
 import Tag from '@/components/Tag.vue'
 
+const props = defineProps<{
+  meetingId: number
+  agendaId?: number
+}>()
+
 const { t } = useI18n()
 const router = useRouter()
 const { getAiProposals } = useProposalStore()
-const meetingId = useMeetingId()
+const meetingId = toRef(props, 'meetingId')
 const { isModerator, meetingRoute } = useMeeting(meetingId)
 const { agenda } = useAgenda(meetingId)
-const agendaId = useAgendaId()
-const { agendaItem, meetingAndAiOngoing, nextPollTitle } =
-  useAgendaItem(agendaId)
+const { agendaItem, meetingAndAiOngoing, nextPollTitle } = useAgendaItem(
+  () => props.agendaId ?? NaN
+)
 const { handled } = useErrorHandler({ target: 'dialog' })
 
 usePermission(isModerator, { to: meetingRoute }) // TODO canAddPoll might be different in the future
@@ -50,19 +53,21 @@ const selectedProposalIds = shallowRef<number[]>([])
 function getPollableProposals(agendaItem: number) {
   return getAiProposals(agendaItem, isPollable)
 }
-const pollableAgendaItems = computed(() => {
-  return agenda.value
+const pollableAgendaItems = computed(() =>
+  agenda.value
     .filter((ai) => canAddPoll(ai) && getPollableProposals(ai.pk).length)
     .map((ai) => ({
       ai,
-      to: agendaId.value
+      to: props.agendaId
         ? undefined
         : { name: 'pollStartAI', params: { aid: ai.pk } },
       subtitle: t('proposal.proposalCount', getPollableProposals(ai.pk).length),
       title: ai.title
     }))
-})
-const availableProposals = computed(() => getPollableProposals(agendaId.value))
+)
+const availableProposals = computed(() =>
+  props.agendaId ? getPollableProposals(props.agendaId) : []
+)
 const publishedProposals = computed(() =>
   availableProposals.value.filter((p) => p.state === ProposalState.Published)
 )
@@ -146,7 +151,7 @@ async function createPoll(
   poll: Pick<PollStartData, 'p_ord' | 'settings' | 'title' | 'withheld_result'>,
   start = false
 ) {
-  if (!methodSelected.value) return
+  if (!props.agendaId || !methodSelected.value) return
   if (!pollPlugins.getPlugin(methodSelected.value))
     return dialogAlert(
       `${methodSelected.value} not implemented`,
@@ -154,7 +159,7 @@ async function createPoll(
     )
   const pollData: PollStartData = {
     ...poll,
-    agenda_item: agendaId.value,
+    agenda_item: props.agendaId,
     meeting: meetingId.value,
     proposals: [...selectedProposalIds.value],
     method_name: methodSelected.value,
@@ -169,10 +174,13 @@ async function createPoll(
   })
 }
 
-watch(agendaId, () => {
-  pickMethod.value = false
-  selectedProposalIds.value = []
-})
+watch(
+  () => props.agendaId,
+  () => {
+    pickMethod.value = false
+    selectedProposalIds.value = []
+  }
+)
 </script>
 
 <template>

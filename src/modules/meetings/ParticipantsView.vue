@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, reactive } from 'vue'
+import { computed, reactive, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { dialogAlert, dialogQuery, getFullName } from '@/utils'
@@ -20,7 +20,6 @@ import useSpeakerSystems from '../speakerLists/useSpeakerSystems'
 
 import { DEFAULT_ROLE_ORDER } from './constants'
 import useMeeting from './useMeeting'
-import useMeetingId from './useMeetingId'
 import { MeetingRole } from './types'
 import { meetingType } from './contentTypes'
 import useMeetingTitle from './useMeetingTitle'
@@ -30,10 +29,14 @@ import { roleIcons } from './utils'
 import useMeetingGroups from './useMeetingGroups'
 import useGroupStore from './useGroupStore'
 
+const props = defineProps<{
+  meetingId: number
+}>()
+
 const { t } = useI18n()
 const { handler } = useErrorHandler({ target: 'dialog' })
 const authStore = useAuthStore()
-const meetingId = useMeetingId()
+const meetingId = toRef(props, 'meetingId')
 const { meetingDialect, canChangeRoles, canViewMeetingInvite } =
   useMeeting(meetingId)
 const { getUserIds } = meetingType.useContextRoles()

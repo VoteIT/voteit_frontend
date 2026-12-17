@@ -1,15 +1,13 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, expect, test, vi } from 'vitest'
-import { ref } from 'vue'
 
 import vuetify from '@/plugins/vuetify'
 import { openDialogEvent } from '@/utils/events'
 import { ApiError } from '@/utils/restApi'
 import MinutesView from './MinutesView.vue'
 
-const { mockList, state } = vi.hoisted(() => ({
-  mockList: vi.fn(),
-  state: {} as { meetingId: import('vue').Ref<number> }
+const { mockList } = vi.hoisted(() => ({
+  mockList: vi.fn()
 }))
 
 vi.mock('./useMeeting', async () => {
@@ -24,7 +22,6 @@ vi.mock('./useMeeting', async () => {
 vi.mock('@/composables/useContextRoles', () => ({
   default: vi.fn().mockReturnValue({ getUserRoles: vi.fn(), hasRole: vi.fn() })
 }))
-vi.mock('./useMeetingId', () => ({ default: () => state.meetingId }))
 vi.mock('./useMeetingTitle', () => ({ default: vi.fn() }))
 vi.mock('./useGroupStore', () => ({
   default: () => ({ getMeetingGroup: vi.fn() })
@@ -70,6 +67,7 @@ const BODIES = [
 function mountMinutes() {
   // @ts-ignore — vue-tsc cannot resolve mount overloads for script setup components
   return mount(MinutesView, {
+    props: { meetingId: 1 },
     global: {
       plugins: [vuetify],
       stubs: { CheckboxMultipleSelect: true, Tag: true, User: true },
@@ -94,7 +92,6 @@ const printButton = (wrapper: Wrapper) =>
 
 beforeEach(() => {
   vi.restoreAllMocks()
-  state.meetingId = ref(1)
   mockList.mockReset()
   mockList.mockResolvedValue(BODIES)
 })
@@ -170,7 +167,7 @@ test('fetches again when the meeting changes', async () => {
   await flushPromises()
 
   mockList.mockResolvedValue([{ pk: 1, body: '<p>Other body</p>' }])
-  state.meetingId.value = 2
+  await wrapper.setProps({ meetingId: 2 })
   await flushPromises()
   expect(mockList).toHaveBeenLastCalledWith({ meeting: 2 })
   expect(wrapper.text()).toContain('Other body')

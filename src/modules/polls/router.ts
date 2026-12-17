@@ -11,28 +11,38 @@ export default {
     {
       path: '',
       name: 'polls',
-      component: Polls
+      component: Polls,
+      props: (route) => ({ meetingId: Number(route.params.id) })
     },
     {
       path: ':pid(\\d+)/:pslug',
       name: 'poll',
       component: Poll,
-      props: (route) => ({ pollId: Number(route.params.pid) })
+      props: (route) => ({
+        meetingId: Number(route.params.id),
+        pollId: Number(route.params.pid)
+      })
     },
     {
       path: 'new',
       name: 'pollStart',
-      component: StartPoll
+      component: StartPoll,
+      props: (route) => ({ meetingId: Number(route.params.id) })
     },
     {
       path: 'new/:aid(\\d+)',
       name: 'pollStartAI',
-      component: StartPoll
+      component: StartPoll,
+      props: (route) => ({
+        meetingId: Number(route.params.id),
+        agendaId: Number(route.params.aid)
+      })
     },
     {
       path: ':state',
       name: 'pollState',
-      component: Polls
+      component: Polls,
+      props: (route) => ({ meetingId: Number(route.params.id) })
     }
   ]
 } satisfies RouteRecordRaw

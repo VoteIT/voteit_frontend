@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { dialogAlert, orderBy } from '@/utils'
-import { computed, reactive, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import {
+  computed,
+  reactive,
+  ref,
+  shallowRef,
+  toRef,
+  useTemplateRef,
+  watch
+} from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import useCopyRichText from '@/composables/useCopyRichText'
@@ -20,9 +28,12 @@ import { PROPOSAL_STATE_ORDER } from '../proposals/constants'
 import { isUnresolved } from '../proposals/utils'
 
 import useMeeting from './useMeeting'
-import useMeetingId from './useMeetingId'
 import useMeetingTitle from './useMeetingTitle'
 import useGroupStore from './useGroupStore'
+
+const props = defineProps<{
+  meetingId: number
+}>()
 
 const PROPOSAL_ORDERING = {
   created: 'created',
@@ -67,7 +78,7 @@ const SETTING_DEFAULTS = {
 } as const
 
 const { t } = useI18n()
-const meetingId = useMeetingId()
+const meetingId = toRef(props, 'meetingId')
 const { isFinishedMeeting, meeting } = useMeeting(meetingId)
 const { agenda } = useAgenda(meetingId)
 const { getAiProposals } = useProposalStore()

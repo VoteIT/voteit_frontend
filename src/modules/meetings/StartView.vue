@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, reactive, shallowRef, watch } from 'vue'
+import { computed, reactive, shallowRef, toRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useTitle } from '@vueuse/core'
 
@@ -17,16 +17,20 @@ import OrgLogo from '../organisations/OrgLogo.vue'
 
 import { meetingType } from './contentTypes'
 import useMeeting from './useMeeting'
-import useMeetingId from './useMeetingId'
 import { Meeting, MeetingState } from './types'
 import { meetingMenuPlugins } from './registry'
+
+const props = defineProps<{
+  meetingId: number
+}>()
 
 const { t } = useI18n()
 
 const editing = shallowRef(false)
 const saving = shallowRef(false)
-const meetingId = useMeetingId()
-const { meeting, canChange, isModerator } = useMeeting(meetingId)
+const { meeting, canChange, isModerator } = useMeeting(
+  toRef(props, 'meetingId')
+)
 const rules = useRules(t)
 
 useTitle(computed(() => `${meeting.value?.title} | VoteIT`))
@@ -82,7 +86,7 @@ async function submit() {
   if (!contentChanged.value) return
   saving.value = true
   try {
-    await meetingType.api.patch(meetingId.value, { ...content })
+    await meetingType.api.patch(props.meetingId, { ...content })
     editing.value = false
   } catch (e) {
     contentErrors.value = parseRestError(e)

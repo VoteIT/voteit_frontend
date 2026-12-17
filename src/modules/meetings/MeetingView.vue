@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, onBeforeUnmount } from 'vue'
+import { computed, onBeforeUnmount, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { openDialogEvent } from '@/utils/events'
@@ -15,7 +15,6 @@ import ComponentSlot from './ComponentSlot.vue'
 import FakeRolesDialog from './FakeRolesDialog.vue'
 import NavigationDrawer from './NavigationDrawer.vue'
 import useMeeting from './useMeeting'
-import useMeetingId from './useMeetingId'
 import useMeetingGroups from './useMeetingGroups'
 import { MeetingRole } from './types'
 import { DEFAULT_ROLE_ORDER } from './constants'
@@ -23,10 +22,14 @@ import { getMeetingRoleIcon, translateMeetingRole } from './utils'
 import { meetingDialectChangedEvent } from './events'
 import { meetingFetchFailed } from './requirements'
 
+const props = defineProps<{
+  meetingId: number
+}>()
+
 const { t } = useI18n()
 const authStore = useAuthStore()
-const meetingId = useMeetingId()
-const { meeting, userRoles } = useMeeting(meetingId)
+const meetingId = toRef(props, 'meetingId')
+const { canViewMeeting, meeting, userRoles } = useMeeting(meetingId)
 
 const { groupRoles, userGroups } = useMeetingGroups(meetingId)
 
@@ -56,8 +59,6 @@ const groupList = computed(() => {
   })
 })
 
-const { canViewMeeting } = useMeeting(meetingId)
-
 // The meeting and its channel are in before this view is mounted - see
 // meetingRequirement. This is the backstop for what the guard can't decide:
 // roles revoked while the user is here, and a fetch that never got through.
@@ -81,7 +82,7 @@ function promptDialectReload() {
 }
 
 const dialectChanged = meetingDialectChangedEvent.on((pk) => {
-  if (pk === meetingId.value) promptDialectReload()
+  if (pk === props.meetingId) promptDialectReload()
 })
 onBeforeUnmount(dialectChanged.dispose)
 </script>

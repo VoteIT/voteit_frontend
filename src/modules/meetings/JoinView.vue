@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, shallowRef, watch } from 'vue'
+import { computed, shallowRef, toRef, watchEffect } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { cols } from '@/utils/defaults'
@@ -22,16 +22,18 @@ import accessPolicies from './accessPolicies'
 import { accessPolicyType, meetingType } from './contentTypes'
 import { MeetingRole } from './types'
 import useMeeting from './useMeeting'
-import useMeetingId from './useMeetingId'
 import useMeetings from './useMeetings'
 import useMeetingStore from './useMeetingStore'
 import { canJoinMeeting } from './joinRules'
 import { canBecomeModerator } from './rules'
 
+const props = defineProps<{
+  meetingId: number
+}>()
+
 const { handled } = useErrorHandler({ target: 'dialog' })
 const authStore = useAuthStore()
-const meetingId = useMeetingId()
-const { meetingRoute } = useMeeting(meetingId)
+const { meetingRoute } = useMeeting(toRef(props, 'meetingId'))
 const { getMeeting } = useMeetingStore()
 useMeetings()
 const router = useRouter()
@@ -42,15 +44,15 @@ const policiesState = shallowRef<'loading' | 'loaded' | 'notFound' | 'failed'>(
 const { invitesLoaded, matchedInvites, usedInvites } = usePolledInvites()
 
 const invites = computed(() =>
-  matchedInvites.value.filter((inv) => inv.meeting === meetingId.value)
+  matchedInvites.value.filter((inv) => inv.meeting === props.meetingId)
 )
 const meetingUsedInvites = computed(() =>
-  usedInvites.value.filter((inv) => inv.meeting === meetingId.value)
+  usedInvites.value.filter((inv) => inv.meeting === props.meetingId)
 )
 const usedGroups = computed(() => groupUsedInvites(meetingUsedInvites.value))
 
 const canJoin = computed(() =>
-  canJoinMeeting(meetingId.value, {
+  canJoinMeeting(props.meetingId, {
     invites: invites.value,
     policies: policies.value
   })
@@ -74,7 +76,7 @@ const policyComponents = computed(() => {
     }))
 })
 
-const meeting = computed(() => getMeeting(meetingId.value))
+const meeting = computed(() => getMeeting(props.meetingId))
 const meetingTitle = computed(
   () =>
     meeting.value?.title ??
@@ -86,7 +88,7 @@ async function joinAsModerator() {
   if (!authStore.user) throw new Error('Anonymous tried to join as moderator')
   const { pk } = authStore.user
   await handled(async () => {
-    await meetingType.addRoles(meetingId.value, pk, MeetingRole.Moderator)
+    await meetingType.addRoles(props.meetingId, pk, MeetingRole.Moderator)
     router.push(meetingRoute.value)
   }, 'roles')
 }
@@ -94,7 +96,7 @@ async function joinAsModerator() {
 async function fetchPolicies() {
   policiesState.value = 'loading'
   try {
-    const data = await accessPolicyType.api.retrieve(meetingId.value)
+    const data = await accessPolicyType.api.retrieve(props.meetingId)
     policies.value = data.policies
     policiesState.value = 'loaded'
   } catch (e) {
@@ -109,13 +111,9 @@ async function fetchPolicies() {
 }
 
 // Requires login
-watch(
-  () => [authStore.user?.pk, meetingId.value],
-  ([userPk]) => {
-    if (userPk) fetchPolicies()
-  },
-  { immediate: true }
-)
+watchEffect(() => {
+  if (authStore.user?.pk) fetchPolicies()
+})
 
 const loading = computed(
   () =>

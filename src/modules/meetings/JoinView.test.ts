@@ -52,7 +52,6 @@ vi.mock('./contentTypes', () => {
   }
 })
 
-vi.mock('./useMeetingId', () => ({ default: () => shallowRef(1) }))
 vi.mock('./useMeeting', () => ({
   default: () => ({
     meetingRoute: shallowRef({
@@ -136,6 +135,7 @@ const stubs = {
 function mountJoinView() {
   // @ts-ignore — vue-tsc cannot resolve mount overloads for script setup components
   return mount(JoinView, {
+    props: { meetingId: 1 },
     global: { plugins: [vuetify], stubs, mocks: { $t: (key: string) => key } }
   })
 }

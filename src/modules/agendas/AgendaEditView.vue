@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref, shallowReactive, watch } from 'vue'
+import { computed, ref, shallowReactive, toRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { dialogAlert, dialogQuery, tagify } from '@/utils'
@@ -14,7 +14,6 @@ import usePermission from '@/composables/usePermission'
 
 import MeetingToolbar from '../meetings/MeetingToolbar.vue'
 import useMeeting from '../meetings/useMeeting'
-import useMeetingId from '../meetings/useMeetingId'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 import { MeetingState } from '../meetings/types'
 
@@ -26,9 +25,13 @@ import { canDeleteAgendaItem, hasOngoingPolls } from './rules'
 import { agendaItemType } from './contentTypes'
 import AgendaOrdering from './AgendaOrdering.vue'
 
+const props = defineProps<{
+  meetingId: number
+}>()
+
 const { t } = useI18n()
 const agendaTag = ref<string | undefined>(undefined)
-const meetingId = useMeetingId()
+const meetingId = toRef(props, 'meetingId')
 const { isModerator, meeting } = useMeeting(meetingId)
 const { createAgendaItem } = useAgendaStore()
 const { agenda, filteredAgenda } = useAgenda(meetingId, agendaTag)

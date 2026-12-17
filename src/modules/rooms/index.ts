@@ -40,7 +40,11 @@ meetingBubblePlugins.register({
 router.addRoute({
   component: RealTimeView,
   name: 'room:main',
-  path: '/room/:id/:roomId',
+  path: '/room/:id(\\d+)/:roomId(\\d+)',
+  props: (route) => ({
+    meetingId: Number(route.params.id),
+    roomId: Number(route.params.roomId)
+  }),
   // Outside MeetingRouterView, but it shows meeting content all the same. The
   // agenda item it displays follows the room rather than the route, so that
   // one channel stays with the view.

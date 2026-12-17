@@ -1,9 +1,8 @@
 <script lang="ts" setup>
-import { computed, shallowRef, watch } from 'vue'
+import { computed, shallowRef, toRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import useMeeting from '../meetings/useMeeting'
-import useMeetingId from '../meetings/useMeetingId'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 
 import PollList from './PollList.vue'
@@ -11,8 +10,12 @@ import * as rules from './rules'
 import { PollState } from './types'
 import MeetingToolbar from '../meetings/MeetingToolbar.vue'
 
+const props = defineProps<{
+  meetingId: number
+}>()
+
 const { t } = useI18n()
-const meetingId = useMeetingId()
+const meetingId = toRef(props, 'meetingId')
 const { meeting } = useMeeting(meetingId)
 useMeetingTitle(meetingId, t('poll.all'))
 

@@ -18,7 +18,6 @@ import { agendaItemChannel } from '../agendas/contentTypes'
 import useAgendaStore from '../agendas/useAgendaStore'
 import { getAgendaItemRoute } from '../agendas/utils'
 import useMeetingTitle from '../meetings/useMeetingTitle'
-import useMeetingId from '../meetings/useMeetingId'
 import useMeeting from '../meetings/useMeeting'
 import ProposalCard from '../proposals/ProposalCard.vue'
 import { proposalButtonPlugins } from '../proposals/registry'
@@ -32,6 +31,7 @@ import WithheldResult from './WithheldResult.vue'
 import { PollState } from './types'
 
 const props = defineProps<{
+  meetingId: number
   pollId: number
 }>()
 
@@ -63,7 +63,7 @@ const {
   pollPlugin,
   voteCount
 } = usePoll(pollId)
-const meetingId = useMeetingId()
+const meetingId = toRef(props, 'meetingId')
 const { meeting } = useMeeting(meetingId)
 const { getAgendaItem } = useAgendaStore()
 const agendaItem = computed(
@@ -111,7 +111,7 @@ async function deletePoll() {
     await pollType.api.delete(pk)
     router.push({
       name: 'polls',
-      params: { id: meetingId.value }
+      params: { id: props.meetingId }
     })
   })
 }

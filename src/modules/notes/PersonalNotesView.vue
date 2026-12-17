@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { sorted } from 'itertools'
-import { computed, shallowReactive, shallowRef, watch } from 'vue'
+import { computed, shallowReactive, shallowRef, toRef, watch } from 'vue'
 
 import { dialogAlert } from '@/utils'
 import { cols } from '@/utils/defaults'
@@ -12,7 +12,6 @@ import useAgenda from '../agendas/useAgenda'
 import { getAgendaItemRoute } from '../agendas/utils'
 import MeetingToolbar from '../meetings/MeetingToolbar.vue'
 import useMeeting from '../meetings/useMeeting'
-import useMeetingId from '../meetings/useMeetingId'
 import useProposalStore from '../proposals/useProposalStore'
 import ProposalSheet from '../proposals/ProposalSheet.vue'
 
@@ -21,7 +20,11 @@ import { IProposalNote, ProposalIntent } from './types'
 import NoteForm from './NoteForm.vue'
 import useNotesStore from './useNotesStore'
 
-const meetingId = useMeetingId()
+const props = defineProps<{
+  meetingId: number
+}>()
+
+const meetingId = toRef(props, 'meetingId')
 const { meeting } = useMeeting(meetingId)
 const { agenda } = useAgenda(meetingId)
 const { getProposal } = useProposalStore()
