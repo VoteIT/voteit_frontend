@@ -5,7 +5,6 @@ import {
   onUnmounted,
   provide,
   ref,
-  toRef,
   watch
 } from 'vue'
 import { useDisplay } from 'vuetify'
@@ -54,7 +53,6 @@ const { t } = useI18n()
 provide(LastReadKey, ref(new Date()))
 
 const { isModerator } = useMeeting(() => props.meetingId)
-const currentTab = toRef(props, 'tab')
 const { meetingAndAiOngoing } = useAgendaItem(() => props.agendaId)
 const {
   hasSpeakerLists,
@@ -63,10 +61,16 @@ const {
   roomOpenPoll,
   handleBroadcast
 } = useRoom(() => props.roomId)
-const { systemActiveList } = useSpeakerSystem(() => props.roomId, () => props.agendaId)
+const { systemActiveList } = useSpeakerSystem(
+  () => props.roomId,
+  () => props.agendaId
+)
 
 const { isBroadcastingAI, stateFilter, selectedProposals, getPlenaryRoute } =
-  usePlenary(() => props.roomId, () => props.agendaId)
+  usePlenary(
+    () => props.roomId,
+    () => props.agendaId
+  )
 const { countAiProposals } = useProposalStore()
 const { getAiPolls, getPollMethod, getPollStatus } = usePollStore()
 
@@ -79,7 +83,7 @@ function getStateProposalCount(state: ProposalState) {
 function getActiveAIRoute(agendaItem?: number | null) {
   if (agendaItem && agendaItem !== props.agendaId)
     return getPlenaryRoute({
-      tab: currentTab.value,
+      tab: props.tab,
       aid: agendaItem
     })
 }
@@ -272,7 +276,7 @@ const viewOptions = computed(() => [
   }
 ])
 const currentView = computed(
-  () => viewOptions.value.find(({ id }) => currentTab.value === id)!
+  () => viewOptions.value.find(({ id }) => props.tab === id)!
 )
 
 const minLeft = 480
@@ -284,9 +288,7 @@ const isDragging = ref(false)
 
 // Below the lg breakpoint there's no room for both sides at all
 const { lgAndUp: splitPossible } = useDisplay()
-const showSplit = computed(
-  () => currentTab.value === 'split' && splitPossible.value
-)
+const showSplit = computed(() => props.tab === 'split' && splitPossible.value)
 
 const { width: containerWidth } = useElementSize(
   computed(() => {
@@ -368,7 +370,7 @@ onUnmounted(() => cleanupResize?.())
         </v-list>
       </v-menu>
       <v-spacer />
-      <template v-if="currentTab === 'discussion'">
+      <template v-if="tab === 'discussion'">
         <v-fade-transition>
           <v-btn
             v-if="toActiveSpeakerList"
@@ -468,7 +470,7 @@ onUnmounted(() => cleanupResize?.())
   </AppBar>
   <AgendaNavigation />
   <v-main
-    v-if="currentTab === 'split' && !splitPossible"
+    v-if="tab === 'split' && !splitPossible"
     class="d-flex align-center justify-center pa-6"
   >
     <v-card
@@ -494,10 +496,10 @@ onUnmounted(() => cleanupResize?.())
   </v-main>
   <v-main v-else class="split-container d-flex" ref="splitContainer">
     <SpeakerHandling
-      v-if="currentTab !== 'decisions'"
+      v-if="tab !== 'decisions'"
       class="pa-6 split-left flex-shrink-0 overflow-auto"
       :class="{ 'flex-grow-1': !showSplit }"
-      :key-bindings="currentTab === 'discussion' ? 'all' : 'startStop'"
+      :key-bindings="tab === 'discussion' ? 'all' : 'startStop'"
       :room="roomId"
       :style="showSplit ? { width: effectiveLeftWidth + 'px' } : {}"
     />
@@ -510,10 +512,7 @@ onUnmounted(() => cleanupResize?.())
       <v-icon class="resizer-icon">mdi-arrow-split-vertical</v-icon>
     </div>
     <v-divider v-else-if="showSplit" vertical />
-    <DecisionsTab
-      v-if="currentTab !== 'discussion'"
-      class="split-right flex-grow-1"
-    />
+    <DecisionsTab v-if="tab !== 'discussion'" class="split-right flex-grow-1" />
   </v-main>
 </template>
 

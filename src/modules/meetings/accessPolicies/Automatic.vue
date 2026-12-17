@@ -12,7 +12,7 @@ import { meetingType } from '../contentTypes'
 const props = defineProps<{ policy: AccessPolicy }>()
 
 const router = useRouter()
-const { meetingRoute } = useMeeting(props.policy.meeting)
+const { meetingRoute } = useMeeting(() => props.policy.meeting)
 const submitting = ref(false)
 
 async function joinNow() {

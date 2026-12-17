@@ -100,7 +100,7 @@ const tProposalBlockReason = computed(() => {
 
 const agendaItemExists = computed(() => {
   if (!agenda.value.length) return
-  return !agendaId.value || !!agendaItem.value
+  return !props.agendaId || !!agendaItem.value
 })
 usePermission(agendaItemExists, { to: { name: 'meeting' } })
 useMeetingTitle(
@@ -113,7 +113,7 @@ function proposalFilter(p: Proposal) {
 }
 const sortedProposals = computed(() =>
   getAiProposals(
-    agendaId.value,
+    props.agendaId,
     proposalFilter,
     (p) => p.created,
     agendaFilter.order === 'desc'
@@ -121,16 +121,16 @@ const sortedProposals = computed(() =>
 )
 const hiddenProposals = computed(() =>
   getAiProposals(
-    agendaId.value,
+    props.agendaId,
     (p) => !proposalFilter(p),
     (p) => p.created,
     agendaFilter.order === 'desc'
   )
 )
-const pollCount = computed(() => getAiPolls(agendaId.value).length)
+const pollCount = computed(() => getAiPolls(props.agendaId).length)
 
 const sortedDiscussions = computed(() =>
-  orderContent(getAiDiscussions(agendaId.value, (d) => tagIncluded(d.tags)))
+  orderContent(getAiDiscussions(props.agendaId, (d) => tagIncluded(d.tags)))
 )
 
 const allTags = computed<Set<string>>(() => {
@@ -138,7 +138,7 @@ const allTags = computed<Set<string>>(() => {
   const transform = (getter: (id: number) => { tags: string[] }[]) =>
     Array.prototype.concat.apply(
       [],
-      getter(agendaId.value).map((i) => i.tags)
+      getter(props.agendaId).map((i) => i.tags)
     )
   return new Set([
     ...transform((ai) => getAiProposals(ai)),
@@ -149,7 +149,7 @@ provide(TagsKey, allTags)
 
 const toNewPoll = computed(() => ({
   name: 'pollStartAI',
-  params: { aid: agendaId.value }
+  params: { aid: props.agendaId }
 }))
 
 function getAgendaMenuContext(menu: string) {
@@ -164,7 +164,7 @@ function getAgendaMenuContext(menu: string) {
 }
 
 const hasPollableProposals = computed(() =>
-  anyAiProposal(agendaId.value, isPollable)
+  anyAiProposal(props.agendaId, isPollable)
 )
 
 const editDescription = shallowRef(false)
@@ -209,7 +209,7 @@ const menuItems = computed<MenuItem[]>(() => {
   return pluginMenuItems.length ? [...items, '---', ...pluginMenuItems] : items
 })
 
-const hasProposals = computed(() => anyAiProposal(agendaId.value))
+const hasProposals = computed(() => anyAiProposal(props.agendaId))
 
 function setLastRead(agenda_item: number) {
   // Return if there is no new content
@@ -219,7 +219,7 @@ function setLastRead(agenda_item: number) {
   updateLastRead(agenda_item).catch(console.warn)
 }
 // Set last read when leaving route.
-onBeforeRouteLeave(() => setLastRead(agendaId.value))
+onBeforeRouteLeave(() => setLastRead(props.agendaId))
 watch(agendaId, (_, leaving) => {
   // Set last read when switching agenda item
   setLastRead(leaving)
