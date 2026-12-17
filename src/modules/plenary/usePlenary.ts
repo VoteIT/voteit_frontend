@@ -1,4 +1,4 @@
-import { ComputedRef, computed, ref, watch } from 'vue'
+import { MaybeRefOrGetter, computed, ref, toValue, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { StorageSerializers, useStorage } from '@vueuse/core'
 
@@ -77,16 +77,16 @@ function filterProposalStates(p: Proposal) {
   return !stateFilter.value.length || stateFilter.value.includes(p.state)
 }
 
-export default function usePlenary(agendaItem: ComputedRef<number>) {
+export type Tab = 'discussion' | 'decisions' | 'split'
+
+export default function usePlenary(agendaItem: MaybeRefOrGetter<number>) {
   const route = useRoute()
   const { getAiProposals, getProposal } = useProposalStore()
   const { isBroadcasting, meetingRoom, getRoomRoute } = useRoom()
 
-  type Tab = 'discussion' | 'decisions' | 'split'
-
   function getPlenaryRoute(params: { aid?: number; tab?: Tab }) {
     return getRoomRoute('room:broadcast', {
-      aid: agendaItem.value,
+      aid: toValue(agendaItem),
       tab: currentTab.value,
       ...params
     })
@@ -106,7 +106,7 @@ export default function usePlenary(agendaItem: ComputedRef<number>) {
     () =>
       isBroadcasting.value &&
       (broadcastFollowAgendaItem.value ||
-        meetingRoom.value?.agenda_item === agendaItem.value)
+        meetingRoom.value?.agenda_item === toValue(agendaItem))
   )
 
   function selectProposal(proposal: number) {
@@ -128,7 +128,7 @@ export default function usePlenary(agendaItem: ComputedRef<number>) {
   )
 
   const filteredProposals = computed(() =>
-    getAiProposals(agendaItem.value, filterProposalStates)
+    getAiProposals(toValue(agendaItem), filterProposalStates)
   )
 
   return {

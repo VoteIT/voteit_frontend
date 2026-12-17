@@ -5,6 +5,7 @@ import {
   onUnmounted,
   provide,
   ref,
+  toRef,
   watch
 } from 'vue'
 import { useDisplay } from 'vuetify'
@@ -14,7 +15,6 @@ import { useI18n } from 'vue-i18n'
 import { openModal } from '@/utils/modal'
 import { LastReadKey } from '@/composables/useUnread'
 
-import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import useMeeting from '../meetings/useMeeting'
 import useMeetingTitle from '../meetings/useMeetingTitle'
@@ -35,36 +35,39 @@ import BroadcastMenu from './BroadcastMenu.vue'
 import DecisionsTab from './DecisionsTab.vue'
 import usePlenary, {
   QUICK_START_METHODS,
-  quickStartMethods
+  quickStartMethods,
+  type Tab
 } from './usePlenary'
 import StartPollModal from './StartPollModal.vue'
 import StartOtherPollModal from './StartOtherPollModal.vue'
 import PollModal from './PollModal.vue'
+
+const props = defineProps<{
+  agendaId: number
+  roomId: number
+  tab: Tab
+}>()
 
 const { t } = useI18n()
 
 provide(LastReadKey, ref(new Date()))
 
 const { isModerator } = useMeeting()
-const agendaId = useAgendaId()
+const agendaId = toRef(props, 'agendaId')
+const roomId = toRef(props, 'roomId')
+const currentTab = toRef(props, 'tab')
 const { meetingAndAiOngoing } = useAgendaItem(agendaId)
 const {
   hasSpeakerLists,
   isBroadcasting,
   meetingRoom,
-  roomId,
   roomOpenPoll,
   handleBroadcast
 } = useRoom()
 const { systemActiveList } = useSpeakerSystem(roomId, agendaId)
 
-const {
-  currentTab,
-  isBroadcastingAI,
-  stateFilter,
-  selectedProposals,
-  getPlenaryRoute
-} = usePlenary(agendaId)
+const { isBroadcastingAI, stateFilter, selectedProposals, getPlenaryRoute } =
+  usePlenary(agendaId)
 const { countAiProposals } = useProposalStore()
 const { getAiPolls, getPollMethod, getPollStatus } = usePollStore()
 
