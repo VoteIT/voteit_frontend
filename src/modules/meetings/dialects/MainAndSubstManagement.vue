@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 
 import useActive from '@/modules/active/useActive'
-import useMeetingId from '../useMeetingId'
 import { GroupMembership, MeetingGroup } from '../types'
 
 import { isRoleMembership } from './types'
@@ -11,7 +10,7 @@ const props = defineProps<{
   group: MeetingGroup & { memberships: GroupMembership[] }
 }>()
 
-const { activeUserIds } = useActive(useMeetingId())
+const { activeUserIds } = useActive(computed(() => props.group.meeting))
 
 const roleMemberships = computed(() =>
   props.group.memberships.filter(isRoleMembership)

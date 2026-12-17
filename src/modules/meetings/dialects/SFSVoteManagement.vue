@@ -12,7 +12,6 @@ import useAuthStore from '@/modules/auth/useAuthStore'
 import { GroupMembership, MeetingGroup } from '../types'
 import useMeetingGroups from '../useMeetingGroups'
 import useMeeting from '../useMeeting'
-import useMeetingId from '../useMeetingId'
 import { isFinishedMeeting } from '../rules'
 import { sfsDelegationVotersType } from './contentTypes'
 
@@ -22,9 +21,8 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const authStore = useAuthStore()
-const meetingId = useMeetingId()
-const { isModerator } = useMeeting(meetingId)
-const { groupRoles } = useMeetingGroups(meetingId)
+const { isModerator } = useMeeting(props.group.meeting)
+const { groupRoles } = useMeetingGroups(props.group.meeting)
 const rules = useRules(t)
 const { errorMessage, clearErrors, handled } = useErrorHandler()
 
@@ -57,7 +55,7 @@ const canAssignVotes = computed(() => {
   if (!authStore.user || !props.group.votes || !roleMemberships.value.length)
     return false
   return (
-    !isFinishedMeeting(meetingId.value) &&
+    !isFinishedMeeting(props.group.meeting) &&
     (isModerator.value ||
       props.group.memberships.some(
         (member) =>
