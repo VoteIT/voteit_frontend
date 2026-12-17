@@ -2,8 +2,9 @@
 import { useI18n } from 'vue-i18n'
 
 import { getApiLink } from '@/utils/restApi'
-import useMeetingId from '../meetings/useMeetingId'
 import useExportImport from './useExportImport'
+
+const props = defineProps<{ meetingId: number }>()
 
 const { t } = useI18n()
 const { optionsFor, valuesFor, selectionModel } = useExportImport(t)
@@ -13,14 +14,12 @@ const clearSelected = selectionModel('clear')
 const includeOptions = optionsFor('include')
 const includeSelected = selectionModel('include')
 
-const meetingId = useMeetingId()
-
 function download() {
   const params = new URLSearchParams()
   for (const [key, enabled] of Object.entries(valuesFor('include', 'clear'))) {
     params.set(key, String(enabled))
   }
-  const url = getApiLink(`meeting-data/${meetingId.value}/yaml?${params}`)
+  const url = getApiLink(`meeting-data/${props.meetingId}/yaml?${params}`)
   window.open(url, '_blank')
 }
 </script>

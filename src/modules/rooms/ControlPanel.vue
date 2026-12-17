@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { dialogQuery, orderBy, titleSorter } from '@/utils'
@@ -11,7 +11,6 @@ import HelpSection from '@/components/HelpSection.vue'
 import DefaultDialog from '@/components/DefaultDialog.vue'
 
 import useAgenda from '../agendas/useAgenda'
-import useMeetingId from '../meetings/useMeetingId'
 import { SpeakerSystem, SpeakerSystemState } from '../speakerLists/types'
 import { speakerSystemType } from '../speakerLists/contentTypes'
 import useSpeakerStore from '../speakerLists/useSpeakerStore'
@@ -25,7 +24,8 @@ import SpeakerRolesModal from './SpeakerRolesModal.vue'
 import useErrorHandler from '@/composables/useErrorHandler'
 
 const { t } = useI18n()
-const meetingId = useMeetingId()
+const props = defineProps<{ meetingId: number }>()
+const meetingId = toRef(props, 'meetingId')
 const { agenda } = useAgenda(meetingId)
 const { meetingRooms } = useRooms(meetingId)
 const { findSpeakerSystem } = useSpeakerStore()

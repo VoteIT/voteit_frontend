@@ -141,12 +141,12 @@ const breadcrumbs = computed(() => {
     <v-col v-if="currentTabs" v-bind="cols.default">
       <v-window v-model="currentTab" :touch="false">
         <v-window-item v-for="tab in currentTabs" :key="tab.id" :value="tab.id">
-          <component :is="tab.component" />
+          <component :is="tab.component" :meeting-id="meetingId" />
         </v-window-item>
       </v-window>
     </v-col>
     <v-col v-else-if="currentComponent">
-      <component :is="currentComponent" />
+      <component :is="currentComponent" :meeting-id="meetingId" />
     </v-col>
     <v-col class="grid" v-else>
       <v-card
@@ -180,7 +180,11 @@ const breadcrumbs = computed(() => {
             <v-icon icon="mdi-chevron-right" v-if="to" />
           </div>
         </template>
-        <component v-if="quickComponent" :is="quickComponent" />
+        <component
+          v-if="quickComponent"
+          :is="quickComponent"
+          :meeting-id="meetingId"
+        />
       </v-card>
     </v-col>
   </v-row>

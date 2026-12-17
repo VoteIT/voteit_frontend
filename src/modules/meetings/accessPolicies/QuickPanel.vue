@@ -1,16 +1,16 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, toRef } from 'vue'
 import { useClipboard } from '@vueuse/core'
 
 import { AccessPolicyType } from '@/contentTypes/types'
 
 import useMeeting from '../useMeeting'
-import useMeetingId from '../useMeetingId'
 
 import useAccessPolicies from './useAccessPolicies'
 
 const { copy, copied } = useClipboard()
-const meetingId = useMeetingId()
+const props = defineProps<{ meetingId: number }>()
+const meetingId = toRef(props, 'meetingId')
 const { meetingJoinUrl } = useMeeting(meetingId)
 const { accessPolicies } = useAccessPolicies(meetingId)
 

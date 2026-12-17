@@ -13,7 +13,6 @@ import { dialogQuery } from '@/utils'
 import { openModal } from '@/utils/modal'
 import { ThemeColor } from '@/utils/types'
 import useAuthStore from '../auth/useAuthStore'
-import useMeetingId from '../meetings/useMeetingId'
 
 import useReactionStore from './useReactionStore'
 import ReactionEditModal from './ReactionEditModal.vue'
@@ -26,7 +25,7 @@ import FlagButton from './FlagButton.vue'
 
 const { handleRestError, handler } = useErrorHandler({ target: 'dialog' })
 const authStore = useAuthStore()
-const meetingId = useMeetingId()
+const props = defineProps<{ meetingId: number }>()
 const { getMeetingButtons } = useReactionStore()
 const { t } = useI18n()
 
@@ -48,7 +47,7 @@ function addFlagButton() {
 
 const meetingButtons = computed({
   get() {
-    return getMeetingButtons(meetingId.value)
+    return getMeetingButtons(props.meetingId)
   },
   set(btns) {
     for (const [order, btn] of enumerate(btns, 1)) {
@@ -61,7 +60,7 @@ const meetingButtons = computed({
 const buttonRows = ref<HTMLElement | null>(null)
 useSortable(buttonRows, meetingButtons, { handle: '.handle' })
 
-const canEditButtons = computed(() => canAddReactionButton(meetingId.value))
+const canEditButtons = computed(() => canAddReactionButton(props.meetingId))
 
 const deleteButton = handler((button: ReactionButton) =>
   reactionButtonType.api.delete(button.pk)

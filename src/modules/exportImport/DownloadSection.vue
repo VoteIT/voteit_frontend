@@ -5,12 +5,11 @@ import { useI18n } from 'vue-i18n'
 
 import { meetingExportPlugins } from './registry'
 import useMeeting from '../meetings/useMeeting'
-import useMeetingId from '../meetings/useMeetingId'
 
 const { t } = useI18n()
 
-const meetingId = useMeetingId()
-const { meeting } = useMeeting(meetingId)
+const props = defineProps<{ meetingId: number }>()
+const { meeting } = useMeeting(() => props.meetingId)
 
 function* iterDownloads(
   defaultTitle: string,
@@ -35,7 +34,7 @@ const exportPlugins = computed(() => {
         const title = getTitle(t)
         return {
           id,
-          exports: [...iterDownloads(title, getExports(meetingId.value))],
+          exports: [...iterDownloads(title, getExports(props.meetingId))],
           title
         }
       })

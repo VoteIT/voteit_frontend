@@ -4,7 +4,6 @@ import { computed, reactive } from 'vue'
 import UserList from '@/components/UserList.vue'
 
 import useAuthStore from '../auth/useAuthStore'
-import useMeetingId from '../meetings/useMeetingId'
 
 import RealReactionButton from './RealReactionButton.vue'
 import useReactionStore from './useReactionStore'
@@ -13,9 +12,9 @@ import { isFlagButton } from './types'
 
 const authStore = useAuthStore()
 const { getMeetingButtons } = useReactionStore()
-const meetingId = useMeetingId()
+const props = defineProps<{ meetingId: number }>()
 
-const meetingButtons = computed(() => getMeetingButtons(meetingId.value))
+const meetingButtons = computed(() => getMeetingButtons(props.meetingId))
 const model = reactive<Record<number, boolean>>({})
 </script>
 

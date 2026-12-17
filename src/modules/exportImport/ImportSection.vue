@@ -1,5 +1,13 @@
 <script lang="ts" setup>
-import { ref, shallowRef, computed, onMounted, watch, type Ref } from 'vue'
+import {
+  computed,
+  onMounted,
+  ref,
+  type Ref,
+  shallowRef,
+  toRef,
+  watch
+} from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useDropZone } from '@vueuse/core'
 
@@ -9,7 +17,6 @@ import useErrorHandler from '@/composables/useErrorHandler'
 import useAgenda from '../agendas/useAgenda'
 import { meetingType } from '../meetings/contentTypes'
 import { MeetingState, type Meeting } from '../meetings/types'
-import useMeetingId from '../meetings/useMeetingId'
 import useMeetingGroups from '../meetings/useMeetingGroups'
 import useMeetingStore from '../meetings/useMeetingStore'
 import useProposalStore from '../proposals/useProposalStore'
@@ -20,7 +27,8 @@ import { normalizePreview, type Preview, type PreviewResponse } from './types'
 import useExportImport from './useExportImport'
 
 const { t } = useI18n()
-const meetingId = useMeetingId()
+const props = defineProps<{ meetingId: number }>()
+const meetingId = toRef(props, 'meetingId')
 const { handled, handleRestError } = useErrorHandler({ target: 'dialog' })
 const { agenda } = useAgenda(meetingId)
 const { meetingGroups } = useMeetingGroups(meetingId)

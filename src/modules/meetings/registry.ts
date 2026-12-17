@@ -16,10 +16,12 @@ interface MeetingBubblePlugin extends MeetingPlugin {
   openOnAppear?: boolean
 }
 
+type PanelComponent = Component<{ meetingId: number }>
+
 interface SettingsTab {
   id: string
   title: string
-  component: Component
+  component: PanelComponent
   icon?: string
   disabled?: boolean
 }
@@ -30,8 +32,8 @@ interface SettingsTab {
  * and it's turned off.
  */
 interface SettingsPlugin extends MeetingPlugin {
-  component?: Component<any, { path: string; translationKey: string }>
-  quickComponent?: Component
+  component?: PanelComponent
+  quickComponent?: PanelComponent
   icon: string
   route?: {
     name: string

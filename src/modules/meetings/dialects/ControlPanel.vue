@@ -6,15 +6,14 @@ import QueryDialog from '@/components/QueryDialog.vue'
 import useErrorHandler from '@/composables/useErrorHandler'
 
 import useMeeting from '../useMeeting'
-import useMeetingId from '../useMeetingId'
 import { translateMeetingRole } from '../utils'
 import useDialects from './useDialects'
 import { meetingType } from '../contentTypes'
 import { MeetingState } from '../types'
 
 const { t } = useI18n()
-const meetingId = useMeetingId()
-const { meeting, meetingDialect } = useMeeting(meetingId)
+const props = defineProps<{ meetingId: number }>()
+const { meeting, meetingDialect } = useMeeting(() => props.meetingId)
 const { handled, handler } = useErrorHandler({ target: 'dialog' })
 const { installableDialects, loadDialects } = useDialects()
 
@@ -59,12 +58,12 @@ const dialectDefines = computed(() => [...getDialectDefines()])
 
 const installDialect = handler(
   (dialect: string) =>
-    meetingType.api.action('install-dialect', meetingId.value, { dialect }),
+    meetingType.api.action('install-dialect', props.meetingId, { dialect }),
   'dialect'
 )
 
 const removeDialect = handler(
-  () => meetingType.api.action('remove-dialect', meetingId.value),
+  () => meetingType.api.action('remove-dialect', props.meetingId),
   'dialect'
 )
 </script>

@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
 
-import useMeetingId from '../meetings/useMeetingId'
 import useMeetingStore from '../meetings/useMeetingStore'
 import { MeetingState } from '../meetings/types'
 
@@ -9,19 +8,19 @@ import ImportSection from './ImportSection.vue'
 import ExportSection from './ExportSection.vue'
 import DownloadSection from './DownloadSection.vue'
 
-const meetingId = useMeetingId()
+const props = defineProps<{ meetingId: number }>()
 const meetingStore = useMeetingStore()
 
 const isUpcoming = computed(
   () =>
-    meetingStore.getMeeting(meetingId.value)?.state === MeetingState.Upcoming
+    meetingStore.getMeeting(props.meetingId)?.state === MeetingState.Upcoming
 )
 </script>
 
 <template>
   <div>
     <h1 class="mb-6">{{ $t('exportImport.importAndExport') }}</h1>
-    <ImportSection v-if="isUpcoming" class="mb-8" />
+    <ImportSection v-if="isUpcoming" class="mb-8" :meeting-id="meetingId" />
     <v-alert
       v-else
       class="mb-8"
@@ -30,8 +29,8 @@ const isUpcoming = computed(
       :text="$t('exportImport.importOnlyUpcoming')"
     />
     <v-divider class="my-6" />
-    <ExportSection />
+    <ExportSection :meeting-id="meetingId" />
     <v-divider class="my-6" />
-    <DownloadSection />
+    <DownloadSection :meeting-id="meetingId" />
   </div>
 </template>

@@ -9,11 +9,10 @@ import DefaultDialog from '@/components/DefaultDialog.vue'
 import useRules from '@/composables/useRules'
 
 import ComponentQuickPanel from '../meetings/ComponentQuickPanel.vue'
-import useMeetingId from '../meetings/useMeetingId'
 import { activeUserType } from './contentTypes'
 
 const { t } = useI18n()
-const meetingId = useMeetingId()
+const props = defineProps<{ meetingId: number }>()
 const rules = useRules(t)
 
 const hours = ref(1)
@@ -27,7 +26,7 @@ async function purgeInactive() {
   working.value = true
   try {
     const data = await minTime(
-      activeUserType.api.action<{ count: number }>('purge', meetingId.value, {
+      activeUserType.api.action<{ count: number }>('purge', props.meetingId, {
         hours: hours.value
       })
     )
@@ -42,6 +41,7 @@ async function purgeInactive() {
 
 <template>
   <ComponentQuickPanel
+    :meeting-id="meetingId"
     component-name="active_users"
     :switch-label="$t('activeUsers.enable')"
   >

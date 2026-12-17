@@ -17,7 +17,6 @@ import QueryDialog from '@/components/QueryDialog.vue'
 import useRules from '@/composables/useRules'
 
 import useMeeting from '../meetings/useMeeting'
-import useMeetingId from '../meetings/useMeetingId'
 
 interface IAPIKey {
   name: string
@@ -33,8 +32,8 @@ interface IAPIKey {
 
 const { t } = useI18n()
 const rules = useRules(t)
-const meetingId = useMeetingId()
-const { meeting } = useMeeting(meetingId)
+const props = defineProps<{ meetingId: number }>()
+const { meeting } = useMeeting(() => props.meetingId)
 
 const status = shallowReactive({
   fetching: false,
@@ -69,7 +68,7 @@ async function createToken() {
     const data = await restApi.post<IAPIKey & { key: string }>(
       'meeting-api-token/',
       {
-        meeting: meetingId.value,
+        meeting: props.meetingId,
         ...formData
       }
     )
@@ -114,7 +113,7 @@ async function fetchTokenData() {
   try {
     const [tokenData, scopeData] = await Promise.all([
       restApi.get<IAPIKey[]>('meeting-api-token/', {
-        params: { meeting: meetingId.value }
+        params: { meeting: props.meetingId }
       }),
       restApi.get<string[]>('meeting-api-token/scopes/')
     ])

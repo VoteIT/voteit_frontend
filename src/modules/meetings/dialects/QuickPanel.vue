@@ -1,9 +1,8 @@
 <script lang="ts" setup>
 import useMeeting from '../useMeeting'
-import useMeetingId from '../useMeetingId'
 
-const meetingId = useMeetingId()
-const { meeting } = useMeeting(meetingId)
+const props = defineProps<{ meetingId: number }>()
+const { meeting } = useMeeting(() => props.meetingId)
 </script>
 
 <template>

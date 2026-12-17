@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { dialogAlert } from '@/utils'
@@ -7,13 +7,13 @@ import { NetworkError, parseRestError } from '@/utils/restApi'
 import QueryDialog from '@/components/QueryDialog.vue'
 import { meetingType } from '../contentTypes'
 import useMeeting from '../useMeeting'
-import useMeetingId from '../useMeetingId'
 
 import useElectoralRegisters from './useElectoralRegisters'
 import { iterErAttributes } from './utils'
 
 const { t } = useI18n()
-const meetingId = useMeetingId()
+const props = defineProps<{ meetingId: number }>()
+const meetingId = toRef(props, 'meetingId')
 const { meeting } = useMeeting(meetingId)
 const { availableErMethods, erMethodLocked } = useElectoralRegisters(meetingId)
 

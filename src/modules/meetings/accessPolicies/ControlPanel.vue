@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useClipboard } from '@vueuse/core'
 
@@ -8,7 +8,6 @@ import useErrorHandler from '@/composables/useErrorHandler'
 import { AccessPolicyType } from '@/contentTypes/types'
 
 import useMeeting from '../useMeeting'
-import useMeetingId from '../useMeetingId'
 import { MeetingRole } from '../types'
 import { translateMeetingRole } from '../utils'
 
@@ -21,7 +20,8 @@ const NON_MODIFIABLE_ROLES = Object.freeze([
 ])
 
 const { t } = useI18n()
-const meetingId = useMeetingId()
+const props = defineProps<{ meetingId: number }>()
+const meetingId = toRef(props, 'meetingId')
 const { meeting, meetingDialect, meetingJoinUrl } = useMeeting(meetingId)
 const { handled } = useErrorHandler({ target: 'dialog' })
 const {

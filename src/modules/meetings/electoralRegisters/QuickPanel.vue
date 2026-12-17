@@ -1,12 +1,15 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import useMeetingId from '../useMeetingId'
 import useElectoralRegisters from './useElectoralRegisters'
 
+const props = defineProps<{ meetingId: number }>()
+
 const { t } = useI18n()
-const { erMethod, erMethodLocked } = useElectoralRegisters(useMeetingId())
+const { erMethod, erMethodLocked } = useElectoralRegisters(
+  toRef(props, 'meetingId')
+)
 
 /**
  * This might not be needed any more. Backend should provide these values.

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { sorted } from 'itertools'
-import { computed } from 'vue'
+import { computed, toRef } from 'vue'
 
 import useAgenda from '../agendas/useAgenda'
-import useMeetingId from '../meetings/useMeetingId'
 import useRooms from './useRooms'
 
-const meetingId = useMeetingId()
+const props = defineProps<{ meetingId: number }>()
+const meetingId = toRef(props, 'meetingId')
 const { agenda } = useAgenda(meetingId)
 const { meetingRooms } = useRooms(meetingId)
 
