@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { map, range } from 'itertools'
-import { computed, toRef } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { onKeyStroke } from '@vueuse/core'
 
@@ -33,7 +33,6 @@ const authStore = useAuthStore()
 const { speakerApi } = useSpeakerStore()
 
 const meetingId = useMeetingId()
-const listId = computed(() => props.listId)
 const {
   canStartSpeaker,
   speakerSystem,
@@ -42,8 +41,11 @@ const {
   startSpeaker,
   stopSpeaker,
   undoSpeaker
-} = useSpeakerList(toRef(props, 'listId'))
-const { currentSpeaker, speakerGroups } = useSpeakerGroups(listId, t)
+} = useSpeakerList(() => props.listId)
+const { currentSpeaker, speakerGroups } = useSpeakerGroups(
+  () => props.listId,
+  t
+)
 const { handler } = useErrorHandler({ target: 'dialog' })
 
 /**

@@ -35,7 +35,6 @@ watch(contentRef, (el) => {
 })
 useAutoScroll(scrollEl, { initialDelay: 1_500 })
 
-const currentPollId = computed(() => props.pollId)
 const roomId = useRoomId()
 const { meetingRoom } = useRoom(roomId)
 const {
@@ -48,7 +47,7 @@ const {
   proposals,
   resultComponent,
   voteComponent
-} = usePoll(currentPollId)
+} = usePoll(() => props.pollId)
 
 const complete = computed(() => {
   if (!pollStatus.value) return false

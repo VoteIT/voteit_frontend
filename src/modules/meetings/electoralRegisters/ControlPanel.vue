@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, toRef } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { dialogAlert } from '@/utils'
@@ -13,9 +13,8 @@ import { iterErAttributes } from './utils'
 
 const { t } = useI18n()
 const props = defineProps<{ meetingId: number }>()
-const meetingId = toRef(props, 'meetingId')
-const { meeting } = useMeeting(meetingId)
-const { availableErMethods, erMethodLocked } = useElectoralRegisters(meetingId)
+const { meeting } = useMeeting(() => props.meetingId)
+const { availableErMethods, erMethodLocked } = useElectoralRegisters(() => props.meetingId)
 
 const currentName = computed({
   get() {
@@ -24,7 +23,7 @@ const currentName = computed({
   async set(name) {
     if (name === meeting.value?.er_policy_name) return
     try {
-      await meetingType.api.patch(meetingId.value, { er_policy_name: name })
+      await meetingType.api.patch(props.meetingId, { er_policy_name: name })
     } catch (e) {
       if (e instanceof NetworkError)
         return dialogAlert('Could not reach server')

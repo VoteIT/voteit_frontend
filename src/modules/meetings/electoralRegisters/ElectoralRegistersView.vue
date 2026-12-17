@@ -7,7 +7,6 @@ import {
   reactive,
   ref,
   shallowRef,
-  toRef,
   watch
 } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -40,19 +39,18 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const { getRoleUserIds } = meetingType.useContextRoles()
-const meetingId = toRef(props, 'meetingId')
-const { isModerator, isOngoingMeeting } = useMeeting(meetingId)
+const { isModerator, isOngoingMeeting } = useMeeting(() => props.meetingId)
 const {
   sortedRegisters,
   currentElectoralRegister,
   erMethod,
   erMethodWeighted,
   erMethodAllowsManual
-} = useElectoralRegisters(meetingId)
+} = useElectoralRegisters(() => props.meetingId)
 const { getErMethod } = useERStore()
 const { anyPoll, filterPolls } = usePollStore()
 
-useMeetingTitle(meetingId, t('electoralRegister.plural'))
+useMeetingTitle(() => props.meetingId, t('electoralRegister.plural'))
 
 /**
  * The open register panel, initially from ?er=<pk> (e.g. linked from a poll).
@@ -294,7 +292,7 @@ async function triggerERCreation() {
   try {
     await electoralRegisterType.api.listAction(
       'trigger-create',
-      { meeting: meetingId.value },
+      { meeting: props.meetingId },
       {
         // 201 means a register was created, any other 2xx that it was already
         // up to date. Failures stay with the catch below — this hook also runs

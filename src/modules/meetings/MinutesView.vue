@@ -5,7 +5,6 @@ import {
   reactive,
   ref,
   shallowRef,
-  toRef,
   useTemplateRef,
   watch
 } from 'vue'
@@ -78,9 +77,8 @@ const SETTING_DEFAULTS = {
 } as const
 
 const { t } = useI18n()
-const meetingId = toRef(props, 'meetingId')
-const { isFinishedMeeting, meeting } = useMeeting(meetingId)
-const { agenda } = useAgenda(meetingId)
+const { isFinishedMeeting, meeting } = useMeeting(() => props.meetingId)
+const { agenda } = useAgenda(() => props.meetingId)
 const { getAiProposals } = useProposalStore()
 const groupStore = useGroupStore()
 const { handled } = useErrorHandler({ target: 'dialog' })
@@ -101,7 +99,7 @@ async function copyDocument() {
 
 const baseSetting = ref<keyof typeof SETTING_DEFAULTS | null>(null)
 useMeetingTitle(
-  meetingId,
+  () => props.meetingId,
   computed(() =>
     baseSetting.value === 'minutes'
       ? t('minutes.minutes')
@@ -133,12 +131,12 @@ const loadingBodies = ref(false)
 
 async function loadAgendaBodies() {
   if (agendaBodies.value || loadingBodies.value) return
-  const meeting = meetingId.value
+  const meeting = props.meetingId
   loadingBodies.value = true
   const items = await handled(() =>
     agendaItemType.api.list<AgendaBody[]>({ meeting })
   )
-  if (meeting !== meetingId.value) return // Response for a meeting we left
+  if (meeting !== props.meetingId) return // Response for a meeting we left
   loadingBodies.value = false
   if (items) agendaBodies.value = new Map(items.map((ai) => [ai.pk, ai.body]))
   else settings.showAgendaBody = false
@@ -150,7 +148,7 @@ watch(
     if (show) loadAgendaBodies()
   }
 )
-watch(meetingId, () => {
+watch(() => props.meetingId, () => {
   agendaBodies.value = null
   loadingBodies.value = false
   if (settings.showAgendaBody) loadAgendaBodies()

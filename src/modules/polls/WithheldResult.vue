@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import DefaultDialog from '@/components/DefaultDialog.vue'
@@ -15,9 +15,7 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const { handled } = useErrorHandler({ target: 'dialog' })
-const { canChangeState, resultComponent, poll } = usePoll(
-  computed(() => props.pollId)
-)
+const { canChangeState, resultComponent, poll } = usePoll(() => props.pollId)
 
 async function publishNow() {
   if (!poll.value) return

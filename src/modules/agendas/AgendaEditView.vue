@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref, shallowReactive, toRef, watch } from 'vue'
+import { computed, ref, shallowReactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { dialogAlert, dialogQuery, tagify } from '@/utils'
@@ -31,10 +31,9 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const agendaTag = ref<string | undefined>(undefined)
-const meetingId = toRef(props, 'meetingId')
-const { isModerator, meeting } = useMeeting(meetingId)
+const { isModerator, meeting } = useMeeting(() => props.meetingId)
 const { createAgendaItem } = useAgendaStore()
-const { agenda, filteredAgenda } = useAgenda(meetingId, agendaTag)
+const { agenda, filteredAgenda } = useAgenda(() => props.meetingId, agendaTag)
 const { getState, getStateList } = agendaItemType.sm
 
 const setableStates = computed(() =>
@@ -45,7 +44,7 @@ const { handled, handler } = useErrorHandler({
 })
 
 usePermission(isModerator, { to: computed(() => ({ name: 'meeting' })) })
-useMeetingTitle(meetingId, t('agenda.agenda'))
+useMeetingTitle(() => props.meetingId, t('agenda.agenda'))
 
 const pages = shallowReactive({
   current: 1,
@@ -68,7 +67,7 @@ async function addAgendaItem() {
   adding.submitting = true
   adding.error = ''
   try {
-    const { pk } = await createAgendaItem(meetingId.value, adding.title)
+    const { pk } = await createAgendaItem(props.meetingId, adding.title)
     goToAgendaItem(pk)
     adding.title = ''
   } catch {
@@ -141,7 +140,7 @@ async function deleteSelected() {
   bulkChanging.value = true
   await handled(() =>
     agendaItemType.api.listAction('bulk-delete', {
-      meeting: meetingId.value,
+      meeting: props.meetingId,
       agenda_items: bulkEdit.selected
     })
   )
@@ -157,7 +156,7 @@ async function patchSelected(data: Partial<AgendaItem>) {
   bulkChanging.value = true
   await handled(() =>
     agendaItemType.api.listAction('bulk-change', {
-      meeting: meetingId.value,
+      meeting: props.meetingId,
       agenda_items: bulkEdit.selected,
       ...data
     })

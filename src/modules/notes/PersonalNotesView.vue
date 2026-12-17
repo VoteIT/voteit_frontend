@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { sorted } from 'itertools'
-import { computed, shallowReactive, shallowRef, toRef, watch } from 'vue'
+import { computed, shallowReactive, shallowRef, watch } from 'vue'
 
 import { dialogAlert } from '@/utils'
 import { cols } from '@/utils/defaults'
@@ -24,9 +24,8 @@ const props = defineProps<{
   meetingId: number
 }>()
 
-const meetingId = toRef(props, 'meetingId')
-const { meeting } = useMeeting(meetingId)
-const { agenda } = useAgenda(meetingId)
+const { meeting } = useMeeting(() => props.meetingId)
+const { agenda } = useAgenda(() => props.meetingId)
 const { getProposal } = useProposalStore()
 const store = useNotesStore()
 
@@ -92,11 +91,11 @@ function* iterAgendaItems() {
 
 const aiPartitioned = computed(() => [...iterAgendaItems()])
 
-watch(meetingId, fetchNotes, { immediate: true })
+watch(() => props.meetingId, fetchNotes, { immediate: true })
 
 async function deleteAll() {
   try {
-    await noteType.api.listAction('delete-all', { meeting: meetingId.value })
+    await noteType.api.listAction('delete-all', { meeting: props.meetingId })
     personalNotes.value = []
   } catch {
     dialogAlert('Deleting notes failed')

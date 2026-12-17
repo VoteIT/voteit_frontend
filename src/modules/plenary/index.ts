@@ -1,5 +1,3 @@
-import { toRef } from 'vue'
-
 import { orderBy, titleSorter } from '@/utils'
 
 import { agendaMenuPlugins } from '../agendas/registry'
@@ -17,7 +15,7 @@ import './router'
 function checkActive(meeting: Meeting) {
   return (
     !!isModerator(meeting) &&
-    !!useRooms(toRef(meeting, 'pk')).meetingRooms.value.length
+    !!useRooms(meeting.pk).meetingRooms.value.length
   )
 }
 
@@ -26,8 +24,8 @@ type OptionalAIContext = Omit<GetItemsContext, 'agendaItem'> &
   Partial<Pick<GetItemsContext, 'agendaItem'>>
 
 function getItems({ agendaItem, meeting, t }: OptionalAIContext) {
-  const { meetingRooms } = useRooms(toRef(meeting, 'pk'))
-  const firstAI = useAgenda(toRef(meeting, 'pk')).agenda.value[0]?.pk
+  const { meetingRooms } = useRooms(meeting.pk)
+  const firstAI = useAgenda(meeting.pk).agenda.value[0]?.pk
   if (!firstAI) return [] // There is no Agenda for this meeting
   function getRoomMenu(room: IMeetingRoom, title: string) {
     return {

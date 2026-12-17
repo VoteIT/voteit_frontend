@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { flatmap, sorted } from 'itertools'
-import { computed, provide, reactive, shallowRef, toRef, watch } from 'vue'
+import { computed, provide, reactive, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { dialogAlert, dialogQuery, getFullName, minTime } from '@/utils'
@@ -44,11 +44,10 @@ import { TagClickHandlerKey, TagsKey } from './useTags'
 const props = defineProps<{ meetingId: number }>()
 
 const { t } = useI18n()
-const meetingId = toRef(props, 'meetingId')
-const { meeting } = useMeeting(meetingId)
-const { meetingGroups, canChangeMeeting } = useMeetingGroups(meetingId)
+const { meeting } = useMeeting(() => props.meetingId)
+const { meetingGroups, canChangeMeeting } = useMeetingGroups(() => props.meetingId)
 const authStore = useAuthStore()
-const { getUser } = useUserDetails(meetingId)
+const { getUser } = useUserDetails(() => props.meetingId)
 const rules = useRules(t)
 
 const groupFilter = reactive<{
@@ -160,7 +159,7 @@ async function createGroups(data: { groups: string }) {
     meetingGroupType.api.listAction<{ created: number; updated: number }>(
       'bulk-create',
       {
-        meeting: meetingId.value,
+        meeting: props.meetingId,
         ...data
       }
     ),
@@ -187,7 +186,7 @@ async function createGroup(data: Partial<MeetingGroup>) {
   if (!authStore.user) throw new Error('User not authenticated')
   await meetingGroupType.api.add({
     ...emptyVotesToNull(data),
-    meeting: meetingId.value
+    meeting: props.meetingId
     // body: '',
     // tags: [],
   })
@@ -294,7 +293,7 @@ const deleteSelected = handler(async () => {
     await meetingGroupType.api.listAction<BulkDeleteGroupsResult>(
       'bulk-delete',
       {
-        meeting: meetingId.value,
+        meeting: props.meetingId,
         pks: selected.value
       }
     )

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, reactive, shallowRef, toRef, watch } from 'vue'
+import { computed, reactive, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useTitle } from '@vueuse/core'
 
@@ -29,7 +29,7 @@ const { t } = useI18n()
 const editing = shallowRef(false)
 const saving = shallowRef(false)
 const { meeting, canChange, isModerator } = useMeeting(
-  toRef(props, 'meetingId')
+  () => props.meetingId
 )
 const rules = useRules(t)
 

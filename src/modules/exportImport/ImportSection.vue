@@ -5,7 +5,6 @@ import {
   ref,
   type Ref,
   shallowRef,
-  toRef,
   watch
 } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -28,10 +27,9 @@ import useExportImport from './useExportImport'
 
 const { t } = useI18n()
 const props = defineProps<{ meetingId: number }>()
-const meetingId = toRef(props, 'meetingId')
 const { handled, handleRestError } = useErrorHandler({ target: 'dialog' })
-const { agenda } = useAgenda(meetingId)
-const { meetingGroups } = useMeetingGroups(meetingId)
+const { agenda } = useAgenda(() => props.meetingId)
+const { meetingGroups } = useMeetingGroups(() => props.meetingId)
 const meetingStore = useMeetingStore()
 const proposalStore = useProposalStore()
 const reactionStore = useReactionStore()
@@ -79,7 +77,7 @@ const loadingMeetings = ref(false)
 const cloneMeetings = computed(() =>
   meetingStore.moderatedMeetings
     .filter(
-      (m) => m.pk !== meetingId.value && !UNCLONEABLE_STATES.has(m.state)
+      (m) => m.pk !== props.meetingId && !UNCLONEABLE_STATES.has(m.state)
     )
     .map((m) => ({
       title: m.title,
@@ -282,7 +280,7 @@ const importWarnings = computed<ImportWarning[]>(() => {
   if (showProposals.value) {
     const existingPropIds = new Set(
       proposalStore
-        .filterProposals((p) => p.m === meetingId.value)
+        .filterProposals((p) => p.m === props.meetingId)
         .map((p) => p.prop_id)
     )
     const proposalMatches = preview.agenda_items
@@ -303,7 +301,7 @@ const importWarnings = computed<ImportWarning[]>(() => {
 
   // 3. Buttons: same title, but a differing color/target/icon
   if (showButtons.value) {
-    const existingButtons = reactionStore.getMeetingButtons(meetingId.value)
+    const existingButtons = reactionStore.getMeetingButtons(props.meetingId)
     const buttonMatches = preview.reaction_buttons
       .filter((button) => {
         const match = existingButtons.find(
@@ -473,8 +471,8 @@ async function runPreview() {
   try {
     previewResult.value = normalizePreview(
       sourceMeetingId.value !== null
-        ? await previewClone(meetingId.value, sourceMeetingId.value)
-        : await previewYamlImport(meetingId.value, file.value!)
+        ? await previewClone(props.meetingId, sourceMeetingId.value)
+        : await previewYamlImport(props.meetingId, file.value!)
     )
   } catch (e) {
     handleRestError(e)
@@ -491,8 +489,8 @@ async function runImport() {
   await handled(async () => {
     const options = valuesFor('clear', 'import', 'include')
     if (sourceMeetingId.value !== null)
-      await confirmClone(meetingId.value, sourceMeetingId.value, options)
-    else await confirmYamlImport(meetingId.value, file.value!, options)
+      await confirmClone(props.meetingId, sourceMeetingId.value, options)
+    else await confirmYamlImport(props.meetingId, file.value!, options)
     importDone.value = true
   })
   frozenWarnings.value = null

@@ -53,34 +53,31 @@ const { t } = useI18n()
 
 provide(LastReadKey, ref(new Date()))
 
-const meetingId = toRef(props, 'meetingId')
-const { isModerator } = useMeeting(meetingId)
-const agendaId = toRef(props, 'agendaId')
-const roomId = toRef(props, 'roomId')
+const { isModerator } = useMeeting(() => props.meetingId)
 const currentTab = toRef(props, 'tab')
-const { meetingAndAiOngoing } = useAgendaItem(agendaId)
+const { meetingAndAiOngoing } = useAgendaItem(() => props.agendaId)
 const {
   hasSpeakerLists,
   isBroadcasting,
   meetingRoom,
   roomOpenPoll,
   handleBroadcast
-} = useRoom(roomId)
-const { systemActiveList } = useSpeakerSystem(roomId, agendaId)
+} = useRoom(() => props.roomId)
+const { systemActiveList } = useSpeakerSystem(() => props.roomId, () => props.agendaId)
 
 const { isBroadcastingAI, stateFilter, selectedProposals, getPlenaryRoute } =
-  usePlenary(roomId, agendaId)
+  usePlenary(() => props.roomId, () => props.agendaId)
 const { countAiProposals } = useProposalStore()
 const { getAiPolls, getPollMethod, getPollStatus } = usePollStore()
 
-useMeetingTitle(meetingId, t('plenary.view'))
+useMeetingTitle(() => props.meetingId, t('plenary.view'))
 
 function getStateProposalCount(state: ProposalState) {
-  return countAiProposals(agendaId.value, (p) => p.state === state)
+  return countAiProposals(props.agendaId, (p) => p.state === state)
 }
 
 function getActiveAIRoute(agendaItem?: number | null) {
-  if (agendaItem && agendaItem !== agendaId.value)
+  if (agendaItem && agendaItem !== props.agendaId)
     return getPlenaryRoute({
       tab: currentTab.value,
       aid: agendaItem
@@ -110,7 +107,7 @@ function pollStateToItems(state: PollState) {
   const wfState = pollType.sm.getState(state)
   if (!wfState) throw new Error(`Unknown poll state '${state}'`)
 
-  return getAiPolls(agendaId.value, state).map((poll) => {
+  return getAiPolls(props.agendaId, state).map((poll) => {
     const active = state === PollState.Ongoing
     return {
       active,
@@ -238,7 +235,7 @@ const otherPollMethodItem = computed(() => {
 })
 
 const ongoingPollCount = computed(
-  () => getAiPolls(agendaId.value, PollState.Ongoing).length
+  () => getAiPolls(props.agendaId, PollState.Ongoing).length
 )
 
 function getSplitSubtitle() {

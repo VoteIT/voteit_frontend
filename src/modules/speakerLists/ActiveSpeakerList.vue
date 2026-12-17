@@ -27,7 +27,7 @@ const {
   systemActiveListId,
   speakerSystem: system,
   currentSpeakerQueue: queue
-} = useSpeakerSystem(computed(() => props.room))
+} = useSpeakerSystem(() => props.room)
 const { currentSpeaker, speakerGroups } = useSpeakerGroups(
   systemActiveListId,
   t

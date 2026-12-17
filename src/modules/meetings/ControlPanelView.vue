@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { sorted } from 'itertools'
-import { computed, ref, toRef, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import usePermission from '@/composables/usePermission'
@@ -20,11 +20,10 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
-const meetingId = toRef(props, 'meetingId')
-const { isModerator, meeting } = useMeeting(meetingId)
-const { requiresAttention } = useControlPanelAttention(meetingId)
+const { isModerator, meeting } = useMeeting(() => props.meetingId)
+const { requiresAttention } = useControlPanelAttention(() => props.meetingId)
 
-useMeetingTitle(meetingId, t('settings'))
+useMeetingTitle(() => props.meetingId, t('settings'))
 usePermission(isModerator, { to: computed(() => ({ name: 'meeting' })) })
 
 const panelPlugins = computed(() => {

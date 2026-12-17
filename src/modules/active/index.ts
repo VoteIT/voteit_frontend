@@ -1,5 +1,3 @@
-import { toRef } from 'vue'
-
 import { countMatching } from '@/utils'
 import {
   meetingGroupTablePlugins,
@@ -41,7 +39,7 @@ meetingRolePlugins.register({
   contentType: 'meeting',
   id: COMPONENT_NAME,
   transform(columns, meeting) {
-    const { activeUserIds } = useActive(toRef(meeting, 'pk'))
+    const { activeUserIds } = useActive(meeting.pk)
     return [
       ...columns,
       {
@@ -71,8 +69,7 @@ meetingGroupTablePlugins.register({
   transform(columns, meeting) {
     if (![MeetingState.Upcoming, MeetingState.Ongoing].includes(meeting.state))
       return columns
-    const meetingId = toRef(meeting, 'pk')
-    const { checkActive } = useActive(meetingId)
+    const { checkActive } = useActive(meeting.pk)
     return [
       ...columns,
       {

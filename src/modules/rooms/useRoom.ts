@@ -65,7 +65,7 @@ export default function useRoom(roomId: MaybeRefOrGetter<number>) {
    * Use this to react and open selected poll in real-time view.
    */
   const { poll: roomOpenPoll } = usePoll(
-    computed(() => meetingRoom.value?.poll ?? 0)
+    () => meetingRoom.value?.poll ?? undefined
   )
 
   async function setOpen(open: boolean) {

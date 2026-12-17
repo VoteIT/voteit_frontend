@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { DATETIME_SHORT, formatDate } from '@/utils/dates'
-import { computed, ref, shallowRef, toRef, watch } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
@@ -38,7 +38,6 @@ const props = defineProps<{
 const { t } = useI18n()
 const { handled } = useErrorHandler({ target: 'dialog' })
 const router = useRouter()
-const pollId = toRef(props, 'pollId')
 const {
   approved,
   denied,
@@ -62,9 +61,8 @@ const {
   nextUnvoted,
   pollPlugin,
   voteCount
-} = usePoll(pollId)
-const meetingId = toRef(props, 'meetingId')
-const { meeting } = useMeeting(meetingId)
+} = usePoll(() => props.pollId)
+const { meeting } = useMeeting(() => props.meetingId)
 const { getAgendaItem } = useAgendaStore()
 const agendaItem = computed(
   () => poll.value && getAgendaItem(poll.value.agenda_item)
@@ -85,7 +83,7 @@ const subscribeAgendaItem = computed(() => {
 })
 useChannel(agendaItemChannel, subscribeAgendaItem)
 useMeetingTitle(
-  meetingId,
+  () => props.meetingId,
   computed(() => poll.value?.title ?? t('poll.poll', 2))
 )
 

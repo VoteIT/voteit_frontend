@@ -10,7 +10,7 @@ const props = defineProps<{
   group: MeetingGroup & { memberships: GroupMembership[] }
 }>()
 
-const { activeUserIds } = useActive(computed(() => props.group.meeting))
+const { activeUserIds } = useActive(() => props.group.meeting)
 
 const roleMemberships = computed(() =>
   props.group.memberships.filter(isRoleMembership)

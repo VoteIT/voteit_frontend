@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { sorted } from 'itertools'
-import { computed, toRef } from 'vue'
+import { computed } from 'vue'
 
 import useAgenda from '../agendas/useAgenda'
 import useRooms from './useRooms'
 
 const props = defineProps<{ meetingId: number }>()
-const meetingId = toRef(props, 'meetingId')
-const { agenda } = useAgenda(meetingId)
-const { meetingRooms } = useRooms(meetingId)
+const { agenda } = useAgenda(() => props.meetingId)
+const { meetingRooms } = useRooms(() => props.meetingId)
 
 const sortedRooms = computed(() => {
   const aid = agenda.value.at(0)?.pk
@@ -21,7 +20,7 @@ const sortedRooms = computed(() => {
         ? {
             name: 'room:broadcast',
             params: {
-              id: meetingId.value,
+              id: props.meetingId,
               roomId: pk,
               aid
             }

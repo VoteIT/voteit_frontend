@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { toRef } from 'vue'
-
 import { dialogAlert } from '@/utils'
 
 import useRequiredComponent from './useRequiredComponent'
@@ -19,7 +17,10 @@ const {
   warnRequired,
   addComponent,
   setComponentState
-} = useRequiredComponent(toRef(props, 'meetingId'), props.componentName)
+} = useRequiredComponent(
+  () => props.meetingId,
+  props.componentName
+)
 
 async function setActive(state: boolean) {
   try {

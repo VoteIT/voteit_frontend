@@ -1,5 +1,3 @@
-import { toRef } from 'vue'
-
 import { getApiLink } from '@/utils/restApi'
 import { RoleMatrixColumn } from '@/components/types'
 import { noValidation, registerValidator } from '@/composables/useStateMachine'
@@ -149,7 +147,7 @@ meetingRolePlugins.register({
 meetingInviteAnnotationPlugins.register({
   id: 'group',
   getPossibleValues(meeting) {
-    const { meetingGroups } = useMeetingGroups(toRef(meeting, 'pk'))
+    const { meetingGroups } = useMeetingGroups(meeting.pk)
     return meetingGroups.value.map((g) => ({
       value: g.groupid,
       description: g.title

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, toRef } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useClipboard } from '@vueuse/core'
 
@@ -21,8 +21,7 @@ const NON_MODIFIABLE_ROLES = Object.freeze([
 
 const { t } = useI18n()
 const props = defineProps<{ meetingId: number }>()
-const meetingId = toRef(props, 'meetingId')
-const { meeting, meetingDialect, meetingJoinUrl } = useMeeting(meetingId)
+const { meeting, meetingDialect, meetingJoinUrl } = useMeeting(() => props.meetingId)
 const { handled } = useErrorHandler({ target: 'dialog' })
 const {
   accessPolicies,
@@ -31,7 +30,7 @@ const {
   deletePolicy,
   setActive,
   setRoles
-} = useAccessPolicies(meetingId)
+} = useAccessPolicies(() => props.meetingId)
 
 function translateAP(ap: AccessPolicyType): {
   description: string
@@ -61,7 +60,7 @@ const annotatedPolicies = computed(() => {
 
 async function addAutomaticAccess() {
   await addPolicy({
-    meeting: meetingId.value,
+    meeting: props.meetingId,
     name: AccessPolicyType.Automatic,
     roles_given: [MeetingRole.Participant]
   })
@@ -76,7 +75,7 @@ const meetingListed = computed<boolean>({
   async set(value) {
     await handled(
       () =>
-        meetingType.api.patch(meetingId.value, {
+        meetingType.api.patch(props.meetingId, {
           visible_in_lists: value
         }),
       'visible_in_lists'

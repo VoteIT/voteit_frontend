@@ -62,7 +62,7 @@ const {
   systemActiveList,
   setActiveList
 } = useSpeakerSystem(
-  computed(() => props.room),
+  () => props.room,
   agendaId
 )
 

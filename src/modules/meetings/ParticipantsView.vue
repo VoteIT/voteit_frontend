@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, reactive, toRef } from 'vue'
+import { computed, reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
@@ -38,25 +38,24 @@ const { t } = useI18n()
 const router = useRouter()
 const { handler } = useErrorHandler({ target: 'dialog' })
 const authStore = useAuthStore()
-const meetingId = toRef(props, 'meetingId')
 const { meetingDialect, canChangeRoles, canViewMeetingInvite } =
-  useMeeting(meetingId)
+  useMeeting(() => props.meetingId)
 const { getUserIds } = meetingType.useContextRoles()
-const { getUser } = useUserDetails(meetingId)
-const { hasSpeakerSystems } = useSpeakerSystems(meetingId)
+const { getUser } = useUserDetails(() => props.meetingId)
+const { hasSpeakerSystems } = useSpeakerSystems(() => props.meetingId)
 const orgStore = useOrgStore()
 
-useMeetingTitle(meetingId, t('meeting.participants'))
+useMeetingTitle(() => props.meetingId, t('meeting.participants'))
 
 function getDownloadUrl(type: 'csv' | 'json') {
-  return getApiLink(`export-participants/${meetingId.value}/${type}/`)
+  return getApiLink(`export-participants/${props.meetingId}/${type}/`)
 }
 
 const matrixCols = DEFAULT_ROLE_ORDER.slice(1)
 
 const addRole = handler(
   (user: number, role: string) =>
-    meetingType.addRoles(meetingId.value, user, role),
+    meetingType.addRoles(props.meetingId, user, role),
   'roles'
 )
 
@@ -96,7 +95,7 @@ async function removeConfirm(userPk: number, role?: MeetingRole) {
   return true
 }
 
-const participantIds = computed(() => new Set(getUserIds(meetingId.value)))
+const participantIds = computed(() => new Set(getUserIds(props.meetingId)))
 function userDisabledReason({ pk }: IUser): string | undefined {
   if (participantIds.value.has(pk)) return t('meeting.alreadyParticipant')
 }
@@ -150,7 +149,7 @@ const participantFilter = reactive<{
 })
 
 // Allow group role filtering
-const { groupRoles } = useMeetingGroups(meetingId)
+const { groupRoles } = useMeetingGroups(() => props.meetingId)
 const { anyGroupMembership } = useGroupStore()
 const groupRoleItems = computed(() =>
   groupRoles.value.map((gr) => ({ value: gr.pk, title: gr.title }))
@@ -169,7 +168,7 @@ function filterParticipants(_value: unknown, _query: string, item: any) {
     groupRoles.every((r) =>
       anyGroupMembership(
         (gm) =>
-          gm.m === meetingId.value && gm.role === r && gm.user === item.raw.user
+          gm.m === props.meetingId && gm.role === r && gm.user === item.raw.user
       )
     )
   )

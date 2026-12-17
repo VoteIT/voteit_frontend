@@ -18,7 +18,7 @@ const props = defineProps<{
   list: SpeakerList
 }>()
 
-const { speakerHistory } = useSpeakerList(computed(() => props.list.pk))
+const { speakerHistory } = useSpeakerList(() => props.list.pk)
 
 const speakerHistoryExpanded = ref(false)
 const speakerHistoryExpandable = computed(

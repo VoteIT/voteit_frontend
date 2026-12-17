@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, shallowRef, toRef, watchEffect } from 'vue'
+import { computed, shallowRef, watchEffect } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { cols } from '@/utils/defaults'
@@ -33,7 +33,7 @@ const props = defineProps<{
 
 const { handled } = useErrorHandler({ target: 'dialog' })
 const authStore = useAuthStore()
-const { meetingRoute } = useMeeting(toRef(props, 'meetingId'))
+const { meetingRoute } = useMeeting(() => props.meetingId)
 const { getMeeting } = useMeetingStore()
 useMeetings()
 const router = useRouter()

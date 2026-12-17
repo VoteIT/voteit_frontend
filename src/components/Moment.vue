@@ -32,7 +32,7 @@ const props = defineProps<{
 const { t } = useI18n()
 
 const { dateTime, serverNow } = useServerDateTime(
-  computed(() => props.date),
+  () => props.date,
   !props.future
 )
 const fromNow = ref('')

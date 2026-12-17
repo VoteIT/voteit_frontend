@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, shallowRef, toRef, watch } from 'vue'
+import { computed, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import useMeeting from '../meetings/useMeeting'
@@ -15,9 +15,8 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
-const meetingId = toRef(props, 'meetingId')
-const { meeting } = useMeeting(meetingId)
-useMeetingTitle(meetingId, t('poll.all'))
+const { meeting } = useMeeting(() => props.meetingId)
+useMeetingTitle(() => props.meetingId, t('poll.all'))
 
 const pollStatesOpen = shallowRef(
   (history.state.pollStatesOpen as PollState[]) || [PollState.Ongoing]

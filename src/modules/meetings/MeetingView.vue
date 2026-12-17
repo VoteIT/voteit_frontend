@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, onBeforeUnmount, toRef } from 'vue'
+import { computed, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { openDialogEvent } from '@/utils/events'
@@ -28,10 +28,9 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const authStore = useAuthStore()
-const meetingId = toRef(props, 'meetingId')
-const { canViewMeeting, meeting, userRoles } = useMeeting(meetingId)
+const { canViewMeeting, meeting, userRoles } = useMeeting(() => props.meetingId)
 
-const { groupRoles, userGroups } = useMeetingGroups(meetingId)
+const { groupRoles, userGroups } = useMeetingGroups(() => props.meetingId)
 
 function nonParticipantRole(role: MeetingRole) {
   return role !== MeetingRole.Participant

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, provide, shallowRef, toRef } from 'vue'
+import { computed, onBeforeUnmount, provide, shallowRef } from 'vue'
 import { ReadonlyViewKey } from '@/injectionKeys'
 import { useI18n } from 'vue-i18n'
 
@@ -33,8 +33,7 @@ const props = defineProps<{
 const { t } = useI18n()
 
 const { getAgendaItem } = useAgendaStore()
-const meetingId = toRef(props, 'meetingId')
-const { meeting } = useMeeting(meetingId)
+const { meeting } = useMeeting(() => props.meetingId)
 const { highlightedProposals, meetingRoom, passiveMode, textSize } = useRoom(
   () => props.roomId
 )
@@ -49,7 +48,7 @@ useChannel(
   agendaItemChannel,
   computed(() => meetingRoom.value?.agenda_item || undefined) // null not acceptable in useChannel
 )
-useMeetingTitle(meetingId, t('room.realTime'))
+useMeetingTitle(() => props.meetingId, t('room.realTime'))
 
 const targetTime = computed(() => {
   if (!meetingRoom.value?.body) return

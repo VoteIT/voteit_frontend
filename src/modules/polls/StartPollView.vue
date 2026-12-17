@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref, shallowRef, toRef, watch } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
@@ -37,9 +37,8 @@ const props = defineProps<{
 const { t } = useI18n()
 const router = useRouter()
 const { getAiProposals } = useProposalStore()
-const meetingId = toRef(props, 'meetingId')
-const { isModerator, meetingRoute } = useMeeting(meetingId)
-const { agenda } = useAgenda(meetingId)
+const { isModerator, meetingRoute } = useMeeting(() => props.meetingId)
+const { agenda } = useAgenda(() => props.meetingId)
 const { agendaItem, meetingAndAiOngoing, nextPollTitle } = useAgendaItem(
   () => props.agendaId ?? NaN
 )
@@ -47,7 +46,7 @@ const { handled } = useErrorHandler({ target: 'dialog' })
 
 usePermission(isModerator, { to: meetingRoute }) // TODO canAddPoll might be different in the future
 
-useMeetingTitle(meetingId, t('poll.start'))
+useMeetingTitle(() => props.meetingId, t('poll.start'))
 
 const selectedProposalIds = shallowRef<number[]>([])
 function getPollableProposals(agendaItem: number) {
@@ -160,7 +159,7 @@ async function createPoll(
   const pollData: PollStartData = {
     ...poll,
     agenda_item: props.agendaId,
-    meeting: meetingId.value,
+    meeting: props.meetingId,
     proposals: [...selectedProposalIds.value],
     method_name: methodSelected.value,
     start

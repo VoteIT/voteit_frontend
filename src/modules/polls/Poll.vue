@@ -36,7 +36,7 @@ const {
   isFinished,
   pollMethodName,
   voteCount
-} = usePoll(computed(() => props.poll.pk))
+} = usePoll(() => props.poll.pk)
 
 const pollStatus = computed(() => getPollStatus(props.poll.pk))
 const pollRoute = computed(() => ({

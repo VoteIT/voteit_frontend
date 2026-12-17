@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, toRef } from 'vue'
+import { computed } from 'vue'
 import { useClipboard } from '@vueuse/core'
 
 import { AccessPolicyType } from '@/contentTypes/types'
@@ -10,9 +10,8 @@ import useAccessPolicies from './useAccessPolicies'
 
 const { copy, copied } = useClipboard()
 const props = defineProps<{ meetingId: number }>()
-const meetingId = toRef(props, 'meetingId')
-const { meetingJoinUrl } = useMeeting(meetingId)
-const { accessPolicies } = useAccessPolicies(meetingId)
+const { meetingJoinUrl } = useMeeting(() => props.meetingId)
+const { accessPolicies } = useAccessPolicies(() => props.meetingId)
 
 const hasAutomatic = computed(() =>
   accessPolicies.value.some(

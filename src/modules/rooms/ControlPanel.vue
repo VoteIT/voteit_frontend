@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, toRef } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { dialogQuery, orderBy, titleSorter } from '@/utils'
@@ -25,9 +25,8 @@ import useErrorHandler from '@/composables/useErrorHandler'
 
 const { t } = useI18n()
 const props = defineProps<{ meetingId: number }>()
-const meetingId = toRef(props, 'meetingId')
-const { agenda } = useAgenda(meetingId)
-const { meetingRooms } = useRooms(meetingId)
+const { agenda } = useAgenda(() => props.meetingId)
+const { meetingRooms } = useRooms(() => props.meetingId)
 const { findSpeakerSystem } = useSpeakerStore()
 const { handler } = useErrorHandler({ target: 'dialog' })
 
@@ -49,7 +48,7 @@ const createOpen = ref(false)
 
 async function createSpeakerSystem(speakerSystem: Partial<SpeakerSystem>) {
   const data = await speakerSystemType.api.add({
-    meeting: meetingId.value,
+    meeting: props.meetingId,
     ...speakerSystem
   })
   return data.pk
@@ -59,13 +58,13 @@ async function create({ room, speakerSystem }: FormData) {
   working.value = true
   try {
     const data = await roomType.api.add({
-      meeting: meetingId.value,
+      meeting: props.meetingId,
       ...room
     })
     if (room.speakers)
       await speakerSystemType.api.add({
         room: data.pk,
-        meeting: meetingId.value,
+        meeting: props.meetingId,
         ...speakerSystem
       })
     createOpen.value = false

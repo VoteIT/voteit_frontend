@@ -56,9 +56,8 @@ const { t } = useI18n()
 const { getAiDiscussions } = useDiscussionStore()
 const { anyAiProposal, getAiProposals } = useProposalStore()
 const { getAiPolls } = usePollStore()
-const meetingId = toRef(props, 'meetingId')
-const { meeting } = useMeeting(meetingId)
-const { agenda } = useAgenda(meetingId)
+const { meeting } = useMeeting(() => props.meetingId)
+const { agenda } = useAgenda(() => props.meetingId)
 const { getAgendaItem, hasNewContent, updateLastRead } = useAgendaStore()
 const agendaId = toRef(props, 'agendaId')
 const {
@@ -105,7 +104,7 @@ const agendaItemExists = computed(() => {
 })
 usePermission(agendaItemExists, { to: { name: 'meeting' } })
 useMeetingTitle(
-  meetingId,
+  () => props.meetingId,
   computed(() => agendaItem.value?.title ?? t('agenda.item'))
 )
 
