@@ -1,4 +1,4 @@
-import { computed, ref, Ref, shallowReactive, watch } from 'vue'
+import { computed, MaybeRefOrGetter, ref, shallowReactive, toValue, watch } from 'vue'
 
 import { minTime } from '@/utils'
 import useAuthStore from '../auth/useAuthStore'
@@ -35,15 +35,15 @@ onMeetingLeave((pk) => {
 
 const dismissedMeetings = shallowReactive(new Set<number>())
 
-export default function useActive(meetingId: Ref<number>) {
+export default function useActive(meetingId: MaybeRefOrGetter<number>) {
   const authStore = useAuthStore()
   const { componentActive } = useMeetingComponent(meetingId, 'active_users')
 
   // If Active component if switched on/off, clear dismissed status.
-  watch(componentActive, () => dismissedMeetings.delete(meetingId.value))
+  watch(componentActive, () => dismissedMeetings.delete(toValue(meetingId)))
 
   function checkActive(user: number) {
-    return !!meetingActiveUsers.get(meetingId.value)?.includes(user)
+    return !!meetingActiveUsers.get(toValue(meetingId))?.includes(user)
   }
 
   const isActive = computed({
@@ -56,7 +56,7 @@ export default function useActive(meetingId: Ref<number>) {
     }
   })
 
-  const isDismissed = computed(() => dismissedMeetings.has(meetingId.value))
+  const isDismissed = computed(() => dismissedMeetings.has(toValue(meetingId)))
   const isBusy = ref(false)
 
   async function setActive(active: boolean) {
@@ -64,19 +64,19 @@ export default function useActive(meetingId: Ref<number>) {
       throw new Error('Must have authenticated user to set active')
     isBusy.value = true
     await minTime(
-      activeUserType.api.action('active', meetingId.value, { active }),
+      activeUserType.api.action('active', toValue(meetingId), { active }),
       2_000
     )
     isBusy.value = false
   }
 
   function dismiss() {
-    dismissedMeetings.add(meetingId.value)
+    dismissedMeetings.add(toValue(meetingId))
   }
 
   return {
     activeUserIds: computed(
-      () => meetingActiveUsers.get(meetingId.value) || []
+      () => meetingActiveUsers.get(toValue(meetingId)) || []
     ),
     componentActive,
     isActive,

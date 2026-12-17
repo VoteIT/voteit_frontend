@@ -1,5 +1,11 @@
 import { filter, ifilter } from 'itertools'
-import { computed, onBeforeMount, Ref, shallowReactive } from 'vue'
+import {
+  computed,
+  MaybeRefOrGetter,
+  onBeforeMount,
+  shallowReactive,
+  toValue
+} from 'vue'
 import { dialogAlert } from '@/utils'
 import ContentType from '@/contentTypes/ContentType'
 import { AccessPolicy, AccessPolicyType } from '@/contentTypes/types'
@@ -70,18 +76,18 @@ export function loadAccessPoliciesQuietly(meeting: number) {
 /**
  * Access policies for a meeting, as currently in store. Doesn't fetch.
  */
-export function useAccessPolicyState(meetingId: Ref<number>) {
+export function useAccessPolicyState(meetingId: MaybeRefOrGetter<number>) {
   const accessPolicies = computed(() =>
-    filter(policyStore.values(), (p) => p.meeting === meetingId.value)
+    filter(policyStore.values(), (p) => p.meeting === toValue(meetingId))
   )
   const hasActivePolicy = computed(() =>
     accessPolicies.value.some((p) => p.active)
   )
-  const isLoaded = computed(() => loadedMeetings.has(meetingId.value))
+  const isLoaded = computed(() => loadedMeetings.has(toValue(meetingId)))
   return { accessPolicies, hasActivePolicy, isLoaded }
 }
 
-export default function useAccessPolicies(meetingId: Ref<number>) {
+export default function useAccessPolicies(meetingId: MaybeRefOrGetter<number>) {
   const { accessPolicies, hasActivePolicy } = useAccessPolicyState(meetingId)
 
   function getContentType(p: Pick<AccessPolicy, 'name'>) {
@@ -132,7 +138,7 @@ export default function useAccessPolicies(meetingId: Ref<number>) {
     }
   }
 
-  onBeforeMount(() => loadAccessPolicies(meetingId.value))
+  onBeforeMount(() => loadAccessPolicies(toValue(meetingId)))
 
   return {
     accessPolicies,

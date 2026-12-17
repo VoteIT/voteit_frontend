@@ -1,4 +1,4 @@
-import { computed, MaybeRef } from 'vue'
+import { computed, MaybeRefOrGetter } from 'vue'
 
 import useMeeting from './useMeeting'
 import { isActiveMeeting } from './rules'
@@ -9,7 +9,7 @@ import useMeetingComponent from './useMeetingComponent'
  * required component is turned off.
  */
 export default function useRequiredComponent(
-  meetingId: MaybeRef<number>,
+  meetingId: MaybeRefOrGetter<number>,
   componentName: string
 ) {
   const { meeting } = useMeeting(meetingId)

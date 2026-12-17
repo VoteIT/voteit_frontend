@@ -1,5 +1,5 @@
 import { first } from 'itertools'
-import { computed, MaybeRef, shallowReactive, unref } from 'vue'
+import { computed, MaybeRefOrGetter, shallowReactive, toValue } from 'vue'
 
 import { meetingComponentType } from './contentTypes'
 import { ComponentBase } from './types'
@@ -12,13 +12,13 @@ meetingComponentType.updateMap(meetingComponents, {
 })
 
 export default function useMeetingComponent<T extends ComponentBase>(
-  meeting: MaybeRef<number>,
+  meeting: MaybeRefOrGetter<number>,
   name: string
 ) {
   const component = computed(() =>
     first(
       meetingComponents.values(),
-      (c) => c.meeting === unref(meeting) && c.component_name === name
+      (c) => c.meeting === toValue(meeting) && c.component_name === name
     )
   )
   const componentActive = computed(() => component.value?.enabled ?? false)
@@ -32,7 +32,7 @@ export default function useMeetingComponent<T extends ComponentBase>(
     const data = await meetingComponentType.api.add({
       component_name: name,
       enabled,
-      meeting: unref(meeting),
+      meeting: toValue(meeting),
       settings
     })
     meetingComponents.set(data.pk, data)

@@ -1,28 +1,28 @@
-import { Ref, computed } from 'vue'
+import { computed, MaybeRefOrGetter, toValue } from 'vue'
 
 import { SpeakerSystemState } from '../speakerLists/types'
 import { isSystemModerator } from '../speakerLists/rules'
 import useSpeakerStore from '../speakerLists/useSpeakerStore'
 import useRoomStore from './useRoomStore'
 
-export default function useRooms(meeting: Ref<number>) {
+export default function useRooms(meeting: MaybeRefOrGetter<number>) {
   const store = useRoomStore()
   const { getSpeakerSystems } = useSpeakerStore()
 
   const meetingRooms = computed(() =>
-    store.filterRooms((r) => r.meeting === meeting.value)
+    store.filterRooms((r) => r.meeting === toValue(meeting))
   )
 
   const activeSpeakerSystems = computed(() =>
     getSpeakerSystems(
-      meeting.value,
+      toValue(meeting),
       (system) => system.state === SpeakerSystemState.Active
     )
   )
-  const allSpeakerSystems = computed(() => getSpeakerSystems(meeting.value))
+  const allSpeakerSystems = computed(() => getSpeakerSystems(toValue(meeting)))
   const managingSpeakerSystems = computed(() =>
     getSpeakerSystems(
-      meeting.value,
+      toValue(meeting),
       (system) =>
         system.state === SpeakerSystemState.Active &&
         !!isSystemModerator(system)

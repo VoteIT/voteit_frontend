@@ -1,5 +1,5 @@
 import { sorted } from 'itertools'
-import { computed, MaybeRef, unref } from 'vue'
+import { computed, MaybeRefOrGetter, toValue } from 'vue'
 
 import useMeetingStore from '../useMeetingStore'
 
@@ -7,14 +7,14 @@ import type { ElectoralRegister } from './types'
 import { hasWeightedVotes } from './utils'
 import useERStore from './useERStore'
 
-export default function useElectoralRegisters(meetingId?: MaybeRef<number>) {
+export default function useElectoralRegisters(meetingId?: MaybeRefOrGetter<number>) {
   const store = useERStore()
   const { getMeeting } = useMeetingStore()
 
   store.fetchErMethods()
 
   const meeting = computed(() => {
-    const meeting = unref(meetingId)
+    const meeting = toValue(meetingId)
     if (!meeting) return
     return getMeeting(meeting)
   })
@@ -49,7 +49,7 @@ export default function useElectoralRegisters(meetingId?: MaybeRef<number>) {
   })
 
   function isMeetingER(er: ElectoralRegister | null): er is ElectoralRegister {
-    return er?.meeting === unref(meetingId)
+    return er?.meeting === toValue(meetingId)
   }
 
   function getWeightInCurrent(user: number) {

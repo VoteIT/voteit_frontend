@@ -1,5 +1,5 @@
 import { filter } from 'itertools'
-import { computed, MaybeRef, shallowReactive, unref } from 'vue'
+import { computed, MaybeRefOrGetter, shallowReactive, toValue } from 'vue'
 
 import { voteTransferType } from '../contentTypes'
 import { GroupMembership, IVoteTransfer } from '../types'
@@ -12,9 +12,9 @@ voteTransferType.updateMap(voteTransfers, {
   moderators: 'meeting'
 })
 
-export default function useVoteTransfers(meeting: MaybeRef<number>) {
+export default function useVoteTransfers(meeting: MaybeRefOrGetter<number>) {
   const transfers = computed(() => {
-    const m = unref(meeting)
+    const m = toValue(meeting)
     return filter(voteTransfers.values(), (vt) => vt.meeting === m)
   })
 
@@ -77,7 +77,7 @@ export default function useVoteTransfers(meeting: MaybeRef<number>) {
   const api = {
     add(source: number, target: number) {
       return voteTransferType.api.add({
-        meeting: unref(meeting),
+        meeting: toValue(meeting),
         source,
         target
       })

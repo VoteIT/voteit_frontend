@@ -1,4 +1,4 @@
-import { computed, Ref } from 'vue'
+import { computed, MaybeRefOrGetter, toValue } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { naturalCompare, orderBy, stripHTML } from '@/utils'
@@ -34,15 +34,16 @@ function sortAlphabetically(proposals: Proposal[]) {
     .map(({ proposal }) => proposal)
 }
 
-export default function usePoll(pollRef: Ref<number | undefined>) {
+export default function usePoll(pollRef: MaybeRefOrGetter<number | undefined>) {
   const { t } = useI18n()
   const { getUserRandomSortValue } = useAuthStore()
   const store = usePollStore()
   const { getProposals } = useProposalStore()
 
-  const poll = computed(() =>
-    typeof pollRef.value === 'number' ? store.getPoll(pollRef.value) : undefined
-  )
+  const poll = computed(() => {
+    const pk = toValue(pollRef)
+    return typeof pk === 'number' ? store.getPoll(pk) : undefined
+  })
   const { electoralRegister, erMethod, erMethodWeighted, totalWeight } =
     useElectoralRegister(computed(() => poll.value?.electoral_register))
   const voteCount = computed(() => {

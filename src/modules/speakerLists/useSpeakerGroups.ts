@@ -1,5 +1,5 @@
 import { enumerate, groupby, map } from 'itertools'
-import { computed, Ref } from 'vue'
+import { computed, MaybeRefOrGetter, toValue } from 'vue'
 import { ComposerTranslation } from 'vue-i18n'
 
 import useMeetingId from '../meetings/useMeetingId'
@@ -11,7 +11,7 @@ import useSpeakerAnnotations from './useSpeakerAnnotations'
 import useSpeakerStore from './useSpeakerStore'
 
 export default function useSpeakerGroups(
-  listId: Ref<number | null>,
+  listId: MaybeRefOrGetter<number | null>,
   t: ComposerTranslation
 ) {
   const { getCurrent } = useSpeakerStore()
@@ -38,8 +38,9 @@ export default function useSpeakerGroups(
   }
 
   const currentSpeaker = computed(() => {
-    if (!listId.value) return
-    const speaker = getCurrent(listId.value)
+    const list = toValue(listId)
+    if (!list) return
+    const speaker = getCurrent(list)
     if (speaker) return annotateSpeaker(speaker)
   })
 
@@ -53,11 +54,12 @@ export default function useSpeakerGroups(
    * ]
    */
   const speakerGroups = computed(() => {
-    if (!speakerSystem.value || !listId.value) return []
+    const list = toValue(listId)
+    if (!speakerSystem.value || !list) return []
     return map(
       groupby(
         enumerate(speakerQueue.value, 1), // Start at position 1
-        getGroupKeyFn(speakerSystem.value, listId.value) // Create a key function
+        getGroupKeyFn(speakerSystem.value, list) // Create a key function
       ),
       ([title, posUsers]) => ({
         title, // groupby key is title

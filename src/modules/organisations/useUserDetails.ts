@@ -1,4 +1,4 @@
-import { isRef, MaybeRef, shallowReactive, unref, watch } from 'vue'
+import { isRef, MaybeRefOrGetter, shallowReactive, toValue, watch } from 'vue'
 
 import { MeetingRoles, OrganisationRoles } from '@/composables/types'
 import restApi from '@/utils/restApi'
@@ -65,20 +65,23 @@ async function fetchMultiple(key: string) {
   if (ctx.queue.size) fetchMultiple(key)
 }
 
-export default function useUserDetails(meetingId?: MaybeRef<number>) {
-  if (isRef(meetingId))
-    watch(meetingId, (_newId, oldId) => {
-      const key = getContextKey(oldId || undefined)
-      const ctx = contextQueues.get(key)
-      if (ctx) {
-        ctx.queue.clear()
-        clearTimeout(ctx.timeout)
+export default function useUserDetails(meetingId?: MaybeRefOrGetter<number>) {
+  if (isRef(meetingId) || typeof meetingId === 'function')
+    watch(
+      () => toValue(meetingId),
+      (_newId, oldId) => {
+        const key = getContextKey(oldId || undefined)
+        const ctx = contextQueues.get(key)
+        if (ctx) {
+          ctx.queue.clear()
+          clearTimeout(ctx.timeout)
+        }
       }
-    })
+    )
 
   function fetchUserDetails(user: number) {
     // Avoid getting participants in several requests by queueing, and setting a short timeout.
-    const ctxId = unref(meetingId) || undefined
+    const ctxId = toValue(meetingId) || undefined
     const key = getContextKey(ctxId)
     const ctx = getOrCreateQueue(key)
     if (!ctx.queue.has(user)) {

@@ -1,4 +1,4 @@
-import { computed, MaybeRef, unref } from 'vue'
+import { computed, MaybeRefOrGetter, toValue } from 'vue'
 
 import useAuthStore from '../auth/useAuthStore'
 
@@ -7,7 +7,7 @@ import { speakerListType } from './contentTypes'
 import { canEnterList, canLeaveList, canStartSpeaker } from './rules'
 import useSpeakerStore from './useSpeakerStore'
 
-export default function useSpeakerList(listId: MaybeRef<number | null>) {
+export default function useSpeakerList(listId: MaybeRefOrGetter<number | null>) {
   const authStore = useAuthStore()
   const {
     getCurrent,
@@ -19,17 +19,17 @@ export default function useSpeakerList(listId: MaybeRef<number | null>) {
   } = useSpeakerStore()
 
   const speakerHistory = computed(() => {
-    const list = unref(listId)
+    const list = toValue(listId)
     if (!list) throw new Error('Speaker history requires list value')
     return getHistory(list)
   })
   const speakerList = computed(() => {
-    const list = unref(listId)
+    const list = toValue(listId)
     return list ? getSpeakerList(list) : undefined
   })
   const userQueue = computed(() => speakerList.value?.queue ?? [])
   const speakerQueue = computed(() => {
-    const list = unref(listId)
+    const list = toValue(listId)
     if (!list) throw new Error('No listID, cant get speaker queue')
     return userQueue.value
       .map((user) => userToSpeaker(list, user))
@@ -43,18 +43,18 @@ export default function useSpeakerList(listId: MaybeRef<number | null>) {
    * Not exported
    */
   const currentSpeaker = computed(() => {
-    const list = unref(listId)
+    const list = toValue(listId)
     if (!list) return
     return getCurrent(list)
   })
 
   function enterList() {
-    const list = unref(listId)
+    const list = toValue(listId)
     if (!list) throw new Error('Enter list requires list id')
     return speakerListType.api.action('enter', list)
   }
   function leaveList() {
-    const list = unref(listId)
+    const list = toValue(listId)
     if (!list) throw new Error('Leave list requires list id')
     return speakerListType.api.action('leave', list)
   }

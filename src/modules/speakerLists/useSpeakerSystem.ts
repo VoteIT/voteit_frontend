@@ -1,4 +1,4 @@
-import { computed, MaybeRef, Ref, unref } from 'vue'
+import { computed, MaybeRefOrGetter, toValue } from 'vue'
 
 import useSpeakerStore from './useSpeakerStore'
 import { canManageSystem } from './rules'
@@ -6,8 +6,8 @@ import useSpeakerList from './useSpeakerList'
 import { speakerSystemType } from './contentTypes'
 
 export default function useSpeakerSystem(
-  room: MaybeRef<number>,
-  agendaItem?: Ref<number>
+  room: MaybeRefOrGetter<number>,
+  agendaItem?: MaybeRefOrGetter<number>
 ) {
   const {
     getCurrent,
@@ -15,7 +15,7 @@ export default function useSpeakerSystem(
     getRoomSpeakerLists,
     getRoomSpeakerSystem
   } = useSpeakerStore()
-  const speakerSystem = computed(() => getRoomSpeakerSystem(unref(room)))
+  const speakerSystem = computed(() => getRoomSpeakerSystem(toValue(room)))
   /**
    * The ID of currently active speaker list on this system
    */
@@ -50,7 +50,7 @@ export default function useSpeakerSystem(
     currentlySpeaking,
     speakerSystem,
     speakerLists: computed(() =>
-      getRoomSpeakerLists(unref(room), agendaItem?.value)
+      getRoomSpeakerLists(toValue(room), toValue(agendaItem))
     ),
     systemActiveList,
     systemActiveListId,

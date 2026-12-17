@@ -1,4 +1,4 @@
-import { Ref, computed, ref } from 'vue'
+import { computed, MaybeRefOrGetter, ref, toValue } from 'vue'
 
 import { parseISO } from '@/utils/dates'
 import { addResponseHook } from '@/utils/restApi'
@@ -40,9 +40,9 @@ function serverNow() {
  * @param adjust A date in the future is taken as a sign that the server clock is
  * ahead of ours. Pass false for dates that are meant to be in the future.
  */
-export default function useServerDateTime(date: Ref<string>, adjust = true) {
+export default function useServerDateTime(date: MaybeRefOrGetter<string>, adjust = true) {
   /** The date in epoch milliseconds */
-  const dateTime = computed(() => parseISO(date.value))
+  const dateTime = computed(() => parseISO(toValue(date)))
   if (adjust) adjustServerAhead(dateTime.value)
 
   return {
