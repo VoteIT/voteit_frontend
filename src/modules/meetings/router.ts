@@ -74,6 +74,7 @@ router.addRoute({
       path: 'a/:aid(\\d+)/:aslug',
       name: 'agendaItem',
       component: AgendaItemView,
+      props: (route) => ({ agendaId: Number(route.params.aid) }),
       meta: { load: agendaItemRequirement }
     }
   ]

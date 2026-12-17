@@ -5,6 +5,7 @@ import {
   nextTick,
   provide,
   shallowRef,
+  toRef,
   watch
 } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -39,13 +40,16 @@ import useAgenda from './useAgenda'
 import AgendaFilters from './AgendaFilters.vue'
 import AllowProposalsSwitch from './AllowProposalsSwitch.vue'
 import useAgendaFilter from './useAgendaFilter'
-import useAgendaId from './useAgendaId'
 import useAgendaItem from './useAgendaItem'
 import { agendaMenuPlugins } from './registry'
 import { agendaIdKey } from './injectionKeys'
 import AISpeakerLists from './AISpeakerLists.vue'
 import AgendaItemDescription from './AgendaItemDescription.vue'
 import useAgendaStore from './useAgendaStore'
+
+const props = defineProps<{
+  agendaId: number
+}>()
 
 const { t } = useI18n()
 const { getAiDiscussions } = useDiscussionStore()
@@ -54,7 +58,7 @@ const { getAiPolls } = usePollStore()
 const { meetingId, meeting } = useMeeting()
 const { agenda } = useAgenda(meetingId)
 const { getAgendaItem, hasNewContent, updateLastRead } = useAgendaStore()
-const agendaId = useAgendaId()
+const agendaId = toRef(props, 'agendaId')
 const {
   agendaItem,
   agendaItemLastRead,
