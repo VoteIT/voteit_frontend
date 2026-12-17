@@ -7,7 +7,7 @@ import {
   onBeforeUnmount,
   onMounted
 } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 
 import { cols } from '@/utils/defaults'
 import User from '@/components/User.vue'
@@ -19,26 +19,28 @@ import useProposalStore from '../proposals/useProposalStore'
 
 import usePrinting from './usePrinting'
 
+const props = defineProps<{
+  agendaId: number
+  propIds: number[]
+}>()
+
 useMeetingTitle('Printing') // TODO
-const agendaId = computed(() => Number(route.params.aid))
 const { getAiProposals } = useProposalStore()
 const groupStore = useGroupStore()
-const route = useRoute()
 const router = useRouter()
 const propIds = computed<number[]>({
   get() {
-    if (typeof route.params.propIds !== 'string') return []
-    return route.params.propIds.split(',').map(Number)
+    return props.propIds
   },
   set(value) {
     router.replace(value.join(','))
   }
 })
 const proposals = computed(() =>
-  getAiProposals(agendaId.value, (p) => p.state !== ProposalState.Retracted)
+  getAiProposals(props.agendaId, (p) => p.state !== ProposalState.Retracted)
 )
 const selectedProposals = computed(() => {
-  return getAiProposals(agendaId.value, (p) =>
+  return getAiProposals(props.agendaId, (p) =>
     propIds.value.includes(p.pk)
   ).map((p) => ({
     meetingGroup:

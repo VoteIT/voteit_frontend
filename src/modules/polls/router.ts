@@ -1,4 +1,4 @@
-import { RouterView } from 'vue-router'
+import { type RouteRecordRaw, RouterView } from 'vue-router'
 
 import Poll from './PollView.vue'
 import Polls from './PollsView.vue'
@@ -16,7 +16,8 @@ export default {
     {
       path: ':pid(\\d+)/:pslug',
       name: 'poll',
-      component: Poll
+      component: Poll,
+      props: (route) => ({ pollId: Number(route.params.pid) })
     },
     {
       path: 'new',
@@ -34,4 +35,4 @@ export default {
       component: Polls
     }
   ]
-}
+} satisfies RouteRecordRaw

@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { DATETIME_SHORT, formatDate } from '@/utils/dates'
-import { computed, ref, shallowRef, watch } from 'vue'
+import { computed, ref, shallowRef, toRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 
 import { MenuItem, ThemeColor } from '@/utils/types'
 import { dialogQuery, slugify } from '@/utils'
@@ -29,11 +29,14 @@ import PollBallot from './PollBallot.vue'
 import WithheldResult from './WithheldResult.vue'
 import { PollState } from './types'
 
+const props = defineProps<{
+  pollId: number
+}>()
+
 const { t } = useI18n()
 const { handled } = useErrorHandler({ target: 'dialog' })
-const route = useRoute()
 const router = useRouter()
-const pollId = computed(() => Number(route.params.pid))
+const pollId = toRef(props, 'pollId')
 const {
   approved,
   denied,

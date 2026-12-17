@@ -35,5 +35,12 @@ router.addRoute('MeetingRouterView', {
   component: ProposalPrintView,
   name: 'printing:proposals',
   path: 'a/:aid(\\d+)/:aslug/print/:propIds([\\d,]+)',
+  props: (route) => ({
+    agendaId: Number(route.params.aid),
+    propIds:
+      typeof route.params.propIds === 'string'
+        ? route.params.propIds.split(',').filter(Boolean).map(Number)
+        : []
+  }),
   meta: { load: agendaItemRequirement }
 })
