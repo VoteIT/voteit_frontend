@@ -2,13 +2,14 @@
 import { sorted } from 'itertools'
 import { computed, shallowReactive, shallowRef, watch } from 'vue'
 
-import { dialogAlert, slugify } from '@/utils'
+import { dialogAlert } from '@/utils'
 import { cols } from '@/utils/defaults'
 import Richtext from '@/components/Richtext.vue'
 import QueryDialog from '@/components/QueryDialog.vue'
 import DefaultDialog from '@/components/DefaultDialog.vue'
 
 import useAgenda from '../agendas/useAgenda'
+import { getAgendaItemRoute } from '../agendas/utils'
 import MeetingToolbar from '../meetings/MeetingToolbar.vue'
 import useMeeting from '../meetings/useMeeting'
 import useProposalStore from '../proposals/useProposalStore'
@@ -19,7 +20,7 @@ import { IProposalNote, ProposalIntent } from './types'
 import NoteForm from './NoteForm.vue'
 import useNotesStore from './useNotesStore'
 
-const { meetingId } = useMeeting()
+const { meeting, meetingId } = useMeeting()
 const { agenda } = useAgenda(meetingId)
 const { getProposal } = useProposalStore()
 const store = useNotesStore()
@@ -78,10 +79,7 @@ function* iterAgendaItems() {
     if (notes.length)
       yield {
         ...ai,
-        route: {
-          name: 'agendaItem',
-          params: { aid: ai.pk, aslug: slugify(ai.title) }
-        },
+        route: getAgendaItemRoute(ai, meeting.value),
         notes
       }
   }

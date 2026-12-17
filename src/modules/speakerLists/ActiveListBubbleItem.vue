@@ -3,9 +3,9 @@ import { computed } from 'vue'
 
 import User from '@/components/User.vue'
 import useChannel from '@/socket/useChannel'
-import { slugify } from '@/utils'
 
 import useAgendaStore from '../agendas/useAgendaStore'
+import { getAgendaItemRoute } from '../agendas/utils'
 import useMeeting from '../meetings/useMeeting'
 import { roomChannel } from '../rooms/contentTypes'
 import useRoom from '../rooms/useRoom'
@@ -55,18 +55,9 @@ const isBroadcasted = computed(
 const canChange = computed(
   () => !!list.value && canChangeSpeakerList(list.value)
 )
-const agendaItemRoute = computed(() => {
-  if (!list.value) return
-  return {
-    name: 'agendaItem',
-    params: {
-      id: props.system.meeting,
-      slug: slugify(meeting.value?.title),
-      aid: list.value.agenda_item,
-      aslug: slugify(getAgendaItem(list.value.agenda_item)?.title)
-    }
-  }
-})
+const agendaItem = computed(
+  () => list.value && getAgendaItem(list.value.agenda_item)
+)
 </script>
 
 <template>
@@ -75,9 +66,14 @@ const agendaItemRoute = computed(() => {
       <div class="d-flex align-start mb-2">
         <div class="flex-grow-1 overflow-hidden">
           <h3 class="text-truncate">
-            <router-link :to="agendaItemRoute!" @click="close">
+            <router-link
+              v-if="agendaItem"
+              :to="getAgendaItemRoute(agendaItem, meeting)"
+              @click="close"
+            >
               {{ list.title }}
             </router-link>
+            <template v-else>{{ list.title }}</template>
           </h3>
           <p :class="list.is_open ? 'text-secondary' : 'text-warning'">
             <v-icon v-if="!list.is_open" icon="mdi-lock" size="small" />

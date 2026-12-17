@@ -3,12 +3,12 @@ import { computed, onBeforeUnmount, provide, shallowRef } from 'vue'
 import { ReadonlyViewKey } from '@/injectionKeys'
 import { useI18n } from 'vue-i18n'
 
-import { slugify } from '@/utils'
 import useChannel from '@/socket/useChannel'
 
 import UserActiveDialog from '../active/UserActiveDialog.vue'
 import { agendaItemChannel } from '../agendas/contentTypes'
 import useAgendaStore from '../agendas/useAgendaStore'
+import { getAgendaItemRoute } from '../agendas/utils'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 import useMeeting from '../meetings/useMeeting'
 import ProposalSheet from '../proposals/ProposalSheet.vue'
@@ -133,16 +133,7 @@ onBeforeUnmount(evt.dispose)
         <h2 class="mb-2" v-if="agendaItem">
           <small>{{ $t('proposal.proposals') }}</small
           ><br />
-          <router-link
-            :to="{
-              name: 'agendaItem',
-              params: {
-                slug: slugify(meeting?.title),
-                aid: meetingRoom.agenda_item,
-                aslug: slugify(agendaItem.title)
-              }
-            }"
-          >
+          <router-link :to="getAgendaItemRoute(agendaItem, meeting)">
             {{ agendaItem.title }}
           </router-link>
         </h2>

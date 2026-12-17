@@ -1,9 +1,9 @@
 import { computed, MaybeRef, unref } from 'vue'
 import { useRoute } from 'vue-router'
 
-import { autoEllipsis, slugify } from '@/utils'
+import { autoEllipsis } from '@/utils'
 
-import useMeeting from '../meetings/useMeeting'
+import useMeetingStore from '../meetings/useMeetingStore'
 import { canAddDiscussionPost as _canAddDiscussionPost } from '../discussions/rules'
 import {
   canAddPoll as _canAddPoll,
@@ -23,13 +23,14 @@ import { canChangeAgendaItem as canChange } from './rules'
 import useAgendaStore from './useAgendaStore'
 import { AgendaItem } from './types'
 import useAgendaTags from './useAgendaTags'
+import { getAgendaItemRoute } from './utils'
 
 export default function useAgendaItem(agendaId?: MaybeRef<number | undefined>) {
   const { getAgendaItem, getAgendaItems, getAgendaBody, getLastRead } =
     useAgendaStore()
   const { anyAiProposal } = useProposalStore()
   const route = useRoute()
-  const { meeting, meetingId } = useMeeting()
+  const { getMeeting } = useMeetingStore()
 
   const _agendaId = computed(() => unref(agendaId) ?? Number(route.params.aid))
 
@@ -66,15 +67,11 @@ export default function useAgendaItem(agendaId?: MaybeRef<number | undefined>) {
   )
   // END OF NEXT / PREVIOUS
 
-  const agendaItemRoute = computed(() => ({
-    name: 'agendaItem',
-    params: {
-      id: meetingId.value,
-      slug: slugify(meeting.value?.title),
-      aid: _agendaId.value,
-      aslug: slugify(agendaItem.value?.title)
-    }
-  }))
+  const agendaItemRoute = computed(
+    () =>
+      agendaItem.value &&
+      getAgendaItemRoute(agendaItem.value, getMeeting(agendaItem.value.meeting))
+  )
 
   const nextPollTitle = computed(() => {
     if (!agendaItem.value) return ''

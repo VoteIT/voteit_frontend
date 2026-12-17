@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, provide } from 'vue'
 
-import { getFullName, slugify } from '@/utils'
+import { getFullName } from '@/utils'
 import useAgendaStore from '@/modules/agendas/useAgendaStore'
+import { getAgendaItemRoute } from '@/modules/agendas/utils'
 import useMeeting from '@/modules/meetings/useMeeting'
 import { TagClickHandlerKey } from '@/modules/meetings/useTags'
 import useGroupStore from '@/modules/meetings/useGroupStore'
@@ -43,7 +44,8 @@ const proposalAgendaItems = computed(() =>
     proposals.value.some((p) => p.agenda_item === a.pk)
   ).map((a) => ({
     ...a,
-    proposalCount: proposals.value.filter((p) => p.agenda_item === a.pk).length
+    proposalCount: proposals.value.filter((p) => p.agenda_item === a.pk).length,
+    route: getAgendaItemRoute(a, meeting.value)
   }))
 )
 </script>
@@ -83,18 +85,11 @@ const proposalAgendaItems = computed(() =>
           :title="$t('proposal.countInMeeting', proposals.length)"
         />
         <v-list-item
-          v-for="{ pk, proposalCount, title } in proposalAgendaItems"
+          v-for="{ pk, proposalCount, route, title } in proposalAgendaItems"
           :key="pk"
           :subtitle="$t('proposal.proposalCount', proposalCount)"
           :title="title"
-          :to="{
-            name: 'agendaItem',
-            params: {
-              slug: slugify(meeting?.title),
-              aid: pk,
-              aslug: slugify(title)
-            }
-          }"
+          :to="route"
         />
       </v-list>
     </v-card>

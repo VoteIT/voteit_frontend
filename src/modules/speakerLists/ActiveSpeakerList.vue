@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import Moment from '@/components/Moment.vue'
 import useAgendaStore from '../agendas/useAgendaStore'
+import { getAgendaItemRoute } from '../agendas/utils'
 import useMeeting from '../meetings/useMeeting'
 
 import useSpeakerSystem from './useSpeakerSystem'
@@ -11,7 +12,6 @@ import EnterLeaveButton from './EnterLeaveButton.vue'
 import SpeakerEntry from './SpeakerEntry.vue'
 import { CurrentSpeaker, QueuedSpeaker } from './types'
 import useSpeakerGroups from './useSpeakerGroups'
-import { slugify } from '@/utils'
 
 const props = defineProps<{
   passive: boolean
@@ -69,17 +69,12 @@ const groups = computed<SpeakerGroup[]>(() => {
           <small>{{ $t('speaker.list') }}</small
           ><br />
           <router-link
-            :to="{
-              name: 'agendaItem',
-              params: {
-                slug: slugify(meeting?.title),
-                aid: list.agenda_item,
-                aslug: slugify(agendaItem?.title)
-              }
-            }"
+            v-if="agendaItem"
+            :to="getAgendaItemRoute(agendaItem, meeting)"
           >
             {{ list.title }}
           </router-link>
+          <template v-else>{{ list.title }}</template>
         </h2>
         <p class="mb-1" :class="{ 'text-warning': !list.is_open }">
           -

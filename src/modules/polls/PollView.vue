@@ -15,7 +15,8 @@ import useChannel from '@/socket/useChannel'
 import useErrorHandler from '@/composables/useErrorHandler'
 
 import { agendaItemChannel } from '../agendas/contentTypes'
-import useAgendaItem from '../agendas/useAgendaItem'
+import useAgendaStore from '../agendas/useAgendaStore'
+import { getAgendaItemRoute } from '../agendas/utils'
 import useMeetingTitle from '../meetings/useMeetingTitle'
 import useMeeting from '../meetings/useMeeting'
 import ProposalCard from '../proposals/ProposalCard.vue'
@@ -62,8 +63,9 @@ const {
   voteCount
 } = usePoll(pollId)
 const { meeting, meetingId } = useMeeting()
-const { agendaItem, agendaItemRoute } = useAgendaItem(
-  computed(() => poll.value?.agenda_item)
+const { getAgendaItem } = useAgendaStore()
+const agendaItem = computed(
+  () => poll.value && getAgendaItem(poll.value.agenda_item)
 )
 const { proposalOrderingTitle } = useProposalOrdering(
   t,
@@ -199,9 +201,9 @@ const erPreliminary = computed(() => poll.value?.state === PollState.Upcoming)
                 })
               }}
             </p>
-            <p v-if="agendaItem && agendaItemRoute">
+            <p v-if="agendaItem">
               {{ $t('agenda.item') }}:
-              <router-link :to="agendaItemRoute">
+              <router-link :to="getAgendaItemRoute(agendaItem, meeting)">
                 {{ agendaItem.title }}
               </router-link>
             </p>

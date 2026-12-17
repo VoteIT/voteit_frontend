@@ -54,8 +54,8 @@ vi.mock('./useAgendaStore', () => ({
   })
 }))
 
-vi.mock('../meetings/useMeeting', () => ({
-  default: () => ({ meeting: ref(null), meetingId: ref(1) })
+vi.mock('../meetings/useMeetingStore', () => ({
+  default: () => ({ getMeeting: () => undefined })
 }))
 
 vi.mock('../proposals/useProposalStore', () => ({

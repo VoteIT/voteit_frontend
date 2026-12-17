@@ -3,7 +3,6 @@ import { computed, shallowReactive, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 
-import { slugify } from '@/utils'
 import { TreeMenuLink } from '@/utils/types'
 import CollapsibleMenu from '@/components/CollapsibleMenu.vue'
 import { AgendaState } from '@/modules/agendas/types'
@@ -11,6 +10,7 @@ import { agendaItemType } from '@/modules/agendas/contentTypes'
 import useAgendaTags from '@/modules/agendas/useAgendaTags'
 import useAgenda from '@/modules/agendas/useAgenda'
 import useAgendaStore from '@/modules/agendas/useAgendaStore'
+import { getAgendaItemRoute } from '@/modules/agendas/utils'
 import usePollStore from '@/modules/polls/usePollStore'
 import { PollState } from '@/modules/polls/types'
 import useProposalStore from '@/modules/proposals/useProposalStore'
@@ -19,7 +19,7 @@ import { Proposal, ProposalState } from '@/modules/proposals/types'
 
 const { t } = useI18n()
 const route = useRoute()
-const { meetingId, isModerator } = useMeeting()
+const { meeting, meetingId, isModerator } = useMeeting()
 const { getAgendaItem, hasNewContent } = useAgendaStore()
 const { agenda, filteredAgenda } = useAgenda(
   meetingId,
@@ -52,10 +52,7 @@ function isCountedProposal({ state }: Proposal) {
 function getAIMenuItems(s: (typeof aiGroups)['value'][number]): TreeMenuLink[] {
   return getAiType(s.state).map((ai) => ({
     title: ai.title,
-    to: {
-      name: 'agendaItem',
-      params: { aid: ai.pk, aslug: slugify(ai.title) }
-    },
+    to: getAgendaItemRoute(ai, meeting.value),
     icons: getAiPolls(ai.pk, PollState.Ongoing).length
       ? ['mdi-star-outline']
       : [],
