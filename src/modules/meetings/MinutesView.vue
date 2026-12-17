@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { orderBy } from '@/utils'
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, reactive, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import useErrorHandler from '@/composables/useErrorHandler'
 import CheckboxMultipleSelect from '@/components/inputs/CheckboxMultipleSelect.vue'
+import Richtext from '@/components/Richtext.vue'
 import Tag from '@/components/Tag.vue'
 import User from '@/components/User.vue' // TS plugin shows as never read, but component is used in template
 
 import useAgenda from '../agendas/useAgenda'
-import { AgendaState } from '../agendas/types'
+import { AgendaBody, AgendaState } from '../agendas/types'
 import { agendaItemType } from '../agendas/contentTypes'
 import { proposalType } from '../proposals/contentTypes'
 import { Proposal, ProposalState, isDiffProposal } from '../proposals/types'
@@ -35,7 +37,7 @@ const AGENDA_STATE_ODER = [
 const SETTING_DEFAULTS = {
   documents: {
     proposalOrder: 'created',
-    showAgendaBody: true,
+    showAgendaBody: false,
     showMeetingBody: true,
     showUnresolvedWarning: false,
     proposalStates: [...PROPOSAL_STATE_ORDER],
@@ -67,6 +69,7 @@ const { meetingId, isFinishedMeeting, meeting } = useMeeting()
 const { agenda } = useAgenda(meetingId)
 const { getAiProposals } = useProposalStore()
 const groupStore = useGroupStore()
+const { handled } = useErrorHandler({ target: 'dialog' })
 
 const baseSetting = ref<keyof typeof SETTING_DEFAULTS | null>(null)
 useMeetingTitle(
@@ -92,6 +95,36 @@ const settings = reactive({
 watch(baseSetting, (type) => {
   // If baseSetting changes, all settings should be reset to those defaults
   if (type) Object.assign(settings, SETTING_DEFAULTS[type])
+})
+
+// Agenda bodies may be large, so they're fetched on demand. Kept here, since
+// the agenda store drops bodies when leaving an agenda_item channel.
+const agendaBodies = shallowRef<Map<number, string> | null>(null)
+const loadingBodies = ref(false)
+
+async function loadAgendaBodies() {
+  if (agendaBodies.value || loadingBodies.value) return
+  const meeting = meetingId.value
+  loadingBodies.value = true
+  const items = await handled(() =>
+    agendaItemType.api.list<AgendaBody[]>({ meeting })
+  )
+  if (meeting !== meetingId.value) return // Response for a meeting we left
+  loadingBodies.value = false
+  if (items) agendaBodies.value = new Map(items.map((ai) => [ai.pk, ai.body]))
+  else settings.showAgendaBody = false
+}
+
+watch(
+  () => settings.showAgendaBody,
+  (show) => {
+    if (show) loadAgendaBodies()
+  }
+)
+watch(meetingId, () => {
+  agendaBodies.value = null
+  loadingBodies.value = false
+  if (settings.showAgendaBody) loadAgendaBodies()
 })
 
 const proposalStateSettings = {
@@ -136,8 +169,7 @@ const annotatedAgenda = computed(() => {
         }
       })
       return {
-        // hasProposals: proposalStates.some(({ proposals }) => proposals.length),
-        // body,
+        body: settings.showAgendaBody ? agendaBodies.value?.get(pk) : undefined,
         hasUnresolved: proposalStates.some(
           ({ state, proposals }) => isUnresolved({ state }) && proposals.length
         ),
@@ -276,18 +308,20 @@ function getProposalBody(p: Proposal) {
         <v-switch
           color="primary"
           hide-details
+          v-model="settings.showAgendaBody"
+          :label="$t('minutes.showAIBody')"
+          :loading="loadingBodies && settings.showAgendaBody"
+        />
+        <v-switch
+          color="primary"
+          hide-details
           v-model="settings.showUnresolvedWarning"
           :label="$t('minutes.showUnresolvedWarning')"
         />
-        <!-- <v-switch
-          color="primary"
-          hide-details
-          v-model="settings.showAgendaBody"
-          :label="$t('minutes.showAIBody')"
-        /> -->
         <div class="text-right">
           <v-btn
             color="primary"
+            :disabled="loadingBodies && settings.showAgendaBody"
             prepend-icon="mdi-printer"
             size="large"
             :text="$t('minutes.print')"
@@ -315,7 +349,13 @@ function getProposalBody(p: Proposal) {
         ></p>
       </template>
       <div
-        v-for="{ hasUnresolved, pk, proposalStates, title } in annotatedAgenda"
+        v-for="{
+          body,
+          hasUnresolved,
+          pk,
+          proposalStates,
+          title
+        } in annotatedAgenda"
         :key="pk"
       >
         <v-divider v-if="settings.showSeparators" class="my-4" />
@@ -335,8 +375,8 @@ function getProposalBody(p: Proposal) {
             </template>
           </v-tooltip>
         </div>
-        <!-- <p v-if="settings.showAgendaBody && body" v-html="body" class="my-4" /> -->
-        <p v-if="!proposalStates.length">
+        <Richtext v-if="body" :value="body" class="my-4" />
+        <p v-if="!body && !proposalStates.length">
           <em>
             {{ $t('minutes.noInformation') }}
           </em>
