@@ -32,18 +32,13 @@ router.addRoute({
       props: (route) => ({ meetingId: Number(route.params.id) })
     },
     {
-      path: 'settings',
-      name: 'settings',
+      path: 'settings/:panel?',
+      name: 'controlPanel',
       component: ControlPanelView,
-      props: (route) => ({ meetingId: Number(route.params.id) }),
-      children: [
-        {
-          path: ':panel',
-          name: 'controlPanel',
-          component: ControlPanelView,
-          props: (route) => ({ meetingId: Number(route.params.id) })
-        }
-      ]
+      props: (route) => ({
+        meetingId: Number(route.params.id),
+        panel: (route.params.panel as string) || undefined
+      })
     },
     {
       path: 'agenda',
@@ -52,18 +47,13 @@ router.addRoute({
       props: (route) => ({ meetingId: Number(route.params.id) })
     },
     {
-      path: 'p',
+      path: 'p/:tabId?',
       name: 'participants',
       component: ParticipantsView,
-      props: (route) => ({ meetingId: Number(route.params.id) }),
-      children: [
-        {
-          path: ':tabId',
-          name: 'participantsTab',
-          component: ParticipantsView,
-          props: (route) => ({ meetingId: Number(route.params.id) })
-        }
-      ]
+      props: (route) => ({
+        meetingId: Number(route.params.id),
+        tabId: (route.params.tabId as string) || undefined
+      })
     },
     {
       path: 'er',

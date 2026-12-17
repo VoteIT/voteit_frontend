@@ -40,7 +40,7 @@ function* iterMeetingItems() {
     yield {
       icons: hasAttention.value ? ['mdi-alert-circle', 'mdi-cog'] : ['mdi-cog'],
       title: t('meeting.controlPanel'),
-      to: { name: 'settings' }
+      to: { name: 'controlPanel' }
     }
 }
 

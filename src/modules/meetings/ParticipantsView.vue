@@ -1,13 +1,13 @@
 <script lang="ts" setup>
 import { computed, reactive, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 
 import { dialogAlert, dialogQuery, getFullName } from '@/utils'
 import { ThemeColor } from '@/utils/types'
 import { getApiLink } from '@/utils/restApi'
 import UserSearch from '@/components/UserSearch.vue'
 import RoleMatrix from '@/components/RoleMatrix.vue'
-import useTabRoute from '@/composables/useTabRoute'
 import useErrorHandler from '@/composables/useErrorHandler'
 
 import useAuthStore from '../auth/useAuthStore'
@@ -31,9 +31,11 @@ import useGroupStore from './useGroupStore'
 
 const props = defineProps<{
   meetingId: number
+  tabId?: string
 }>()
 
 const { t } = useI18n()
+const router = useRouter()
 const { handler } = useErrorHandler({ target: 'dialog' })
 const authStore = useAuthStore()
 const meetingId = toRef(props, 'meetingId')
@@ -99,11 +101,15 @@ function userDisabledReason({ pk }: IUser): string | undefined {
   if (participantIds.value.has(pk)) return t('meeting.alreadyParticipant')
 }
 
-const { currentTab } = useTabRoute(
-  (name, params) => ({ name, params }),
-  'participants',
-  'participantsTab'
-)
+const currentTab = computed({
+  get: () => props.tabId ?? 'default',
+  set(tabId) {
+    router.push({
+      name: 'participants',
+      params: tabId === 'default' ? {} : { tabId }
+    })
+  }
+})
 
 function* getExtraTabs() {
   if (hasSpeakerSystems.value)

@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import { sorted } from 'itertools'
 import { computed, ref, toRef, watch } from 'vue'
-import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
 import usePermission from '@/composables/usePermission'
@@ -17,10 +16,10 @@ import { cols } from '@/utils/defaults'
 
 const props = defineProps<{
   meetingId: number
+  panel?: string
 }>()
 
 const { t } = useI18n()
-const route = useRoute()
 const meetingId = toRef(props, 'meetingId')
 const { isModerator, meeting } = useMeeting(meetingId)
 const { requiresAttention } = useControlPanelAttention(meetingId)
@@ -64,11 +63,8 @@ const panels = computed(() =>
 const advancedRequiresAttention = computed(() =>
   advancedPanels.value.some((p) => p.requiresAttention)
 )
-const currentPanel = computed(() => route.params.panel as string | undefined)
 const currentPlugin = computed(() =>
-  currentPanel.value
-    ? meetingSettingsPlugins.getPlugin(currentPanel.value)
-    : undefined
+  props.panel ? meetingSettingsPlugins.getPlugin(props.panel) : undefined
 )
 const currentComponent = computed(() => currentPlugin.value?.component)
 const currentTabs = computed(() =>
@@ -96,7 +92,7 @@ const breadcrumbs = computed(() => {
   return [
     {
       title: t('meeting.controlPanel'),
-      to: { name: 'settings' }
+      to: { name: 'controlPanel' }
     },
     {
       title: currentPlugin.value.getTitle(t),
