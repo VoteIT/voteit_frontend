@@ -7,7 +7,7 @@ import { roomRequirement } from '../rooms/requirements'
 import Plenary from './Plenary.vue'
 
 router.addRoute({
-  path: '/cast/:id/:roomId/:aid/:tab?',
+  path: '/cast/:id(\\d+)/:roomId(\\d+)/:aid(\\d+)/:tab?',
   name: 'room:broadcast',
   component: Plenary,
   // Not nested under MeetingRouterView, so it asks for the meeting itself

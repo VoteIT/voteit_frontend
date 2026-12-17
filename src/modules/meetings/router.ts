@@ -17,7 +17,7 @@ import { meetingListRequirement } from './listRequirement'
 import { meetingRequirement } from './requirements'
 
 router.addRoute({
-  path: '/m/:id/:slug',
+  path: '/m/:id(\\d+)/:slug',
   name: 'MeetingRouterView',
   component: MeetingView,
   // Everything below lives inside the meeting, so the meeting and its channel
@@ -71,7 +71,7 @@ router.addRoute({
     },
     polls,
     {
-      path: 'a/:aid/:aslug',
+      path: 'a/:aid(\\d+)/:aslug',
       name: 'agendaItem',
       component: AgendaItemView,
       meta: { load: agendaItemRequirement }
@@ -83,7 +83,7 @@ router.addRoute({
 router.addRoute({
   component: JoinMeeting,
   name: 'meeting:join',
-  path: '/join/:id/:slug',
+  path: '/join/:id(\\d+)/:slug',
   // The meeting list is what tells the join view which meeting this is - the
   // user has no role here, so the meeting channel is out of reach. Signed out
   // it says so and offers a login, which is where `meetingRequirement` sends

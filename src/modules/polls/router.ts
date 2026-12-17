@@ -14,7 +14,7 @@ export default {
       component: Polls
     },
     {
-      path: ':pid/:pslug',
+      path: ':pid(\\d+)/:pslug',
       name: 'poll',
       component: Poll
     },
@@ -24,7 +24,7 @@ export default {
       component: StartPoll
     },
     {
-      path: 'new/:aid',
+      path: 'new/:aid(\\d+)',
       name: 'pollStartAI',
       component: StartPoll
     },

@@ -34,6 +34,6 @@ meetingSettingsPlugins.register({
 router.addRoute('MeetingRouterView', {
   component: ProposalPrintView,
   name: 'printing:proposals',
-  path: 'a/:aid/:aslug/print/:propIds',
+  path: 'a/:aid(\\d+)/:aslug/print/:propIds([\\d,]+)',
   meta: { load: agendaItemRequirement }
 })
