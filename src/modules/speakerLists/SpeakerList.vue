@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, toRef } from 'vue'
+import { computed } from 'vue'
 
 import User from '@/components/User.vue'
 
@@ -17,7 +17,7 @@ const props = defineProps<{
   room: IMeetingRoom
 }>()
 
-const { speakerSystem } = useSpeakerSystem(toRef(props.list, 'room'))
+const { speakerSystem } = useSpeakerSystem(() => props.list.room)
 
 const isActive = computed(
   () => speakerSystem.value?.active_list === props.list.pk

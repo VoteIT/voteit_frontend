@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, toRef, onBeforeUnmount, provide } from 'vue'
+import { computed, ref, onBeforeUnmount, provide } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import ProgressBar from '@/components/ProgressBar.vue'
@@ -22,7 +22,6 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const { handled } = useErrorHandler({ target: 'dialog' })
-const pollId = toRef(props.data, 'pk')
 const {
   canChange,
   isOngoing,
@@ -34,7 +33,7 @@ const {
   proposals,
   resultComponent,
   voteComponent
-} = usePoll(pollId)
+} = usePoll(() => props.data.pk)
 const roomId = useRoomId()
 const { isBroadcasting, handleBroadcast } = useRoom(roomId)
 

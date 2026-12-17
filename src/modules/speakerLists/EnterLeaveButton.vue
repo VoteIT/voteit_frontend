@@ -23,7 +23,7 @@ const authStore = useAuthStore()
 const meetingId = useMeetingId()
 const { handled } = useErrorHandler({ target: 'dialog' })
 const { canEnterList, canLeaveList, speakerSystem, enterList, leaveList } =
-  useSpeakerList(props.list.pk)
+  useSpeakerList(() => props.list.pk)
 const genderTag = useGenderTag(
   meetingId,
   computed(() => authStore.user?.pk)

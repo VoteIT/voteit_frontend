@@ -21,8 +21,8 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const authStore = useAuthStore()
-const { isModerator } = useMeeting(props.group.meeting)
-const { groupRoles } = useMeetingGroups(props.group.meeting)
+const { isModerator } = useMeeting(() => props.group.meeting)
+const { groupRoles } = useMeetingGroups(() => props.group.meeting)
 const rules = useRules(t)
 const { errorMessage, clearErrors, handled } = useErrorHandler()
 

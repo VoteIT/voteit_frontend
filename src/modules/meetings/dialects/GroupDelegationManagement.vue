@@ -14,8 +14,8 @@ const props = defineProps<{
   group: MeetingGroup & { memberships: GroupMembership[] }
 }>()
 
-const { canChange } = useMeeting(props.group.meeting)
-const { meetingGroups } = useMeetingGroups(props.group.meeting)
+const { canChange } = useMeeting(() => props.group.meeting)
+const { meetingGroups } = useMeetingGroups(() => props.group.meeting)
 const { getMeetingGroup } = useGroupStore()
 const { handled } = useErrorHandler({
   showField: 'delegate_to',

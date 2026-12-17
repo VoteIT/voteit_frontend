@@ -24,11 +24,11 @@ const props = defineProps<{
   group: MeetingGroup & { memberships: GroupMembership[] }
 }>()
 
-const { allGroupMembers } = useMeetingGroups(props.group.meeting)
+const { allGroupMembers } = useMeetingGroups(() => props.group.meeting)
 const { getMeetingGroup, getGroupRole } = useGroupStore()
 const authStore = useAuthStore()
-const { isModerator } = useMeeting(props.group.meeting)
-const { getUser } = useUserDetails(props.group.meeting)
+const { isModerator } = useMeeting(() => props.group.meeting)
+const { getUser } = useUserDetails(() => props.group.meeting)
 const {
   api,
   canRecieveVote,
@@ -36,7 +36,7 @@ const {
   hasMainRole,
   hasSubstRole,
   hasVoteRole
-} = useVoteTransfers(props.group.meeting)
+} = useVoteTransfers(() => props.group.meeting)
 const { handler } = useErrorHandler({ target: 'dialog' })
 const { smAndUp } = useDisplay()
 const { locale } = useI18n()
