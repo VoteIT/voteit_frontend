@@ -1,18 +1,21 @@
-import { computed, effectScope, nextTick, ref } from 'vue'
+import { ref } from 'vue'
 import { expect, test, vi } from 'vitest'
 
+import type { Meeting } from './types'
+
 const canChange = ref(true)
-vi.mock('./useMeeting', () => ({
+vi.mock('./rules', () => ({
+  canChangeMeeting: () => canChange.value
+}))
+vi.mock('./useMeetingStore', () => ({
   default: () => ({
-    canChange,
-    meeting: computed(() => ({ pk: 1 }))
+    getMeeting: (pk: number) => ({ pk }) as Meeting
   })
 }))
 const componentOff = ref(false)
 vi.mock('./useRequiredComponent', () => ({
-  default: (_meetingId: unknown, name: string) => ({
-    warnRequired: name === 'some_component' ? componentOff : ref(false)
-  })
+  isRequiredComponentOff: (_meeting: Meeting, name: string) =>
+    name === 'some_component' && componentOff.value
 }))
 // Keep the real panels out, so only the ones registered here are counted
 vi.mock('./controlPanels', () => ({}))
@@ -21,14 +24,15 @@ import { meetingSettingsPlugins } from './registry'
 import useControlPanelAttention from './useControlPanelAttention'
 
 const needsCheck = ref(false)
-const useBAttention = vi.fn(() => needsCheck)
-const inactiveAttention = ref(true)
+const bAttention = vi.fn(
+  (meeting: Meeting) => meeting.pk === 1 && needsCheck.value
+)
 
 meetingSettingsPlugins.register({
   id: 'b',
   icon: 'mdi-b',
   getTitle: () => 'B panel',
-  useRequiresAttention: useBAttention
+  requiresAttention: bAttention
 })
 meetingSettingsPlugins.register({
   id: 'a',
@@ -45,7 +49,7 @@ meetingSettingsPlugins.register({
   checkActive: () => false,
   icon: 'mdi-c',
   getTitle: () => 'C panel',
-  useRequiresAttention: () => inactiveAttention
+  requiresAttention: () => true
 })
 
 test('follows active panels requiring attention', () => {
@@ -81,35 +85,13 @@ test('shows no attention to those who cannot change the meeting', () => {
   needsCheck.value = false
 })
 
-test('runs the attention composables once per meeting, and follows the meeting', async () => {
-  useBAttention.mockClear()
-  const meetingId = ref(10)
-  const scope = effectScope()
-  scope.run(() => {
-    useControlPanelAttention(meetingId)
-    useControlPanelAttention(10)
-  })
-  expect(useBAttention).toHaveBeenCalledTimes(1)
-
-  meetingId.value = 11
-  await nextTick()
-  expect(useBAttention).toHaveBeenCalledTimes(2)
-  scope.stop()
-})
-
-test("stops a meeting's instance when its last user goes", () => {
-  useBAttention.mockClear()
-  const first = effectScope()
-  const second = effectScope()
-  first.run(() => useControlPanelAttention(20))
-  second.run(() => useControlPanelAttention(20))
-  first.stop()
-  second.run(() => useControlPanelAttention(20))
-  expect(useBAttention).toHaveBeenCalledTimes(1)
-
-  second.stop()
-  const third = effectScope()
-  third.run(() => useControlPanelAttention(20))
-  expect(useBAttention).toHaveBeenCalledTimes(2)
-  third.stop()
+test('follows the meeting', () => {
+  const meetingId = ref(1)
+  const { requiresAttention } = useControlPanelAttention(meetingId)
+  needsCheck.value = true
+  expect(requiresAttention('b')).toBe(true)
+  meetingId.value = 2
+  expect(requiresAttention('b')).toBe(false)
+  expect(bAttention).toHaveBeenLastCalledWith({ pk: 2 })
+  needsCheck.value = false
 })

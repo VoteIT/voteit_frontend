@@ -10,7 +10,9 @@ import { dialogAlert } from '@/utils'
 import ContentType from '@/contentTypes/ContentType'
 import { AccessPolicy, AccessPolicyType } from '@/contentTypes/types'
 
-import { accessPolicyType } from '../contentTypes'
+import { accessPolicyType, moderatorChannel } from '../contentTypes'
+import { canChangeMeeting } from '../rules'
+import useMeetingStore from '../useMeetingStore'
 import { automaticAccessType } from './contentTypes'
 import { MeetingRole } from '../types'
 
@@ -64,31 +66,41 @@ export async function loadAccessPolicies(meeting: number) {
   }
 }
 
-/**
- * Fetch access policies for a meeting once, in the background.
- * Failures are ignored, leaving the meeting marked as not loaded.
- */
-export function loadAccessPoliciesQuietly(meeting: number) {
-  if (loadedMeetings.has(meeting)) return
-  fetchAccessPolicies(meeting).catch(() => {})
+// Those who can change the meeting get its access policies in the background,
+// so the control panel can tell whether they need attention. Failures are
+// ignored, leaving the meeting marked as not loaded.
+moderatorChannel.onSubscribe(({ pk }) => {
+  if (
+    loadedMeetings.has(pk) ||
+    !canChangeMeeting(useMeetingStore().getMeeting(pk))
+  )
+    return
+  fetchAccessPolicies(pk).catch(() => {})
+})
+
+function getMeetingPolicies(meeting: number) {
+  return filter(policyStore.values(), (p) => p.meeting === meeting)
 }
 
 /**
- * Access policies for a meeting, as currently in store. Doesn't fetch.
+ * Whether the meeting's access policies are in store
  */
-export function useAccessPolicyState(meetingId: MaybeRefOrGetter<number>) {
-  const accessPolicies = computed(() =>
-    filter(policyStore.values(), (p) => p.meeting === toValue(meetingId))
-  )
-  const hasActivePolicy = computed(() =>
-    accessPolicies.value.some((p) => p.active)
-  )
-  const isLoaded = computed(() => loadedMeetings.has(toValue(meetingId)))
-  return { accessPolicies, hasActivePolicy, isLoaded }
+export function accessPoliciesLoaded(meeting: number) {
+  return loadedMeetings.has(meeting)
+}
+
+/**
+ * Whether any of the meeting's access policies in store is active
+ */
+export function hasActiveAccessPolicy(meeting: number) {
+  return getMeetingPolicies(meeting).some((p) => p.active)
 }
 
 export default function useAccessPolicies(meetingId: MaybeRefOrGetter<number>) {
-  const { accessPolicies, hasActivePolicy } = useAccessPolicyState(meetingId)
+  const accessPolicies = computed(() => getMeetingPolicies(toValue(meetingId)))
+  const hasActivePolicy = computed(() =>
+    hasActiveAccessPolicy(toValue(meetingId))
+  )
 
   function getContentType(p: Pick<AccessPolicy, 'name'>) {
     const ct = contentTypes[p.name]

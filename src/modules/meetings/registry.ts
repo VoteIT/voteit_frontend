@@ -1,4 +1,4 @@
-import { Component, Ref } from 'vue'
+import { Component } from 'vue'
 import { ComposerTranslation } from 'vue-i18n'
 
 import { MenuItem, TreeMenuLink } from '@/utils/types'
@@ -46,10 +46,11 @@ interface SettingsPlugin extends MeetingPlugin {
   getTabs?(meeting: Meeting, t: ComposerTranslation): SettingsTab[]
   getTitle(t: ComposerTranslation): string
   /**
-   * Composable, called once in the setup of whatever shows attention - so a
-   * panel may start fetching what it needs to know.
+   * Whether the panel requires attention. Reads what's in store, so it may be
+   * called from a computed. Without it, a meeting component panel requires
+   * attention when the dialect requires the component and it's turned off.
    */
-  useRequiresAttention?(meetingId: Ref<number>): Ref<boolean | undefined>
+  requiresAttention?(meeting: Meeting): boolean
 }
 
 interface MeetingSlotPlugin extends MeetingPlugin {

@@ -20,6 +20,8 @@ import { type Meeting, MeetingRole, MeetingState } from './types'
 
 // Register routes
 import './router'
+// Fetches access policies on moderator channel subscription
+import './accessPolicies/useAccessPolicies'
 
 function getDownloadFormat(meetingId: number, format: 'csv' | 'json') {
   return {
