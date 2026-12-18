@@ -57,10 +57,10 @@ vi.mock('./useAgendaTabs', () => ({
   })
 }))
 vi.mock('./AgendaContentTab.vue', () => stub)
+vi.mock('./AgendaDocumentsTab.vue', () => stub)
 vi.mock('./AgendaItemToolbar.vue', () => stub)
 vi.mock('./AgendaOverviewTab.vue', () => stub)
 vi.mock('./AgendaPollsTab.vue', () => stub)
-vi.mock('../proposals/TextDocuments.vue', () => stub)
 
 async function mountAt(path: string) {
   const router = createRouter({

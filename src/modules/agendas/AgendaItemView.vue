@@ -16,10 +16,10 @@ import useMeetingTitle from '../meetings/useMeetingTitle'
 import { TagClickHandlerKey, TagsKey } from '../meetings/useTags'
 import { isPollable } from '../proposals/constants'
 import EditTextDocumentModalVue from '../proposals/EditProposalTextModal.vue'
-import TextDocuments from '../proposals/TextDocuments.vue'
 import useProposalStore from '../proposals/useProposalStore'
 
 import AgendaContentTab from './AgendaContentTab.vue'
+import AgendaDocumentsTab from './AgendaDocumentsTab.vue'
 import AgendaItemToolbar from './AgendaItemToolbar.vue'
 import AgendaOverviewTab from './AgendaOverviewTab.vue'
 import AgendaPollsTab from './AgendaPollsTab.vue'
@@ -206,12 +206,7 @@ provide(TagClickHandlerKey, async (tagName) => {
         />
       </v-window-item>
       <v-window-item class="pa-1" value="documents">
-        <v-row>
-          <v-col cols="12" lg="8">
-            <v-progress-circular v-if="loading" indeterminate class="my-2" />
-            <TextDocuments />
-          </v-col>
-        </v-row>
+        <AgendaDocumentsTab :agenda-id="agendaId" :loading="loading" />
       </v-window-item>
       <v-window-item class="pa-1" value="proposals">
         <AgendaContentTab :agenda-item="agendaItem" :loading="loading" />

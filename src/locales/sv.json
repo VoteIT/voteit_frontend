@@ -149,6 +149,16 @@
     "sortAlphabetically": "Sortera alfabetiskt",
     "setTo": "Sätt som",
     "tagEditInfo": "Taggar - används som filter i dagordningsmenyn",
+    "documentHelp": {
+      "intro": "Texten behandlas stycke för stycke, så att varje ändring kan diskuteras och beslutas för sig.",
+      "oneChange": "Gör en ändring per förslag.",
+      "oneChangeReason": "Då går det att rösta om varje ändring för sig. Vill du ändra flera saker lägger du flera förslag.",
+      "ordinary": "Vill du lägga till, ta bort eller flytta ett stycke lägger du i stället ett vanligt förslag. Använd ”{button}” under ”Övriga förslag”.",
+      "proposals": "Om ett stycke redan har förslag visar en knapp hur många. Tryck på den för att läsa och jämföra dem.",
+      "propose": "Vill du föreslå en annan formulering trycker du på ”{button}” vid ett stycke och redigerar texten. Det blir ett förslag där alla kan se vad du har ändrat.",
+      "tags": "Varje stycke har en egen tagg. Tryck på taggen för att se alla förslag och inlägg om stycket, eller skriv den i dina egna för att hänvisa till det.",
+      "title": "Så fungerar textdokument"
+    },
     "documentProposals": "Ett ändringsförslag till texten | {count} ändringsförslag till texten",
     "documentPropose": "Textdokument. Läs det och föreslå ändringar.",
     "documentRead": "Textdokument. Läs det här.",
@@ -1174,6 +1184,7 @@
     "userId": "Användar-ID"
   },
   "proposal": {
+    "otherProposals": "Övriga förslag",
     "add": "Lägg förslag",
     "agendaItemHasUnresolved": "Dagordningspunkten har obehandlade förslag.\nDet är en bra idé att behandla färdigt alla förslag innan du stänger en dagordningspunkt. Vill du ändå stänga den?",
     "approved": "Bifallet",

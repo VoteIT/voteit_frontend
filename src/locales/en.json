@@ -149,6 +149,16 @@
     "sortAlphabetically": "Sort alphabetically",
     "setTo": "Set to",
     "tagEditInfo": "Tags - used as filters in agenda menu",
+    "documentHelp": {
+      "intro": "The text is handled paragraph by paragraph, so that each change can be discussed and decided on its own.",
+      "oneChange": "Make one change per proposal.",
+      "oneChangeReason": "That way each change can be voted on individually. If you want to change several things, make several proposals.",
+      "ordinary": "To add, remove or move a paragraph, make an ordinary proposal instead. Use “{button}” under “Other proposals”.",
+      "proposals": "If a paragraph already has proposals, a button shows how many. Press it to read and compare them.",
+      "propose": "To suggest another wording, press “{button}” at a paragraph and edit its text. It becomes a proposal where everyone can see what you have changed.",
+      "tags": "Each paragraph has its own tag. Press the tag to see all proposals and posts about the paragraph, or write it in your own to refer to it.",
+      "title": "How text documents work"
+    },
     "documentProposals": "One proposal to change the text | {count} proposals to change the text",
     "documentPropose": "Text document. Read it and propose changes.",
     "documentRead": "Text document. Read it here.",
@@ -1174,6 +1184,7 @@
     "userId": "User ID"
   },
   "proposal": {
+    "otherProposals": "Other proposals",
     "add": "Add proposal",
     "agendaItemHasUnresolved": "This agenda item has unresolved proposals.\nIt's a good idea to resolve all proposals before closing the agenda item. Do you still want to close it?",
     "approved": "Approved",

@@ -149,6 +149,16 @@
     "sortAlphabetically": "Sortér alfabetisk",
     "setTo": "Sæt til",
     "tagEditInfo": "Tags - bruges som filtre i dagsordensmenuen",
+    "documentHelp": {
+      "intro": "Teksten behandles afsnit for afsnit, så hver ændring kan diskuteres og besluttes for sig.",
+      "oneChange": "Lav én ændring pr. forslag.",
+      "oneChangeReason": "Så kan der stemmes om hver ændring for sig. Vil du ændre flere ting, stiller du flere forslag.",
+      "ordinary": "Vil du tilføje, fjerne eller flytte et afsnit, stiller du i stedet et almindeligt forslag. Brug ”{button}” under ”Øvrige forslag”.",
+      "proposals": "Hvis et afsnit allerede har forslag, viser en knap hvor mange. Tryk på den for at læse og sammenligne dem.",
+      "propose": "Vil du foreslå en anden formulering, trykker du på ”{button}” ved et afsnit og redigerer teksten. Det bliver til et forslag, hvor alle kan se, hvad du har ændret.",
+      "tags": "Hvert afsnit har sit eget tag. Tryk på tagget for at se alle forslag og indlæg om afsnittet, eller skriv det i dine egne for at henvise til det.",
+      "title": "Sådan fungerer tekstdokumenter"
+    },
     "documentProposals": "Ét ændringsforslag til teksten | {count} ændringsforslag til teksten",
     "documentPropose": "Tekstdokument. Læs det og foreslå ændringer.",
     "documentRead": "Tekstdokument. Læs det her.",
@@ -1174,6 +1184,7 @@
     "userId": "Bruger-ID"
   },
   "proposal": {
+    "otherProposals": "Øvrige forslag",
     "add": "Stil et forslag",
     "agendaItemHasUnresolved": "Dette dagsordenspunkt har ubehandlede forslag.\nDet er en god idé at behandle alle forslag, før du afslutter dagsordenspunktet. Vil du stadig afslutte det?",
     "approved": "Vedtaget",

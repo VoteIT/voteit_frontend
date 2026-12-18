@@ -10,9 +10,9 @@ import { MenuItem } from '@/utils/types'
 import MeetingToolbar from '../meetings/MeetingToolbar.vue'
 import useMeeting from '../meetings/useMeeting'
 import { isPollable } from '../proposals/constants'
-import AddProposalModal from '../proposals/AddProposalModal.vue'
 import useProposalStore from '../proposals/useProposalStore'
 
+import AddProposalButton from './AddProposalButton.vue'
 import AgendaFilters from './AgendaFilters.vue'
 import AllowProposalsSwitch from './AllowProposalsSwitch.vue'
 import { agendaItemType } from './contentTypes'
@@ -39,14 +39,8 @@ const { lgAndDown, xs } = useDisplay()
 const { meeting } = useMeeting(() => props.agendaItem.meeting)
 const { anyAiProposal } = useProposalStore()
 
-const {
-  canAddPoll,
-  canAddProposal,
-  canChangeAgendaItem,
-  nextAgendaItem,
-  previousAgendaItem,
-  proposalBlockReason
-} = useAgendaItem(() => props.agendaItem.pk)
+const { canAddPoll, canChangeAgendaItem, nextAgendaItem, previousAgendaItem } =
+  useAgendaItem(() => props.agendaItem.pk)
 const { unreadCount } = useAgendaUnread(() => props.agendaItem.pk)
 const { allowProposals, saving, setAllowProposals } = useAllowProposals(
   () => props.agendaItem.pk
@@ -83,17 +77,6 @@ function getTabTitle(tab: AgendaTab) {
       return t('agenda.tabs.polls')
   }
 }
-
-const tProposalBlockReason = computed(() => {
-  switch (proposalBlockReason.value) {
-    case 'blocked':
-      return t('agenda.proposalBlocked.blocked')
-    case 'closed':
-      return t('agenda.proposalBlocked.closed')
-    case 'nonProposer':
-      return t('agenda.proposalBlocked.nonProposer')
-  }
-})
 
 const hasPollableProposals = computed(() =>
   anyAiProposal(props.agendaItem.pk, isPollable)
@@ -177,34 +160,7 @@ const allMenuItems = computed<MenuItem[]>(() => {
           :style="{ height: `${ROW_HEIGHT}px` }"
         >
           <AllowProposalsSwitch v-if="!xs" color="primary" />
-          <!-- The dialog opens from here, but shouldn't look like a toolbar -->
-          <v-defaults-provider v-if="canAddProposal" root>
-            <AddProposalModal>
-              <template #activator="{ props: activatorProps }">
-                <v-btn
-                  color="primary"
-                  variant="flat"
-                  v-bind="{
-                    ...getButtonProps(
-                      agendaItem.block_proposals
-                        ? 'mdi-lock-outline'
-                        : 'mdi-text-box-plus-outline',
-                      $t('proposal.add')
-                    ),
-                    ...activatorProps
-                  }"
-                />
-              </template>
-            </AddProposalModal>
-          </v-defaults-provider>
-          <v-btn
-            v-else
-            v-tooltip="tProposalBlockReason"
-            color="primary"
-            v-bind="
-              getButtonProps('mdi-text-box-plus-outline', $t('proposal.add'))
-            "
-          />
+          <AddProposalButton :agenda-id="agendaItem.pk" :icon-only="xs" />
           <AgendaFilters />
         </div>
         <v-btn
