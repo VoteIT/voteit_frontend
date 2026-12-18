@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 
 const { agendaItems } = vi.hoisted(() => {
   const agendaItems = [
@@ -115,7 +115,7 @@ describe('nextAgendaItem', () => {
 
 describe('with a selected agenda tag', () => {
   const { selectedAgendaTag } = useAgendaTags(
-    computed(() => agendaItems as unknown as AgendaItem[])
+    () => agendaItems as unknown as AgendaItem[]
   )
 
   afterEach(() => {

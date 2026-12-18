@@ -1,15 +1,17 @@
-import { computed, Ref, shallowReactive } from 'vue'
+import { computed, MaybeRefOrGetter, shallowReactive, toValue } from 'vue'
 
 import { AgendaItem } from './types'
 
 // Map meeting id to selected tag
 const selectedTags = shallowReactive(new Map<number, string>())
 
-export default function useAgendaTags(agendaItems: Ref<AgendaItem[]>) {
+export default function useAgendaTags(
+  agendaItems: MaybeRefOrGetter<AgendaItem[]>
+) {
   const agendaTags = computed(() => [
-    ...new Set(agendaItems.value.flatMap((ai) => ai.tags))
+    ...new Set(toValue(agendaItems).flatMap((ai) => ai.tags))
   ])
-  const meetingId = computed(() => agendaItems.value[0]?.meeting)
+  const meetingId = computed(() => toValue(agendaItems)[0]?.meeting)
   const selectedAgendaTag = computed({
     get() {
       if (typeof meetingId.value === 'undefined') return
