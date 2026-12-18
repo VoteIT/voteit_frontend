@@ -37,12 +37,6 @@ export default {
         meetingId: Number(route.params.id),
         agendaId: Number(route.params.aid)
       })
-    },
-    {
-      path: ':state',
-      name: 'pollState',
-      component: Polls,
-      props: (route) => ({ meetingId: Number(route.params.id) })
     }
   ]
 } satisfies RouteRecordRaw
