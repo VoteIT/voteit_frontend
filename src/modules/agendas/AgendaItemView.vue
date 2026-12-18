@@ -42,7 +42,6 @@ import AllowProposalsSwitch from './AllowProposalsSwitch.vue'
 import useAgendaFilter from './useAgendaFilter'
 import useAgendaItem from './useAgendaItem'
 import { agendaMenuPlugins } from './registry'
-import { agendaIdKey } from './injectionKeys'
 import AISpeakerLists from './AISpeakerLists.vue'
 import AgendaItemDescription from './AgendaItemDescription.vue'
 import useAgendaStore from './useAgendaStore'
@@ -84,7 +83,6 @@ const {
 // and most of what's on this one is already in from the meeting channel. So
 // the view says what's still coming, through `subscribed`.
 const { subscribed } = useChannel(agendaItemChannel, agendaId)
-provide(agendaIdKey, agendaId)
 provide(LastReadKey, agendaItemLastRead)
 
 const tProposalBlockReason = computed(() => {

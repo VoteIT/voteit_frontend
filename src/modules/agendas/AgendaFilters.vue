@@ -1,16 +1,13 @@
 <script lang="ts" setup>
-import { computed, inject, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import Tag from '@/components/Tag.vue'
 import { proposalType } from '../proposals/contentTypes'
 
 import useAgendaFilter from './useAgendaFilter'
-import { agendaIdKey } from './injectionKeys'
 
 const { t } = useI18n()
-const agendaId = inject(agendaIdKey)
-if (!agendaId) throw new Error('AgendaFilters required agendaId context')
 
 const { agendaFilter, isModified, clearFilter, clearTag } = useAgendaFilter()
 
