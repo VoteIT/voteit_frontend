@@ -6,7 +6,6 @@ import QueryDialog from '@/components/QueryDialog.vue'
 import useErrorHandler from '@/composables/useErrorHandler'
 
 import useMeeting from '../useMeeting'
-import { translateMeetingRole } from '../utils'
 import useDialects from './useDialects'
 import { meetingType } from '../contentTypes'
 import { MeetingState } from '../types'
@@ -49,7 +48,7 @@ function* getDialectDefines() {
       'prepend-icon': 'mdi-account-check',
       title: t('meeting.dialectHandlesMeetingRoles', d.block_roles.length),
       subtitle: d.block_roles
-        .map((role) => translateMeetingRole(role, t))
+        .map((role) => meetingType.getRole(role).translateName(t))
         .join(', ')
     }
 }

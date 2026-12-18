@@ -11,7 +11,6 @@ import useRules from '@/composables/useRules'
 import { meetingType } from '../meetings/contentTypes'
 import useMeetingStore from '../meetings/useMeetingStore'
 import { Meeting, MeetingState } from '../meetings/types'
-import { translateMeetingRole } from '../meetings/utils'
 import { displayRoles } from './utils'
 
 const { t } = useI18n()
@@ -187,7 +186,7 @@ const searchInfo = computed<
           <v-tooltip
             v-for="{ role, icon } in displayRoles"
             :key="role"
-            :text="translateMeetingRole(role, t)"
+            :text="meetingType.getRole(role).translateName(t)"
           >
             <template
               #activator="{ props }"

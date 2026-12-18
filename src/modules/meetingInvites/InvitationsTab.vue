@@ -16,7 +16,8 @@ import useMeetingId from '../meetings/useMeetingId'
 import { MeetingRole } from '../meetings/types'
 import InvitationModal from '../meetingInvites/InvitationModal.vue'
 import InvitationAnnotation from '../meetingInvites/InvitationAnnotation.vue'
-import { getMeetingRoleIcon, translateMeetingRole } from '../meetings/utils'
+import { getMeetingRoleIcon } from '../meetings/utils'
+import { meetingType } from '../meetings/contentTypes'
 import { canDeleteMeetingInvite } from '../meetings/rules'
 import { invitationScopes } from '../organisations/registry'
 
@@ -129,7 +130,7 @@ const filteredInvites = computed(() => {
         ...inv,
         user_data: transformUserdata(inv.user_data),
         rolesDescription: inv.roles.map((role) => ({
-          title: translateMeetingRole(role, t),
+          title: meetingType.getRole(role).translateName(t),
           icon: getMeetingRoleIcon(role)
         })),
         stateLabel: stateLabels.value[inv.state]

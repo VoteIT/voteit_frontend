@@ -8,7 +8,6 @@ import useAuthStore from '../auth/useAuthStore'
 import { Author, MeetingRole } from './types'
 import * as rules from './rules'
 import { meetingType } from './contentTypes'
-import { translateMeetingRole } from './utils'
 import useMeetingStore from './useMeetingStore'
 import { slugify } from '@/utils'
 
@@ -25,7 +24,7 @@ export default function useMeeting(meetingId: MaybeRefOrGetter<number>) {
     return Object.fromEntries(
       Object.values(MeetingRole)
         .filter(predicate)
-        .map((role) => [role, translateMeetingRole(role, t)])
+        .map((role) => [role, meetingType.getRole(role).translateName(t)])
     )
   }
 

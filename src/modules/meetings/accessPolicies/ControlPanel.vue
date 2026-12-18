@@ -9,7 +9,6 @@ import { AccessPolicyType } from '@/contentTypes/types'
 
 import useMeeting from '../useMeeting'
 import { MeetingRole } from '../types'
-import { translateMeetingRole } from '../utils'
 
 import { meetingType } from '../contentTypes'
 import useAccessPolicies from './useAccessPolicies'
@@ -88,7 +87,7 @@ const roles = computed(() => {
     .filter((r) => !meetingDialect.value?.block_roles?.includes(r))
     .map((value) => ({
       disabled: NON_MODIFIABLE_ROLES.includes(value),
-      text: translateMeetingRole(value, t),
+      text: meetingType.getRole(value).translateName(t),
       value
     }))
 })

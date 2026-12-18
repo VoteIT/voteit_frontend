@@ -7,7 +7,8 @@ import { dialogAlert, dialogQuery, minTime, slugify } from '@/utils'
 import { ThemeColor } from '@/utils/types'
 import { DEFAULT_ROLE_ORDER } from '../meetings/constants'
 import { MeetingRole } from '../meetings/types'
-import { getMeetingRoleIcon, translateMeetingRole } from '../meetings/utils'
+import { getMeetingRoleIcon } from '../meetings/utils'
+import { meetingType } from '../meetings/contentTypes'
 
 import { matchedInviteType } from './contentTypes'
 import InvitedAsList from './InvitedAsList.vue'
@@ -61,7 +62,7 @@ const roles = computed(() =>
   ).map((role) => ({
     role,
     icon: getMeetingRoleIcon(role),
-    title: translateMeetingRole(role, t)
+    title: meetingType.getRole(role).translateName(t)
   }))
 )
 </script>

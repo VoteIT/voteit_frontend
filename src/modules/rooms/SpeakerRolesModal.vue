@@ -7,7 +7,7 @@ import UserSearch from '@/components/UserSearch.vue'
 import useErrorHandler from '@/composables/useErrorHandler'
 
 import useMeetingId from '../meetings/useMeetingId'
-import { translateMeetingRole } from '../meetings/utils'
+import { meetingType } from '../meetings/contentTypes'
 import { IUser } from '../organisations/types'
 import { speakerSystemType } from '../speakerLists/contentTypes'
 import { SpeakerSystemRole } from '../speakerLists/types'
@@ -58,7 +58,7 @@ function addRole(user: number) {
           <strong>
             {{
               speakerSystem.meeting_roles_to_speaker
-                .map((r) => translateMeetingRole(r, t))
+                .map((r) => meetingType.getRole(r).translateName(t))
                 .join(', ')
             }}
           </strong>

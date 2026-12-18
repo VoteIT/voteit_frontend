@@ -26,7 +26,6 @@ import usePolledInvites from '../meetingInvites/usePolledInvites'
 import AddMeeting from '../meetings/AddMeetingModal.vue'
 import useMeetings from '../meetings/useMeetings'
 import { MeetingState } from '../meetings/types'
-import { translateMeetingRole } from '../meetings/utils'
 import useMeetingStore from '../meetings/useMeetingStore'
 
 import OrgEditForm from './OrgEditForm.vue'
@@ -235,7 +234,7 @@ const meetingCount = computed(() =>
                   <v-tooltip
                     v-for="{ role, icon } in displayRoles"
                     :key="role"
-                    :text="translateMeetingRole(role, t)"
+                    :text="meetingType.getRole(role).translateName(t)"
                   >
                     <template
                       #activator="{ props }"

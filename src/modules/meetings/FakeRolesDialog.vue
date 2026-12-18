@@ -8,7 +8,7 @@ import { hasMeetingRole, setFakeRoles } from './rules'
 import { MeetingRole } from './types'
 import useMeetingId from './useMeetingId'
 import { DEFAULT_ROLE_ORDER } from './constants'
-import { translateMeetingRole } from './utils'
+import { meetingType } from './contentTypes'
 
 const meetingId = useMeetingId()
 const { t } = useI18n()
@@ -38,7 +38,7 @@ const fakeableRoles = computed(() =>
       if (value === null) return
       setFakeRole(role, value)
     },
-    title: translateMeetingRole(role, t),
+    title: meetingType.getRole(role).translateName(t),
     value: hasMeetingRole(meetingId.value, role)
   }))
 )
