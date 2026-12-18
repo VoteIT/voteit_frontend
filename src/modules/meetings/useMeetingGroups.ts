@@ -28,7 +28,9 @@ export default function useMeetingGroups(meetingId: MaybeRefOrGetter<number>) {
     canPostAs: computed(
       () => isModerator(toValue(meetingId)) || postAsGroups.value.length > 0
     ),
-    groupRoles: computed(() => [...groupStore.getGroupRoles(toValue(meetingId))]),
+    groupRoles: computed(() => [
+      ...groupStore.getGroupRoles(toValue(meetingId))
+    ]),
     meetingGroups: computed(() =>
       groupStore.filterGroups((g) => g.meeting === toValue(meetingId))
     ),
