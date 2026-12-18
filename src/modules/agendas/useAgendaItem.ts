@@ -42,10 +42,8 @@ export default function useAgendaItem(agendaId: MaybeRefOrGetter<number>) {
 
   // NEXT / PREVIOUS
   // Get selected agenda tag so that arrow navigation stays within selected tag
-  const { aiMatchesTag } = useAgendaTags(
-    computed(() =>
-      getAgendaItems((ai) => ai.meeting === agendaItem.value?.meeting)
-    )
+  const { aiMatchesTag } = useAgendaTags(() =>
+    getAgendaItems((ai) => ai.meeting === agendaItem.value?.meeting)
   )
   /**
    * The nearest agenda item in either direction that matches the selected tag.
