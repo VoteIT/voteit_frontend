@@ -59,17 +59,18 @@ const otherProposals = computed(() =>
             {{ $t('agenda.documentHelp.oneChangeReason') }}
           </p>
           <p class="mt-2">
-            {{
-              $t('agenda.documentHelp.ordinary', { button: $t('proposal.add') })
-            }}
+            {{ $t('agenda.documentHelp.ordinary', { button: $t('add') }) }}
           </p>
         </template>
         <p class="mt-2">{{ $t('agenda.documentHelp.proposals') }}</p>
         <p class="mt-2">{{ $t('agenda.documentHelp.tags') }}</p>
       </v-alert>
       <section class="other-proposals mt-6">
-        <h2 class="mb-2">{{ $t('proposal.otherProposals') }}</h2>
-        <div class="d-flex flex-column ga-3 mb-4">
+        <div class="d-flex flex-wrap align-center ga-2 mb-3">
+          <h2 class="flex-grow-1">{{ $t('proposal.otherProposals') }}</h2>
+          <AddProposalButton :agenda-id="agendaId" short />
+        </div>
+        <div class="d-flex flex-column ga-3">
           <ProposalSheet
             v-for="proposal in otherProposals"
             :key="proposal.pk"
@@ -84,7 +85,6 @@ const otherProposals = computed(() =>
             </template>
           </ProposalSheet>
         </div>
-        <AddProposalButton :agenda-id="agendaId" />
       </section>
     </v-col>
   </v-row>

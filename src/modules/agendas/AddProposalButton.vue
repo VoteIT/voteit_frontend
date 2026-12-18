@@ -9,6 +9,8 @@ import useAgendaItem from './useAgendaItem'
 const props = defineProps<{
   agendaId: number
   iconOnly?: boolean
+  /** For narrow places, where it's clear from the context what is added */
+  short?: boolean
 }>()
 
 const { t } = useI18n()
@@ -34,9 +36,16 @@ const buttonProps = computed(() => {
     canAddProposal.value && agendaItem.value?.block_proposals
       ? 'mdi-lock-outline'
       : 'mdi-text-box-plus-outline'
-  return props.iconOnly
-    ? { 'aria-label': text, icon, size: 'small', title: text }
-    : { prependIcon: icon, text }
+  if (props.iconOnly)
+    return { 'aria-label': text, icon, size: 'small', title: text }
+  if (props.short)
+    return {
+      'aria-label': text,
+      size: 'small',
+      text: t('add'),
+      title: text
+    }
+  return { prependIcon: icon, text }
 })
 </script>
 

@@ -116,7 +116,7 @@ async function deleteDocument() {
                 prepend-icon="mdi-text-box-plus-outline"
                 size="small"
                 :text="$t('proposal.change')"
-                variant="tonal"
+                variant="flat"
                 v-bind="props"
               />
             </template>
