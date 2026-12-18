@@ -1,29 +1,9 @@
 <script setup lang="ts">
-import { shallowRef } from 'vue'
-
-import { minTime } from '@/utils'
-import useErrorHandler from '@/composables/useErrorHandler'
-
-import { agendaItemType } from './contentTypes'
 import useAgendaId from './useAgendaId'
-import useAgendaItem from './useAgendaItem'
+import useAllowProposals from './useAllowProposals'
 
-const agendaId = useAgendaId()
-const { agendaItem, canChangeAgendaItem } = useAgendaItem(agendaId)
-const { handled } = useErrorHandler({ target: 'dialog' })
-
-const saving = shallowRef(false)
-async function setProposalsAllowed(value: boolean | null) {
-  saving.value = true
-  await handled(
-    () =>
-      minTime(
-        agendaItemType.api.patch(agendaId.value, { block_proposals: !value })
-      ),
-    'block_proposals'
-  )
-  saving.value = false
-}
+const { allowProposals, canChangeAgendaItem, saving, setAllowProposals } =
+  useAllowProposals(useAgendaId())
 </script>
 
 <template>
@@ -31,8 +11,8 @@ async function setProposalsAllowed(value: boolean | null) {
     v-if="canChangeAgendaItem"
     :disabled="saving"
     :label="$t('agenda.allowProposals')"
-    :model-value="!agendaItem?.block_proposals"
+    :model-value="allowProposals"
     hide-details
-    @update:model-value="setProposalsAllowed($event)"
+    @update:model-value="setAllowProposals(!!$event)"
   />
 </template>
