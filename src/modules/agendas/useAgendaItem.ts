@@ -42,26 +42,30 @@ export default function useAgendaItem(agendaId: MaybeRefOrGetter<number>) {
 
   // NEXT / PREVIOUS
   // Get selected agenda tag so that arrow navigation stays within selected tag
-  const { selectedAgendaTag } = useAgendaTags(
+  const { aiMatchesTag } = useAgendaTags(
     computed(() =>
       getAgendaItems((ai) => ai.meeting === agendaItem.value?.meeting)
     )
   )
-  function getRelativeAgendaItem(agendaItem: AgendaItem, positions: number) {
-    const agenda = getAgendaItems(
-      (ai) =>
-        ai.meeting === agendaItem.meeting &&
-        (!selectedAgendaTag.value || ai.tags.includes(selectedAgendaTag.value))
-    )
-    const index = agenda.indexOf(agendaItem)
-    return agenda[index + positions]
+  /**
+   * The nearest agenda item in either direction that matches the selected tag.
+   * The current one may not match, so its position is taken from the full agenda.
+   */
+  function getAdjacentAgendaItem(current: AgendaItem, direction: 1 | -1) {
+    const agenda = getAgendaItems((ai) => ai.meeting === current.meeting)
+    const index = agenda.findIndex((ai) => ai.pk === current.pk)
+    const candidates =
+      direction === 1
+        ? agenda.slice(index + 1)
+        : agenda.slice(0, index).reverse()
+    return candidates.find(aiMatchesTag)
   }
 
   const previousAgendaItem = computed(
-    () => agendaItem.value && getRelativeAgendaItem(agendaItem.value, -1)
+    () => agendaItem.value && getAdjacentAgendaItem(agendaItem.value, -1)
   )
   const nextAgendaItem = computed(
-    () => agendaItem.value && getRelativeAgendaItem(agendaItem.value, 1)
+    () => agendaItem.value && getAdjacentAgendaItem(agendaItem.value, 1)
   )
   // END OF NEXT / PREVIOUS
 
