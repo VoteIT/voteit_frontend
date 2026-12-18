@@ -19,7 +19,11 @@ const STATE_ORDERS: Partial<Record<PollState, [keyof Poll, 'asc' | 'desc']>> = {
 const props = withDefaults(
   defineProps<{
     agendaItem?: number
+    /** Show every state under a heading, instead of in a dropdown */
+    alwaysOpen?: boolean
     pollGap?: number
+    /** Only list polls in these states */
+    states?: readonly PollState[]
   }>(),
   {
     pollGap: 2
@@ -40,6 +44,14 @@ function setOpen(state: PollState, open: boolean) {
     : openStates.value.filter((s) => s !== state)
 }
 
+function getDropdownProps(state: PollState, title: string) {
+  return {
+    modelValue: openStates.value.includes(state),
+    'onUpdate:modelValue': (open: boolean) => setOpen(state, open),
+    title
+  }
+}
+
 // When the user moves a poll to another state, open that group so it stays
 // visible. Awaited here, since the card is likely gone by the time it resolves.
 async function openOnTransition(newState: Promise<PollState | undefined>) {
@@ -49,7 +61,7 @@ async function openOnTransition(newState: Promise<PollState | undefined>) {
 
 const tabStates = computed(() => {
   return pollType.sm
-    .getPriorityStates()
+    .getPriorityStates((s) => props.states?.includes(s.state) ?? true)
     .map((s) => {
       const [attr, direction] = STATE_ORDERS[s.state] || ['pk', 'asc']
       const polls = props.agendaItem
@@ -68,13 +80,13 @@ const tabStates = computed(() => {
 <template>
   <div class="d-flex flex-column">
     <slot v-if="tabStates.length === 0" name="empty"></slot>
-    <Dropdown
+    <component
+      :is="alwaysOpen ? 'section' : Dropdown"
       v-for="{ state, polls, title } in tabStates"
       :key="state"
-      :title="title"
-      :model-value="openStates.includes(state)"
-      @update:model-value="setOpen(state, $event)"
+      v-bind="alwaysOpen ? {} : getDropdownProps(state, title)"
     >
+      <h2 v-if="alwaysOpen" class="mb-2">{{ title }}</h2>
       <div class="d-flex flex-column my-1" :class="`ga-${pollGap}`">
         <PollCard
           :poll="p"
@@ -83,6 +95,6 @@ const tabStates = computed(() => {
           @transition="openOnTransition"
         />
       </div>
-    </Dropdown>
+    </component>
   </div>
 </template>

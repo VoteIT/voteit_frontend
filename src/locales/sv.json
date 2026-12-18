@@ -156,6 +156,7 @@
       "polls": "Omröstningar",
       "proposals": "Förslag & diskussion"
     },
+    "noOpenOrClosedPolls": "Inga pågående eller avslutade omröstningar",
     "proposalBlocked": {
       "blocked": "Förslag tillåts ej",
       "closed": "Dagordningspunkten är avslutad",
