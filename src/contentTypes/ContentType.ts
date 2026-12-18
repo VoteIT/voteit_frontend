@@ -141,7 +141,7 @@ export default class ContentType<
   /**
    * Select items for all roles, in the order they're defined
    */
-  public useRoleItems(icons?: Record<Role, string>) {
+  public useRoleItems() {
     const roles = this.roles
     if (!roles) throw new Error('No role definitions available')
     const { t } = useI18n()
@@ -149,7 +149,7 @@ export default class ContentType<
       (Object.keys(roles) as Role[]).map((value) => ({
         value,
         title: roles[value].translateName(t),
-        props: icons && { prependIcon: icons[value] }
+        props: { prependIcon: roles[value].icon }
       }))
     )
   }

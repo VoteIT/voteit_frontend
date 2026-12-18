@@ -37,10 +37,12 @@ export const speakerSystemType = new ContentType<
     endpoint: 'speaker-system-roles/',
     definitions: {
       speaker: {
+        icon: 'mdi-chat',
         translateHelp: (t) => t('role.help.speaker'),
         translateName: (t) => t('role.speaker')
       },
       list_moderator: {
+        icon: 'mdi-gavel',
         translateHelp: (t) => t('role.help.list_moderator'),
         translateName: (t) => t('role.list_moderator')
       }

@@ -14,18 +14,13 @@ import { organisationType } from './contentTypes'
 import { OrganisationRole } from './types'
 import useOrgStore from './useOrgStore'
 
-const organisationIcons: Record<OrganisationRole, string> = {
-  meeting_creator: 'mdi-calendar-plus',
-  org_manager: 'mdi-account-supervisor-circle'
-}
-
 const { t } = useI18n()
 const authStore = useAuthStore()
 const { handled } = useErrorHandler({ target: 'dialog' })
 const orgStore = useOrgStore()
 
 const selectedRole = shallowRef(OrganisationRole.MeetingCreator)
-const roleItems = organisationType.useRoleItems(organisationIcons)
+const roleItems = organisationType.useRoleItems()
 
 async function addRole(user: number) {
   if (!orgStore.organisation) throw new Error('No organisation')
@@ -59,7 +54,6 @@ async function removeConfirm(user: number, role?: OrganisationRole) {
       class="mb-4"
       :contentType="organisationType"
       :pk="orgStore.organisation.pk"
-      :icons="organisationIcons"
       :remove-confirm="removeConfirm"
     />
     <div class="d-flex flex-wrap ga-2">
@@ -69,7 +63,7 @@ async function removeConfirm(user: number, role?: OrganisationRole) {
         hide-details
         :items="roleItems"
         :label="$t('role.add')"
-        :prepend-inner-icon="organisationIcons[selectedRole]"
+        :prepend-inner-icon="organisationType.getRole(selectedRole).icon"
       />
       <UserSearch class="flex-grow-1" @submit="addRole" />
     </div>

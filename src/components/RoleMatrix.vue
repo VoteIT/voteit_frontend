@@ -27,7 +27,6 @@ const props = withDefaults(
     cols?: Role[]
     contentType: ContentType<any, any, Role>
     filter?: FilterFunction
-    icons: Record<string, string>
     pk: number
     readonlyRoles?: Record<string, string>
     removeConfirm?(user: number, role?: string): Promise<boolean>
@@ -75,7 +74,7 @@ function roleToCol(name: Role): DescribedColumn {
     getValue(user) {
       return user.assigned.has(name)
     },
-    icon: props.icons[name],
+    icon: props.contentType.getRole(name)?.icon,
     name
   }
   if (name in props.readonlyRoles) return readonlyColumn

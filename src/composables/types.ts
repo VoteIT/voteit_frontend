@@ -87,6 +87,7 @@ export interface ContextRole<Role extends string = string> {
 }
 
 export interface ContextRoleDefinition {
+  icon: string
   translateHelp(t: ComposerTranslation): string
   translateName(t: ComposerTranslation): string
 }

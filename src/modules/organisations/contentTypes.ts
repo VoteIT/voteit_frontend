@@ -16,10 +16,12 @@ export const organisationType = new ContentType<
   roles: {
     definitions: {
       org_manager: {
+        icon: 'mdi-account-supervisor-circle',
         translateHelp: (t) => t('role.help.org_manager'),
         translateName: (t) => t('role.org_manager')
       },
       meeting_creator: {
+        icon: 'mdi-calendar-plus',
         translateHelp: (t) => t('role.help.meeting_creator'),
         translateName: (t) => t('role.meeting_creator')
       }

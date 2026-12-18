@@ -7,7 +7,6 @@ import { dialogAlert, dialogQuery, minTime, slugify } from '@/utils'
 import { ThemeColor } from '@/utils/types'
 import { DEFAULT_ROLE_ORDER } from '../meetings/constants'
 import { MeetingRole } from '../meetings/types'
-import { getMeetingRoleIcon } from '../meetings/utils'
 import { meetingType } from '../meetings/contentTypes'
 
 import { matchedInviteType } from './contentTypes'
@@ -59,11 +58,10 @@ const roles = computed(() =>
   DEFAULT_ROLE_ORDER.filter(
     (role) =>
       role !== MeetingRole.Participant && props.invite.roles.includes(role)
-  ).map((role) => ({
-    role,
-    icon: getMeetingRoleIcon(role),
-    title: meetingType.getRole(role).translateName(t)
-  }))
+  ).map((role) => {
+    const { icon, translateName } = meetingType.getRole(role)
+    return { role, icon, title: translateName(t) }
+  })
 )
 </script>
 

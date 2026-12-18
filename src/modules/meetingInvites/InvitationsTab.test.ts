@@ -66,11 +66,10 @@ vi.mock('../meetings/useMeeting', () => ({
 }))
 
 vi.mock('../meetings/rules', () => ({ canDeleteMeetingInvite: () => true }))
-vi.mock('../meetings/utils', () => ({
-  getMeetingRoleIcon: () => 'mdi-account'
-}))
 vi.mock('../meetings/contentTypes', () => ({
-  meetingType: { getRole: () => ({ translateName: () => 'role' }) }
+  meetingType: {
+    getRole: () => ({ icon: 'mdi-account', translateName: () => 'role' })
+  }
 }))
 
 vi.mock('@/socket/useChannel', () => ({

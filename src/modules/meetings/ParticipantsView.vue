@@ -25,7 +25,6 @@ import { meetingType } from './contentTypes'
 import useMeetingTitle from './useMeetingTitle'
 import MeetingGroupsTab from './MeetingGroupsTab.vue'
 import MeetingToolbar from './MeetingToolbar.vue'
-import { roleIcons } from './utils'
 import useMeetingGroups from './useMeetingGroups'
 import useGroupStore from './useGroupStore'
 
@@ -189,7 +188,6 @@ function filterParticipants(_value: unknown, _query: string, item: any) {
             :cols="matrixCols"
             :contentType="meetingType"
             :filter="filterParticipants"
-            :icons="roleIcons"
             :pk="meetingId"
             :readonly-roles="readonlyRoles"
             :remove-confirm="removeConfirm"

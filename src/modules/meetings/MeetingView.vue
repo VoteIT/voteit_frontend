@@ -18,7 +18,6 @@ import useMeeting from './useMeeting'
 import useMeetingGroups from './useMeetingGroups'
 import { MeetingRole } from './types'
 import { DEFAULT_ROLE_ORDER } from './constants'
-import { getMeetingRoleIcon } from './utils'
 import { meetingType } from './contentTypes'
 import { meetingDialectChangedEvent } from './events'
 import { meetingFetchFailed } from './requirements'
@@ -40,10 +39,10 @@ function nonParticipantRole(role: MeetingRole) {
 const roleList = computed(() => {
   return DEFAULT_ROLE_ORDER.filter(
     (role) => nonParticipantRole(role) && userRoles.value?.has(role)
-  ).map((role) => ({
-    prependIcon: getMeetingRoleIcon(role),
-    title: meetingType.getRole(role).translateName(t)
-  }))
+  ).map((role) => {
+    const { icon, translateName } = meetingType.getRole(role)
+    return { prependIcon: icon, title: translateName(t) }
+  })
 })
 
 const groupList = computed(() => {

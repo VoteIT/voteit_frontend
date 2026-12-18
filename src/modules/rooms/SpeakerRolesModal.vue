@@ -23,13 +23,8 @@ const { getRoomSpeakerSystem } = useSpeakerStore()
 const { getUserIds } = speakerSystemType.useContextRoles()
 const { handled } = useErrorHandler({ target: 'dialog' })
 
-const systemIcons: Record<SpeakerSystemRole, string> = {
-  speaker: 'mdi-chat',
-  list_moderator: 'mdi-gavel'
-}
-
 const selectedRole = shallowRef(SpeakerSystemRole.Speaker)
-const roleItems = speakerSystemType.useRoleItems(systemIcons)
+const roleItems = speakerSystemType.useRoleItems()
 
 const speakerSystem = computed(() => getRoomSpeakerSystem(props.room))
 const userIds = computed(() =>
@@ -69,7 +64,6 @@ function addRole(user: number) {
       admin
       class="mb-4"
       :content-type="speakerSystemType"
-      :icons="systemIcons"
       :pk="speakerSystem.pk"
     />
     <div class="d-flex flex-wrap ga-2 mb-2">
@@ -79,7 +73,7 @@ function addRole(user: number) {
         hide-details
         :items="roleItems"
         :label="$t('role.add')"
-        :prepend-inner-icon="systemIcons[selectedRole]"
+        :prepend-inner-icon="speakerSystemType.getRole(selectedRole).icon"
       />
       <UserSearch
         class="flex-grow-1"

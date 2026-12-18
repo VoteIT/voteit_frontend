@@ -94,22 +94,27 @@ export const meetingType = new ContentType<
   roles: {
     definitions: {
       [MeetingRole.Participant]: {
+        icon: 'mdi-eye',
         translateHelp: (t) => t('role.help.participant'),
         translateName: (t) => t('role.participant')
       },
       [MeetingRole.Proposer]: {
+        icon: 'mdi-text-box-plus',
         translateHelp: (t) => t('role.help.proposer'),
         translateName: (t) => t('role.proposer')
       },
       [MeetingRole.Discusser]: {
+        icon: 'mdi-comment',
         translateHelp: (t) => t('role.help.discusser'),
         translateName: (t) => t('role.discusser')
       },
       [MeetingRole.PotentialVoter]: {
+        icon: 'mdi-star-outline',
         translateHelp: (t) => t('role.help.potential_voter'),
         translateName: (t) => t('role.potential_voter')
       },
       [MeetingRole.Moderator]: {
+        icon: 'mdi-gavel',
         translateHelp: (t) => t('role.help.moderator'),
         translateName: (t) => t('role.moderator')
       }
