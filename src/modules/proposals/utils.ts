@@ -3,10 +3,17 @@ import { stripHTML } from '@/utils'
 import { getHTMLTags } from '../meetings/useTags'
 
 import { UNRESOLVED_STATES } from './constants'
-import type { Proposal } from './types'
+import { ProposalState, type Proposal } from './types'
 
 export function isUnresolved({ state }: Pick<Proposal, 'state'>) {
   return UNRESOLVED_STATES.includes(state)
+}
+
+/**
+ * Retracted proposals are left out wherever proposals are counted for navigation
+ */
+export function isCountedProposal({ state }: Pick<Proposal, 'state'>) {
+  return state !== ProposalState.Retracted
 }
 
 /**

@@ -16,7 +16,7 @@ import { PollState } from '@/modules/polls/types'
 import useProposalStore from '@/modules/proposals/useProposalStore'
 import useMeeting from '../useMeeting'
 import useMeetingId from '../useMeetingId'
-import { Proposal, ProposalState } from '@/modules/proposals/types'
+import { isCountedProposal } from '@/modules/proposals/utils'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -40,13 +40,6 @@ const aiGroups = computed(() =>
     (s) => s.state !== AgendaState.Private || !!isModerator.value
   )
 )
-
-/**
- * Retracted proposals shouldn't be counted in agenda item menu
- */
-function isCountedProposal({ state }: Proposal) {
-  return state !== ProposalState.Retracted
-}
 
 /**
  * Get menu items for a given agenda state
