@@ -8,7 +8,6 @@ import { RestError } from '@/utils/types'
 import useDefaults from '@/composables/useDefaults'
 import useRules from '@/composables/useRules'
 import Richtext from '@/components/Richtext.vue'
-import WorkflowState from '@/components/WorkflowState.vue'
 import TagEdit from '@/components/TagEdit.vue'
 import RichtextEditor from '@/components/RichtextEditor.vue'
 import Headline from '@/components/Headline.vue'
@@ -20,7 +19,6 @@ import { agendaItemType } from './contentTypes'
 const props = defineProps<{
   agendaItem: AgendaItem
   body?: string // May load later
-  canEdit?: boolean
 }>()
 
 const editing = defineModel<boolean>('editing')
@@ -127,17 +125,7 @@ async function save() {
     </div>
   </div>
   <div v-else class="mb-8">
-    <div class="d-flex">
-      <div class="flex-grow-1">
-        <WorkflowState
-          :admin="canEdit"
-          :content-type="agendaItemType"
-          :object="agendaItem"
-        />
-        <h1>{{ agendaItem.title }}</h1>
-      </div>
-      <slot name="appendTitle"></slot>
-    </div>
+    <h1>{{ agendaItem.title }}</h1>
     <Richtext v-if="body" :value="body" :maxHeight="collapsedBodyHeight" />
   </div>
 </template>

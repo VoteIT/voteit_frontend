@@ -149,6 +149,13 @@
     "sortAlphabetically": "Sort alphabetically",
     "setTo": "Set to",
     "tagEditInfo": "Tags - used as filters in agenda menu",
+    "newCount": "{count} new | {count} new",
+    "tabs": {
+      "documents": "Text documents",
+      "overview": "Overview",
+      "polls": "Polls",
+      "proposals": "Proposals & discussion"
+    },
     "proposalBlocked": {
       "blocked": "Proposals are not allowed",
       "closed": "This agenda item is closed",
@@ -262,7 +269,9 @@
     "discussions": "Discussions",
     "hideComments": "Hide comments",
     "notDiscusser": "You don't have permission to add comments in this meeting.",
-    "postPlaceholder": "Write your comment"
+    "postCount": "No posts | One post | {count} posts",
+    "postPlaceholder": "Write your comment",
+    "unsentConfirm": "You have written a post that has not been sent. If you leave, the text will be lost.\nDo you want to leave?"
   },
   "electoralRegister": {
     "active": "Active",
@@ -897,7 +906,6 @@
     "resultInPoll": "{result} in poll {poll}",
     "numVoted": "No votes registered | {voted} / {total} voted | {voted} / {total} voted",
     "new": "New poll",
-    "pollCount": "No polls | One poll | {count} polls",
     "poll": "Poll | Polls",
     "pollDescription": "{method} poll with one proposal | {method} poll with {count} proposals",
     "rankingSelectAs": "Select as",
