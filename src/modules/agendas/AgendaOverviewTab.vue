@@ -8,6 +8,9 @@ import useMeeting from '../meetings/useMeeting'
 import PollCard from '../polls/Poll.vue'
 import { PollState } from '../polls/types'
 import usePollStore from '../polls/usePollStore'
+import { proposalType } from '../proposals/contentTypes'
+import { ProposalState } from '../proposals/types'
+import useProposalStore from '../proposals/useProposalStore'
 
 import AgendaItemDescription from './AgendaItemDescription.vue'
 import AISpeakerLists from './AISpeakerLists.vue'
@@ -15,6 +18,15 @@ import { AgendaItem } from './types'
 import useAgendaItem from './useAgendaItem'
 import useAgendaUnread from './useAgendaUnread'
 import { getAgendaItemRoute } from './utils'
+
+// Decided ones first. Retracted proposals aren't counted, here or in the total.
+const PROPOSAL_STATE_ORDER = [
+  ProposalState.Approved,
+  ProposalState.Voting,
+  ProposalState.Published,
+  ProposalState.Denied,
+  ProposalState.Unhandled
+] as const
 
 const props = defineProps<{
   agendaItem: AgendaItem
@@ -31,6 +43,24 @@ const { posts, proposals } = useAgendaUnread(() => props.agendaItem.pk)
 
 const ongoingPolls = computed(() =>
   orderBy(getAiPolls(props.agendaItem.pk, PollState.Ongoing), 'started')
+)
+
+const { countAiProposals } = useProposalStore()
+const proposalStates = computed(() =>
+  PROPOSAL_STATE_ORDER.map((state) => {
+    const count = countAiProposals(
+      props.agendaItem.pk,
+      (p) => p.state === state
+    )
+    const { color, icon, translate } = proposalType.sm.getState(state)!
+    return {
+      color,
+      count,
+      icon,
+      state,
+      text: `${count} ${translate(t, count)}`
+    }
+  }).filter(({ count }) => count)
 )
 
 const contentCards = computed(() => [
@@ -74,7 +104,21 @@ const toContent = computed(() =>
             :subtitle="unread ? $t('agenda.newCount', unread) : undefined"
             :title="title"
             :to="toContent"
-          />
+          >
+            <v-card-text
+              v-if="id === 'proposals' && proposalStates.length"
+              class="d-flex flex-wrap ga-1"
+            >
+              <v-chip
+                v-for="{ color, icon, state, text } in proposalStates"
+                :key="state"
+                :color="color"
+                :prepend-icon="icon"
+                size="small"
+                :text="text"
+              />
+            </v-card-text>
+          </v-card>
         </v-col>
       </v-row>
     </v-col>
