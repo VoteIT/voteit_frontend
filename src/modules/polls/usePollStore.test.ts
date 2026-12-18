@@ -26,6 +26,19 @@ function addPoll(pk: number, state: PollState, agenda_item = 1) {
   send('poll.changed', { pk, state, agenda_item, meeting: 1, proposals: [] })
 }
 
+test('only ongoing polls the user can vote in, and has not, are counted', () => {
+  const { countAiUnvotedPolls } = usePollStore()
+  addPoll(1, PollState.Ongoing)
+  addPoll(2, PollState.Ongoing)
+  addPoll(3, PollState.Finished)
+  addPoll(4, PollState.Ongoing) // Not a voter
+  addPoll(5, PollState.Ongoing, 2) // Other agenda item
+  expect(countAiUnvotedPolls(1)).toBe(2)
+
+  send('vote.changed', { pk: 1, poll: 1 })
+  expect(countAiUnvotedPolls(1)).toBe(1)
+})
+
 describe('castVote', () => {
   const poll = { pk: 1 } as Poll
   const vote = { pk: 9, poll: 1, abstain: false, vote: { choice: 1 } }

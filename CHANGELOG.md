@@ -7,7 +7,7 @@ Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, A
 ## Unreleased
 
 - Agenda items: A toolbar with buttons for the previous and next agenda item, following the agenda order and the selected agenda tag. The buttons stay on the same tab. Closes [#279](https://github.com/VoteIT/voteit_frontend/issues/279)
-- Agenda items: The content is split into tabs: an overview with a link to the text document, description, ongoing polls and speaker lists, text documents, proposals and discussion, and polls, with ongoing and closed ones first. The overview shows how many proposals and posts there are, how many are new, and the number of proposals in each state. An agenda item is marked as read only if its proposals and discussion were opened
+- Agenda items: The content is split into tabs: an overview with a link to the text document, description, ongoing polls and speaker lists, text documents, proposals and discussion, and polls, with ongoing and closed ones first. The polls tab shows how many ongoing polls you have left to vote in. The overview shows how many proposals and posts there are, how many are new, and the number of proposals in each state. An agenda item is marked as read only if its proposals and discussion were opened
 - Text documents: Shown as a continuous text, with the tag, proposals and button for proposing a change next to each paragraph. Beside it are an explanation of how it works, and the agenda item's other proposals
 - Discussion: Leaving an agenda item with an unsent post asks for confirmation
 - Bugfix: Next and previous agenda item in the plenary view go to the nearest item, when the open one doesn't have the selected agenda tag

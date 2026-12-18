@@ -932,6 +932,7 @@
     "timeToVote": "Tid til at stemme",
     "timeToVoteDescription": "Der er en afstemning, hvor du endnu ikke har stemt. | Der er {count} afstemninger, hvor du endnu ikke har stemt.",
     "unknown": "Ukendt afstemning",
+    "unvotedCount": "Én afstemning at stemme i | {count} afstemninger at stemme i",
     "unvoted": "Ikke stemt",
     "nextUnvoted": "Næste: {title}",
     "vote": "Stem",

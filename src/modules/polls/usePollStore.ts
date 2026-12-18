@@ -10,6 +10,7 @@ import {
 import { defineStore } from 'pinia'
 import { computed, shallowReactive } from 'vue'
 
+import { countMatching } from '@/utils'
 import { Vote } from '@/contentTypes/types'
 import IndexedMap from '@/utils/IndexedMap'
 import { agendaDeletedEvent } from '../agendas/events'
@@ -170,12 +171,17 @@ export default defineStore('polls', () => {
     return filterPolls(getMeetingUnvotedPredicate(meeting))
   }
 
+  function countAiUnvotedPolls(agendaItem: number) {
+    return countMatching(polls.iterBy('agenda_item', agendaItem), isUnvotedPoll)
+  }
+
   return {
     allPollTitles,
     anyAiPoll,
     anyPoll,
     anyPollWithProposal,
     castVote,
+    countAiUnvotedPolls,
     createPoll,
     filterPolls,
     getPoll,

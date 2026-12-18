@@ -9,6 +9,7 @@ import { MenuItem } from '@/utils/types'
 
 import MeetingToolbar from '../meetings/MeetingToolbar.vue'
 import useMeeting from '../meetings/useMeeting'
+import usePollStore from '../polls/usePollStore'
 import { isPollable } from '../proposals/constants'
 import useProposalStore from '../proposals/useProposalStore'
 
@@ -37,6 +38,7 @@ const emit = defineEmits<{ selectTab: [tab: AgendaTab] }>()
 const { t } = useI18n()
 const { lgAndDown, xs } = useDisplay()
 const { meeting } = useMeeting(() => props.agendaItem.meeting)
+const { countAiUnvotedPolls } = usePollStore()
 const { anyAiProposal } = useProposalStore()
 
 const { canAddPoll, canChangeAgendaItem, nextAgendaItem, previousAgendaItem } =
@@ -77,6 +79,28 @@ function getTabTitle(tab: AgendaTab) {
       return t('agenda.tabs.polls')
   }
 }
+
+/** What awaits the user on a tab */
+function getTabBadge(tab: AgendaTab) {
+  switch (tab) {
+    case 'proposals':
+      return {
+        content: unreadCount.value,
+        title: t('agenda.newCount', unreadCount.value)
+      }
+    case 'polls': {
+      const count = countAiUnvotedPolls(props.agendaItem.pk)
+      return { content: count, title: t('poll.unvotedCount', count) }
+    }
+  }
+}
+const tabItems = computed(() =>
+  props.tabs.map((tab) => ({
+    badge: getTabBadge(tab),
+    title: getTabTitle(tab),
+    value: tab
+  }))
+)
 
 const hasPollableProposals = computed(() =>
   anyAiProposal(props.agendaItem.pk, isPollable)
@@ -139,15 +163,18 @@ const allMenuItems = computed<MenuItem[]>(() => {
           show-arrows
           @update:model-value="emit('selectTab', $event as AgendaTab)"
         >
-          <v-tab v-for="tab in tabs" :key="tab" :value="tab">
-            {{ getTabTitle(tab) }}
+          <v-tab
+            v-for="{ badge, title, value } in tabItems"
+            :key="value"
+            :value="value"
+          >
+            {{ title }}
             <v-badge
-              v-if="tab === 'proposals' && unreadCount"
+              v-if="badge?.content"
+              v-bind="badge"
               class="ml-2"
               color="primary"
-              :content="unreadCount"
               inline
-              :title="$t('agenda.newCount', unreadCount)"
             />
           </v-tab>
         </v-tabs>

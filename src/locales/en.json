@@ -932,6 +932,7 @@
     "timeToVote": "Time to vote",
     "timeToVoteDescription": "There is a poll where you haven't voted yet. | There are {count} polls where you haven't voted yet.",
     "unknown": "Unknown poll",
+    "unvotedCount": "One poll to vote in | {count} polls to vote in",
     "unvoted": "Unvoted",
     "nextUnvoted": "Next: {title}",
     "vote": "Vote",
