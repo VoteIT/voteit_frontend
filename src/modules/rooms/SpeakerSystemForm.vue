@@ -3,9 +3,8 @@ import { map, range, sorted } from 'itertools'
 import { computed, reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import { meetingType } from '../meetings/contentTypes'
 import { MeetingRole } from '../meetings/types'
-import useMeeting from '../meetings/useMeeting'
-import useMeetingId from '../meetings/useMeetingId'
 import {
   SpeakerSystemEditable,
   SpeakerSystemMethod
@@ -29,8 +28,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const meetingId = useMeetingId()
-const { roleItems } = useMeeting(meetingId)
+const roleItems = meetingType.useRoleItems()
 
 const formData = reactive<SpeakerSystemEditable>(
   props.modelValue || {

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, shallowRef } from 'vue'
+import { shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { dialogAlert, dialogQuery } from '@/utils'
@@ -25,13 +25,7 @@ const { handled } = useErrorHandler({ target: 'dialog' })
 const orgStore = useOrgStore()
 
 const selectedRole = shallowRef(OrganisationRole.MeetingCreator)
-const roleItems = computed(() =>
-  Object.values(OrganisationRole).map((value) => ({
-    value,
-    title: organisationType.getRole(value).translateName(t),
-    props: { prependIcon: organisationIcons[value] }
-  }))
-)
+const roleItems = organisationType.useRoleItems(organisationIcons)
 
 async function addRole(user: number) {
   if (!orgStore.organisation) throw new Error('No organisation')

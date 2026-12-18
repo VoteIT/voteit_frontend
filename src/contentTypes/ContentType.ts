@@ -1,3 +1,6 @@
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
 import { socket } from '@/socket'
 import type { IChannelsMessage } from '@/socket/types'
 import { ContextRole, ContextRoleDefinition } from '@/composables/types'
@@ -133,6 +136,22 @@ export default class ContentType<
   public getRole(role: Role): ContextRoleDefinition {
     if (!this.roles) throw new Error('No role definitions available')
     return this.roles[role]
+  }
+
+  /**
+   * Select items for all roles, in the order they're defined
+   */
+  public useRoleItems(icons?: Record<Role, string>) {
+    const roles = this.roles
+    if (!roles) throw new Error('No role definitions available')
+    const { t } = useI18n()
+    return computed(() =>
+      (Object.keys(roles) as Role[]).map((value) => ({
+        value,
+        title: roles[value].translateName(t),
+        props: icons && { prependIcon: icons[value] }
+      }))
+    )
   }
 
   public updateMap(map: Map<number, T>, channelMap?: ChannelMap<T>) {

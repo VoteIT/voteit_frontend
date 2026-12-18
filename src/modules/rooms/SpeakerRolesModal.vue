@@ -29,13 +29,7 @@ const systemIcons: Record<SpeakerSystemRole, string> = {
 }
 
 const selectedRole = shallowRef(SpeakerSystemRole.Speaker)
-const roleItems = computed(() =>
-  Object.values(SpeakerSystemRole).map((value) => ({
-    value,
-    title: speakerSystemType.getRole(value).translateName(t),
-    props: { prependIcon: systemIcons[value] }
-  }))
-)
+const roleItems = speakerSystemType.useRoleItems(systemIcons)
 
 const speakerSystem = computed(() => getRoomSpeakerSystem(props.room))
 const userIds = computed(() =>

@@ -21,13 +21,6 @@ export default function useMeeting(meetingId: MaybeRefOrGetter<number>) {
   const meetingRoles = meetingType.useContextRoles()
   const { t } = useI18n()
 
-  const roleItems = computed(() => {
-    return Object.values(MeetingRole).map((value) => ({
-      value,
-      title: translateMeetingRole(value, t)
-    }))
-  })
-
   function getRoleLabels(predicate: Predicate<MeetingRole> = () => true) {
     return Object.fromEntries(
       Object.values(MeetingRole)
@@ -104,7 +97,6 @@ export default function useMeeting(meetingId: MaybeRefOrGetter<number>) {
     meetingRoute,
     meetingUrl,
     postAs,
-    roleItems,
     roleLabels,
     roleLabelsEditable,
     userRoles,
