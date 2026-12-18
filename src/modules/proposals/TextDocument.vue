@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
+import { computed, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { dialogQuery } from '@/utils'
@@ -54,7 +54,7 @@ const changedParagraphs = computed(() =>
 const changedPks = computed(
   () => new Set(changedParagraphs.value.map((p) => p.pk))
 )
-const dialogParagraph = ref<number>()
+const dialogParagraph = shallowRef<number>()
 
 function editDocument() {
   openModal({
@@ -72,85 +72,94 @@ async function deleteDocument() {
   )
     await handled(() => proposalTextType.api.delete(props.document.pk))
 }
-
-const collapsed = ref(false)
 </script>
 
 <template>
-  <v-card class="my-2 proposal-text" :border="true" :title="document.title">
-    <template #append>
+  <article class="proposal-text">
+    <header class="d-flex align-center mb-2">
+      <h2 class="flex-grow-1">{{ document.title }}</h2>
       <v-btn
         v-if="perms.change"
+        :aria-label="$t('proposal.textModify')"
         icon="mdi-pencil"
+        size="small"
+        :title="$t('proposal.textModify')"
         variant="text"
         @click="editDocument"
       />
       <v-btn
         v-if="perms.delete"
-        icon="mdi-delete"
-        variant="text"
+        :aria-label="$t('content.delete')"
         color="warning"
+        icon="mdi-delete"
+        size="small"
+        :title="$t('content.delete')"
+        variant="text"
         @click="deleteDocument"
       />
-      <v-btn
-        variant="text"
-        icon="mdi-chevron-up"
-        :class="{ collapsed }"
-        @click="collapsed = !collapsed"
-      />
-    </template>
-    <v-expand-transition>
-      <div v-show="!collapsed">
-        <template v-for="p in document.paragraphs" :key="p.pk">
-          <v-divider />
-          <v-card-text>
-            <Tag :name="p.tag" />
-            <p class="mt-2 proposal-text-paragraph">{{ p.body }}</p>
-          </v-card-text>
-          <v-card-actions v-if="perms.addProposal || changedPks.has(p.pk)">
-            <AddTextProposalModal v-if="perms.addProposal" :paragraph="p">
-              <template #activator="{ props }">
-                <v-btn
-                  color="primary"
-                  prepend-icon="mdi-text-box-plus-outline"
-                  size="small"
-                  :text="$t('proposal.change')"
-                  variant="flat"
-                  v-bind="props"
-                />
-              </template>
-            </AddTextProposalModal>
-            <v-badge
-              v-if="changedPks.has(p.pk)"
-              color="secondary"
-              :content="proposalCount[p.tag]"
-            >
+    </header>
+    <v-sheet border class="py-2" rounded>
+      <section
+        v-for="p in document.paragraphs"
+        :key="p.pk"
+        class="paragraph d-flex flex-column flex-md-row px-4 px-md-6 py-3"
+      >
+        <p class="proposal-text-paragraph flex-grow-1">{{ p.body }}</p>
+        <div
+          class="paragraph-actions d-flex flex-row flex-md-column flex-wrap align-center align-md-start ga-2"
+        >
+          <Tag :name="p.tag" />
+          <AddTextProposalModal v-if="perms.addProposal" :paragraph="p">
+            <template #activator="{ props }">
               <v-btn
-                prepend-icon="mdi-text-box-search-outline"
+                color="primary"
+                prepend-icon="mdi-text-box-plus-outline"
                 size="small"
-                :text="$t('proposal.showParagraphProposals')"
+                :text="$t('proposal.change')"
                 variant="tonal"
-                @click="dialogParagraph = p.pk"
+                v-bind="props"
               />
-            </v-badge>
-          </v-card-actions>
-        </template>
-      </div>
-    </v-expand-transition>
+            </template>
+          </AddTextProposalModal>
+          <v-btn
+            v-if="changedPks.has(p.pk)"
+            prepend-icon="mdi-text-box-search-outline"
+            size="small"
+            :text="$t('proposal.proposalCount', proposalCount[p.tag])"
+            variant="tonal"
+            @click="dialogParagraph = p.pk"
+          />
+        </div>
+      </section>
+    </v-sheet>
     <ParagraphProposalsDialog
       v-model="dialogParagraph"
       :document="document"
       :paragraphs="changedParagraphs"
     />
-  </v-card>
+  </article>
 </template>
 
-<style lang="sass">
+<style lang="sass" scoped>
 .proposal-text
-  .mdi-chevron-up
-    transition: transform 250ms
-  .collapsed .mdi-chevron-up
-    transform: rotate(180deg)
+  max-width: 1100px
+  margin-inline: auto
+.paragraph
+  gap: 8px 32px
+  // Ties a paragraph to its actions in the margin
+  &:hover,
+  &:focus-within
+    background-color: rgba(var(--v-theme-primary), .04)
+  .proposal-text-paragraph
+    min-width: 0
+    line-height: 1.6
+.paragraph-actions
+  flex: 0 0 auto
+  @media (min-width: 960px)
+    width: 190px
+</style>
+
+<style lang="sass">
 .proposal-text-paragraph
   white-space: pre-line
 
