@@ -102,11 +102,11 @@ async function deleteDocument() {
       <section
         v-for="p in document.paragraphs"
         :key="p.pk"
-        class="paragraph d-flex flex-column flex-md-row px-4 px-md-6 py-3"
+        class="paragraph d-flex flex-wrap px-4 px-md-6 py-3"
       >
-        <p class="proposal-text-paragraph flex-grow-1">{{ p.body }}</p>
+        <p class="proposal-text-paragraph">{{ p.body }}</p>
         <div
-          class="paragraph-actions d-flex flex-row flex-md-column flex-wrap align-center align-md-start ga-2"
+          class="paragraph-actions d-flex flex-wrap align-center align-content-start ga-2"
         >
           <Tag :name="p.tag" />
           <AddTextProposalModal v-if="perms.addProposal" :paragraph="p">
@@ -141,22 +141,18 @@ async function deleteDocument() {
 </template>
 
 <style lang="sass" scoped>
-.proposal-text
-  max-width: 1100px
-  margin-inline: auto
 .paragraph
   gap: 8px 32px
-  // Ties a paragraph to its actions in the margin
+  // Ties a paragraph to its actions
   &:hover,
   &:focus-within
     background-color: rgba(var(--v-theme-primary), .04)
+  // The actions are beside the text if there's room for both, otherwise below
   .proposal-text-paragraph
-    min-width: 0
+    flex: 999 1 400px
     line-height: 1.6
 .paragraph-actions
-  flex: 0 0 auto
-  @media (min-width: 960px)
-    width: 190px
+  flex: 1 1 190px
 </style>
 
 <style lang="sass">

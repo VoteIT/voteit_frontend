@@ -206,8 +206,12 @@ provide(TagClickHandlerKey, async (tagName) => {
         />
       </v-window-item>
       <v-window-item class="pa-1" value="documents">
-        <v-progress-circular v-if="loading" indeterminate class="my-2" />
-        <TextDocuments />
+        <v-row>
+          <v-col cols="12" lg="8">
+            <v-progress-circular v-if="loading" indeterminate class="my-2" />
+            <TextDocuments />
+          </v-col>
+        </v-row>
       </v-window-item>
       <v-window-item class="pa-1" value="proposals">
         <AgendaContentTab :agenda-item="agendaItem" :loading="loading" />
