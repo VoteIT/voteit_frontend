@@ -149,6 +149,9 @@
     "sortAlphabetically": "Sort alphabetically",
     "setTo": "Set to",
     "tagEditInfo": "Tags - used as filters in agenda menu",
+    "documentProposals": "One proposal to change the text | {count} proposals to change the text",
+    "documentPropose": "Text document. Read it and propose changes.",
+    "documentRead": "Text document. Read it here.",
     "newCount": "{count} new | {count} new",
     "tabs": {
       "documents": "Text documents",

@@ -149,6 +149,9 @@
     "sortAlphabetically": "Sortér alfabetisk",
     "setTo": "Sæt til",
     "tagEditInfo": "Tags - bruges som filtre i dagsordensmenuen",
+    "documentProposals": "Ét ændringsforslag til teksten | {count} ændringsforslag til teksten",
+    "documentPropose": "Tekstdokument. Læs det og foreslå ændringer.",
+    "documentRead": "Tekstdokument. Læs det her.",
     "newCount": "{count} nyt | {count} nye",
     "tabs": {
       "documents": "Tekstdokumenter",

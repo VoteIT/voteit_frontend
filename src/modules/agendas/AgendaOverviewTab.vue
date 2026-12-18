@@ -9,7 +9,7 @@ import PollCard from '../polls/Poll.vue'
 import { PollState } from '../polls/types'
 import usePollStore from '../polls/usePollStore'
 import { proposalType } from '../proposals/contentTypes'
-import { ProposalState } from '../proposals/types'
+import { isVisibleParagraphProposal, ProposalState } from '../proposals/types'
 import useProposalStore from '../proposals/useProposalStore'
 
 import AgendaItemDescription from './AgendaItemDescription.vue'
@@ -38,14 +38,28 @@ const editing = defineModel<boolean>('editing')
 const { t } = useI18n()
 const { meeting } = useMeeting(() => props.agendaItem.meeting)
 const { getAiPolls } = usePollStore()
-const { agendaBody } = useAgendaItem(() => props.agendaItem.pk)
+const { agendaBody, canAddProposal } = useAgendaItem(() => props.agendaItem.pk)
 const { posts, proposals } = useAgendaUnread(() => props.agendaItem.pk)
 
 const ongoingPolls = computed(() =>
   orderBy(getAiPolls(props.agendaItem.pk, PollState.Ongoing), 'started')
 )
 
-const { countAiProposals } = useProposalStore()
+const { countAiProposals, getAiDocuments } = useProposalStore()
+
+const documents = computed(() =>
+  getAiDocuments(props.agendaItem.pk).map(({ paragraphs, pk, title }) => ({
+    pk,
+    proposalCount: countAiProposals(props.agendaItem.pk, (p) =>
+      paragraphs.some(({ tag }) => isVisibleParagraphProposal(p, tag))
+    ),
+    title
+  }))
+)
+const toDocuments = computed(() =>
+  getAgendaItemRoute(props.agendaItem, meeting.value, 'documents')
+)
+
 const proposalStates = computed(() =>
   PROPOSAL_STATE_ORDER.map((state) => {
     const count = countAiProposals(
@@ -85,6 +99,26 @@ const toContent = computed(() =>
 <template>
   <v-row>
     <v-col cols="12" lg="8">
+      <v-card
+        v-for="{ pk, proposalCount, title } in documents"
+        :key="pk"
+        append-icon="mdi-chevron-right"
+        class="agenda-document mb-4"
+        color="primary"
+        prepend-icon="mdi-text-box-search-outline"
+        :subtitle="
+          canAddProposal
+            ? $t('agenda.documentPropose')
+            : $t('agenda.documentRead')
+        "
+        :title="title"
+        :to="toDocuments"
+        variant="tonal"
+      >
+        <v-card-text v-if="proposalCount">
+          {{ $t('agenda.documentProposals', proposalCount) }}
+        </v-card-text>
+      </v-card>
       <AgendaItemDescription
         v-model:editing="editing"
         :agenda-item="agendaItem"

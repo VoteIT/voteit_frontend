@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import { expect, test, vi } from 'vitest'
+import { beforeEach, expect, test, vi } from 'vitest'
 import { ref } from 'vue'
 
 import vuetify from '@/plugins/vuetify'
@@ -8,7 +8,8 @@ import { Proposal } from '../proposals/types'
 import AgendaOverviewTab from './AgendaOverviewTab.vue'
 import { AgendaItem } from './types'
 
-const { states } = vi.hoisted(() => ({
+const { documents, states } = vi.hoisted(() => ({
+  documents: [] as object[],
   states: ['published', 'retracted', 'denied', 'approved', 'published']
 }))
 
@@ -30,12 +31,15 @@ vi.mock('../proposals/contentTypes', () => ({
 }))
 vi.mock('../proposals/useProposalStore', () => ({
   default: () => ({
+    // All of them are proposals to change the first paragraph
     countAiProposals: (_ai: number, predicate: (p: Proposal) => boolean) =>
-      states.filter((state) => predicate({ state } as Proposal)).length
+      states.filter((state) => predicate({ state, tags: ['p-1'] } as Proposal))
+        .length,
+    getAiDocuments: () => documents
   })
 }))
 vi.mock('./useAgendaItem', () => ({
-  default: () => ({ agendaBody: ref('') })
+  default: () => ({ agendaBody: ref(''), canAddProposal: ref(true) })
 }))
 vi.mock('./useAgendaUnread', () => ({
   default: () => ({
@@ -44,23 +48,48 @@ vi.mock('./useAgendaUnread', () => ({
   })
 }))
 vi.mock('./AgendaItemDescription.vue', () => ({
-  default: { template: '<div />' }
+  default: { template: '<h1 />' }
 }))
 vi.mock('./AISpeakerLists.vue', () => ({ default: { template: '<div />' } }))
 
-test('proposals are counted by state, approved first and without retracted', () => {
+beforeEach(() => {
+  documents.length = 0
+})
+
+function mountTab() {
   // @ts-ignore — vue-tsc cannot resolve mount overloads for script setup components
-  const wrapper = mount(AgendaOverviewTab, {
+  return mount(AgendaOverviewTab, {
     props: { agendaItem: { pk: 1, meeting: 1, title: 'Item' } as AgendaItem },
     global: {
       plugins: [vuetify],
-      mocks: { $t: (key: string) => key },
+      mocks: { $t: (key: string, n?: number) => (n ? `${key} ${n}` : key) },
       stubs: { RouterLink: true }
     }
   })
+}
+
+test('proposals are counted by state, approved first and without retracted', () => {
+  const wrapper = mountTab()
   expect(wrapper.findAll('.v-chip').map((chip) => chip.text())).toEqual([
     '1 approved',
     '2 published',
     '1 denied'
   ])
+})
+
+test('a text document comes before everything else', () => {
+  documents.push({
+    pk: 1,
+    title: 'Bylaws',
+    paragraphs: [{ tag: 'p-1' }, { tag: 'p-2' }]
+  })
+  const wrapper = mountTab()
+  const first = wrapper.find('.v-card, h1')
+  expect(first.text()).toContain('Bylaws')
+  // Denied and retracted ones aren't shown with the paragraph
+  expect(first.text()).toContain('agenda.documentProposals 3')
+})
+
+test('nothing is said about documents when there are none', () => {
+  expect(mountTab().find('.agenda-document').exists()).toBe(false)
 })
