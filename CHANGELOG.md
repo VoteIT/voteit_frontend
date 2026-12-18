@@ -4,6 +4,12 @@ Document notable changes here.
 
 Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, API changes accours on minor version bumps, but never on patch version bumps.
 
+## Unreleased
+
+- Poll results: In results with approve, deny and abstain, the winning choice is filled and the others are tinted. The choices no longer look clickable, and wrap on narrow screens
+- Bugfix: Sort order names in the agenda item filter follow the language when it's changed
+- Bugfix: Links where a meeting, agenda item, poll or room id isn't a number always show the "page not found" page. Before, such a poll link opened an empty page
+
 ## 1.10.2 (2026-12-17)
 
 - Minutes and documents: Text body from agenda items can be included again. It's off by default, and fetched when turned on.
