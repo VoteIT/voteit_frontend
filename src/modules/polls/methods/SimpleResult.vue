@@ -16,7 +16,7 @@ interface ProposalResult {
     percentage?: number
     value: number
     btn: {
-      variant: 'text' | 'elevated'
+      variant: 'tonal' | 'flat'
       color: ThemeColor
       prependIcon: string
     }
@@ -40,26 +40,22 @@ function transformResult(proposal: Proposal): ProposalResult {
   const pk = proposal.pk
   const result = props.result.results[pk]
   const total = result[SimpleChoice.Yes] + result[SimpleChoice.No]
+  const activeChoice = getActiveChoice(pk)
 
   return {
     proposal,
     choices: simpleChoices.map((c) => {
-      const activeChoice = getActiveChoice(pk)
+      const isAbstain = c.value === SimpleChoice.Abstain
       // Add poll abstain_count to abstains
-      const value =
-        c.value === SimpleChoice.Abstain
-          ? result[c.value] + props.abstainCount
-          : result[c.value]
-      const percentage =
-        c.value === SimpleChoice.Abstain
-          ? undefined
-          : Math.round((value / total) * 100)
+      const value = isAbstain
+        ? result[c.value] + props.abstainCount
+        : result[c.value]
       return {
         key: c.value,
-        percentage,
+        percentage: isAbstain ? undefined : Math.round((value / total) * 100),
         value,
         btn: {
-          variant: activeChoice === c.value ? 'elevated' : 'text',
+          variant: activeChoice === c.value ? 'flat' : 'tonal',
           color: c.color,
           prependIcon: c.icon
         }
@@ -83,14 +79,15 @@ const results = computed(() =>
       class="my-4"
     >
       <template #bottom-right>
-        <div class="mt-2 flex-grow-1 text-right">
+        <div class="d-flex flex-wrap justify-end ga-1">
           <v-btn
             v-for="{ btn, key, percentage, value } in choices"
             :key="key"
+            readonly
             v-bind="btn"
           >
             {{ value }}
-            <small v-if="percentage" class="ml-1"> ({{ percentage }} %) </small>
+            <small v-if="percentage" class="ml-1"> ({{ percentage }}%) </small>
           </v-btn>
         </div>
       </template>

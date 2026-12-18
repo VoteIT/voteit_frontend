@@ -285,7 +285,7 @@ test('SimpleResult component', () => {
   })
   expect(wrapper.html()).toMatchSnapshot()
   expect(wrapper.text()).toContain('Proposal 1')
-  expect(wrapper.text()).toContain('33 %')
+  expect(wrapper.text()).toContain('33%')
 })
 
 test('STVResult component', async () => {
