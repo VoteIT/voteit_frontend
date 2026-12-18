@@ -29,7 +29,6 @@ export default function useMeeting(meetingId: MaybeRefOrGetter<number>) {
     )
   }
 
-  const roleLabels = computed(() => getRoleLabels())
   const roleLabelsEditable = computed(() =>
     getRoleLabels((role) => !meetingDialect.value?.block_roles?.includes(role))
   )
@@ -97,7 +96,6 @@ export default function useMeeting(meetingId: MaybeRefOrGetter<number>) {
     meetingRoute,
     meetingUrl,
     postAs,
-    roleLabels,
     roleLabelsEditable,
     userRoles,
     getRoleLabels,

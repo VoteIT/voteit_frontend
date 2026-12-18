@@ -154,6 +154,24 @@ export default class ContentType<
     )
   }
 
+  /**
+   * Translated role names by role, in the order they're defined
+   */
+  public useRoleLabels() {
+    const roles = this.roles
+    if (!roles) throw new Error('No role definitions available')
+    const { t } = useI18n()
+    return computed(
+      () =>
+        Object.fromEntries(
+          (Object.keys(roles) as Role[]).map((role) => [
+            role,
+            roles[role].translateName(t)
+          ])
+        ) as Record<Role, string>
+    )
+  }
+
   public updateMap(map: Map<number, T>, channelMap?: ChannelMap<T>) {
     if (channelMap) {
       contentCleanup.register(map, channelMap)

@@ -11,9 +11,9 @@ import useErrorHandler from '@/composables/useErrorHandler'
 import useRules from '@/composables/useRules'
 
 import useAuthStore from '../auth/useAuthStore'
-import useMeeting from '../meetings/useMeeting'
 import useMeetingId from '../meetings/useMeetingId'
 import { MeetingRole } from '../meetings/types'
+import { meetingType } from '../meetings/contentTypes'
 
 import { ReactionButton } from './types'
 import { reactionButtonType } from './contentTypes'
@@ -54,7 +54,7 @@ function getDefaults(
 
 const authStore = useAuthStore()
 const meetingId = useMeetingId()
-const { roleLabels } = useMeeting(meetingId)
+const roleLabels = meetingType.useRoleLabels()
 const formData = reactive(getDefaults(props.data))
 const transformedData = computed(() => {
   const data = { ...formData }
