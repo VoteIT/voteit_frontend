@@ -1,10 +1,9 @@
-import { any, Primitive, sorted } from 'itertools'
+import { any, ifilter, type Predicate, Primitive, sorted } from 'itertools'
 import { defineStore } from 'pinia'
 import { shallowReactive } from 'vue'
 
 import { countMatching } from '@/utils'
 import IndexedMap from '@/utils/IndexedMap'
-import { Predicate } from '@/utils/types'
 import { agendaDeletedEvent } from '../agendas/events'
 
 import { Proposal } from './types'
@@ -36,16 +35,15 @@ export default defineStore('proposals', () => {
       proposals.delete(proposal.pk)
   })
 
-  function* iterProposals(predicate?: Predicate<Proposal>) {
-    for (const p of proposals.values()) if (!predicate || predicate(p)) yield p
+  function iterProposals(predicate: Predicate<Proposal> = () => true) {
+    return ifilter(proposals.values(), predicate)
   }
 
-  function* iterAiProposals(
+  function iterAiProposals(
     agendaItem: number,
-    predicate?: Predicate<Proposal>
+    predicate: Predicate<Proposal> = () => true
   ) {
-    for (const p of proposals.iterBy('agenda_item', agendaItem))
-      if (!predicate || predicate(p)) yield p
+    return ifilter(proposals.iterBy('agenda_item', agendaItem), predicate)
   }
 
   /**

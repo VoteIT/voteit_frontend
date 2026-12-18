@@ -5,7 +5,7 @@ import { ComposerTranslation } from 'vue-i18n'
 // content types form a cycle. See the "Import order important!" note in useAuthStore.
 import '@/modules/auth/useAuthStore'
 
-import { Predicate } from '@/utils/types'
+import type { Predicate } from 'itertools'
 import { meetingType } from '../meetings/contentTypes'
 import { Meeting, MeetingState } from '../meetings/types'
 import { Proposal, ProposalState } from './types'
@@ -15,7 +15,7 @@ let proposals: Pick<Proposal, 'm' | 'state'>[] = []
 vi.mock('./useProposalStore', () => ({
   default: () => ({
     anyProposal: (predicate: Predicate<Proposal>) =>
-      proposals.some((p) => predicate(p as Proposal))
+      proposals.some((p, i) => predicate(p as Proposal, i))
   })
 }))
 

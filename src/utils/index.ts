@@ -1,7 +1,7 @@
-import { all, reduce } from 'itertools'
+import { all, type Predicate, reduce } from 'itertools'
 import _slugify from 'slugify'
 
-import { Predicate, ThemeColor } from '@/utils/types'
+import { ThemeColor } from '@/utils/types'
 import { Dialog } from '@/composables/types'
 import { IUser } from '@/modules/organisations/types'
 import { SubscribePayload } from './types'
@@ -227,7 +227,7 @@ export function countMatching<T>(
   iterable: Iterable<T>,
   predicate: Predicate<T>
 ) {
-  return reduce(iterable, (agg, item) => agg + Number(predicate(item)), 0)
+  return reduce(iterable, (agg, item, i) => agg + Number(predicate(item, i)), 0)
 }
 
 /**

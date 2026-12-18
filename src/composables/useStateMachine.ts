@@ -1,4 +1,4 @@
-import { chain, filter, first, ifilter, imap, sorted } from 'itertools'
+import { chain, filter, first, imap, type Predicate, sorted } from 'itertools'
 import { computed, shallowReactive } from 'vue'
 import { ComposerTranslation } from 'vue-i18n'
 
@@ -6,7 +6,7 @@ import { dialogQuery } from '@/utils'
 import DefaultMap from '@/utils/DefaultMap'
 import { localeChangedEvent } from '@/utils/events'
 import restApi from '@/utils/restApi'
-import { Predicate, ThemeColor } from '@/utils/types'
+import { ThemeColor } from '@/utils/types'
 import { IStateMeta } from '@/contentTypes/types'
 import ContentAPI from '@/contentTypes/ContentAPI'
 
@@ -154,7 +154,7 @@ export default function useStateMachine<
   function getStateList(predicate?: Predicate<ReturnType<typeof getState>>) {
     return filter(
       imap(Object.keys(states.value) as T['state'][], getState),
-      (s) => !predicate || predicate(s)
+      (s, i) => !predicate || predicate(s, i)
     )
   }
 
@@ -223,9 +223,9 @@ export default function useStateMachine<
     predicate?: Predicate<ReturnType<typeof getState>>
   ) {
     return sorted(
-      ifilter(
+      filter(
         imap(Object.keys(states.value) as T['state'][], getState),
-        (s) => !!s.priority && (!predicate || predicate(s))
+        (s, i) => !!s.priority && (!predicate || predicate(s, i))
       ),
       (s) => s.priority!
     )

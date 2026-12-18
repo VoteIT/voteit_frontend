@@ -1,8 +1,15 @@
-import { any, filter, first, groupBy, ifilter, sorted } from 'itertools'
+import {
+  any,
+  filter,
+  first,
+  groupBy,
+  ifilter,
+  type Predicate,
+  sorted
+} from 'itertools'
 import { defineStore } from 'pinia'
 import { shallowReactive } from 'vue'
 
-import { Predicate } from '@/utils/types'
 import {
   SpeakerList,
   SpeakerSystem,
@@ -89,7 +96,7 @@ export default defineStore('speakers', () => {
   ) {
     return filter(
       speakerSystems.values(),
-      (s) => s.meeting === meeting && (!predicate || predicate(s))
+      (s, i) => s.meeting === meeting && (!predicate || predicate(s, i))
     )
   }
 

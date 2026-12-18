@@ -1,9 +1,8 @@
-import { filter } from 'itertools'
+import { filter, type Predicate } from 'itertools'
 import { defineStore } from 'pinia'
 import { shallowReactive } from 'vue'
 
 import IndexedMap from '@/utils/IndexedMap'
-import { Predicate } from '@/utils/types'
 import { Proposal } from '../proposals/types'
 import { discussionPostType } from './contentTypes'
 import { DiscussionPost } from './types'
@@ -26,7 +25,7 @@ export default defineStore('discussions', () => {
   ) {
     return filter(
       discussions.iterBy('agenda_item', agendaItem),
-      (post) => !predicate || predicate(post)
+      (post, i) => !predicate || predicate(post, i)
     )
   }
 

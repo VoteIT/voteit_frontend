@@ -1,6 +1,6 @@
 import { computed, MaybeRefOrGetter, toValue } from 'vue'
 
-import { Predicate } from '@/utils/types'
+import type { Predicate } from 'itertools'
 import useGroupStore from './useGroupStore'
 import { GroupMembership, MeetingGroup } from './types'
 import { canChangeMeeting, isModerator } from './rules'
@@ -44,7 +44,7 @@ export default function useMeetingGroups(meetingId: MaybeRefOrGetter<number>) {
       >
     ) {
       return groupStore.filterGroups(
-        (g) => g.meeting === toValue(meetingId) && predicate(g)
+        (g, i) => g.meeting === toValue(meetingId) && predicate(g, i)
       )
     }
   }
