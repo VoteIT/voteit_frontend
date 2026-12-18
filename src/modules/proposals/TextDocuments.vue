@@ -12,7 +12,7 @@ const documents = computed(() => getAiDocuments(agendaId.value))
 </script>
 
 <template>
-  <div>
+  <div class="d-flex flex-column ga-8">
     <TextDocument v-for="doc in documents" :key="doc.pk" :document="doc" />
   </div>
 </template>

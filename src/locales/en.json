@@ -1195,7 +1195,6 @@
     "proposals": "Proposals",
     "retract": "Retract",
     "retractPrompt": "Are you sure you want to retract this proposal?",
-    "showParagraphProposals": "Show proposals",
     "textAdd": "Add proposal text",
     "textBaseTag": "Base tag",
     "textBaseTagDefault": "paragraph",
