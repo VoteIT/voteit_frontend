@@ -27,7 +27,15 @@ vi.mock('../polls/contentTypes', () => ({
       getPriorityStates: (
         predicate: (s: { state: string }) => boolean = () => true
       ) =>
-        ['ongoing', 'upcoming', 'closed', 'finished', 'private', 'canceled']
+        [
+          'ongoing',
+          'upcoming',
+          'closed',
+          'finished',
+          'withheld',
+          'private',
+          'canceled'
+        ]
           .map((state) => ({ state, translate: () => state }))
           .filter(predicate)
     }
@@ -67,13 +75,14 @@ beforeEach(() => setPolls())
 test('ongoing and then closed polls are always shown, the others on demand', async () => {
   setPolls(
     PollState.Private,
+    PollState.Withheld,
     PollState.Finished,
     PollState.Upcoming,
     PollState.Closed,
     PollState.Ongoing
   )
   const { main, other, titles } = mountTab()
-  expect(titles(main)).toEqual(['ongoing', 'closed', 'finished'])
+  expect(titles(main)).toEqual(['ongoing', 'closed', 'finished', 'withheld'])
   expect(main.find('button').exists()).toBe(false)
 
   expect(titles(other)).toEqual([])
