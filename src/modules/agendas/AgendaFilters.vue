@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import Tag from '@/components/Tag.vue'
@@ -11,16 +11,19 @@ const { t } = useI18n()
 
 const { agendaFilter, isModified, clearFilter, clearTag } = useAgendaFilter()
 
-const orders = ref([
-  {
-    id: 'asc',
-    label: t('oldestFirst')
-  },
-  {
-    id: 'desc',
-    label: t('newestFirst')
-  }
-] as const)
+const orders = computed(
+  () =>
+    [
+      {
+        id: 'asc',
+        label: t('oldestFirst')
+      },
+      {
+        id: 'desc',
+        label: t('newestFirst')
+      }
+    ] as const
+)
 
 const states = computed(() =>
   proposalType.sm.getStateList().map(({ state, translate }) => ({
