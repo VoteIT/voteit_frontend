@@ -156,6 +156,7 @@
       "polls": "Polls",
       "proposals": "Proposals & discussion"
     },
+    "noOpenOrClosedPolls": "No ongoing or closed polls",
     "proposalBlocked": {
       "blocked": "Proposals are not allowed",
       "closed": "This agenda item is closed",
