@@ -398,16 +398,12 @@ async function clearSelectedAnnotations() {
     </template>
 
     <template #item.roles="{ item }">
-      <v-tooltip
-        location="top"
+      <v-icon
         v-for="{ title, icon } in item.rolesDescription"
         :key="icon"
-        :text="title"
-      >
-        <template #activator="{ props }">
-          <v-icon :icon="icon" v-bind="props" />
-        </template>
-      </v-tooltip>
+        v-tooltip:top="title"
+        :icon="icon"
+      />
     </template>
 
     <template v-if="hasAnnotations" #item.annotations="{ item }">

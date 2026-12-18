@@ -22,15 +22,14 @@ exports[`ApprovalResult component 1`] = `
         </div>
         <!--v-if-->
       </div>
-      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span aria-describedby="v-tooltip-v-2" class="ml-6 time"> justNow</span>
-        <!--teleport start-->
-        <!--teleport end-->
+      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span data-v-776ee898="" class="time ml-6"> justNow<!----><!--teleport start--><!--teleport end--></span>
         <!--v-if--></span>
         <div data-v-776ee898="" class="v-spacer"></div>
-        <p class="text-subtitle flex-grow-1 text-right text-no-wrap text-black mt-2">Vote count: 15 <i class="mdi-circle-slice-1 mdi v-icon notranslate v-theme--light v-icon--size-default text-warning" aria-hidden="true" aria-describedby="v-tooltip-v-3"></i>
-          <!--teleport start-->
-          <!--teleport end-->
-        </p>
+        <p class="text-subtitle flex-grow-1 text-right text-no-wrap text-black mt-2">Vote count: 15 <i class="mdi-circle-slice-1 mdi v-icon notranslate v-theme--light v-icon--size-default text-warning" aria-hidden="true">
+            <!---->
+            <!--teleport start-->
+            <!--teleport end-->
+          </i></p>
       </div>
       <!--v-if-->
       <!--v-if-->
@@ -58,15 +57,14 @@ exports[`ApprovalResult component 1`] = `
         </div>
         <!--v-if-->
       </div>
-      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span aria-describedby="v-tooltip-v-6" class="ml-6 time"> justNow</span>
-        <!--teleport start-->
-        <!--teleport end-->
+      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span data-v-776ee898="" class="time ml-6"> justNow<!----><!--teleport start--><!--teleport end--></span>
         <!--v-if--></span>
         <div data-v-776ee898="" class="v-spacer"></div>
-        <p class="text-subtitle flex-grow-1 text-right text-no-wrap text-black mt-2">Vote count: 13 <i class="mdi-circle-slice-1 mdi v-icon notranslate v-theme--light v-icon--size-default text-warning" aria-hidden="true" aria-describedby="v-tooltip-v-7"></i>
-          <!--teleport start-->
-          <!--teleport end-->
-        </p>
+        <p class="text-subtitle flex-grow-1 text-right text-no-wrap text-black mt-2">Vote count: 13 <i class="mdi-circle-slice-1 mdi v-icon notranslate v-theme--light v-icon--size-default text-warning" aria-hidden="true">
+            <!---->
+            <!--teleport start-->
+            <!--teleport end-->
+          </i></p>
       </div>
       <!--v-if-->
       <!--v-if-->
@@ -94,15 +92,14 @@ exports[`ApprovalResult component 1`] = `
         </div>
         <!--v-if-->
       </div>
-      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span aria-describedby="v-tooltip-v-10" class="ml-6 time"> justNow</span>
-        <!--teleport start-->
-        <!--teleport end-->
+      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span data-v-776ee898="" class="time ml-6"> justNow<!----><!--teleport start--><!--teleport end--></span>
         <!--v-if--></span>
         <div data-v-776ee898="" class="v-spacer"></div>
-        <p class="text-subtitle flex-grow-1 text-right text-no-wrap text-black mt-2">Vote count: 12 <i class="mdi-circle-slice-1 mdi v-icon notranslate v-theme--light v-icon--size-default text-warning" aria-hidden="true" aria-describedby="v-tooltip-v-11"></i>
-          <!--teleport start-->
-          <!--teleport end-->
-        </p>
+        <p class="text-subtitle flex-grow-1 text-right text-no-wrap text-black mt-2">Vote count: 12 <i class="mdi-circle-slice-1 mdi v-icon notranslate v-theme--light v-icon--size-default text-warning" aria-hidden="true">
+            <!---->
+            <!--teleport start-->
+            <!--teleport end-->
+          </i></p>
       </div>
       <!--v-if-->
       <!--v-if-->
@@ -147,15 +144,14 @@ exports[`MajorityResult component 1`] = `
         </div>
         <!--v-if-->
       </div>
-      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span aria-describedby="v-tooltip-v-2" class="ml-6 time"> justNow</span>
-        <!--teleport start-->
-        <!--teleport end-->
+      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span data-v-776ee898="" class="time ml-6"> justNow<!----><!--teleport start--><!--teleport end--></span>
         <!--v-if--></span>
         <div data-v-776ee898="" class="v-spacer"></div>
-        <p class="text-subtitle flex-grow-1 text-right text-no-wrap text-black mt-2">Vote count: 13 <i class="mdi-thumb-up mdi v-icon notranslate v-theme--light v-icon--size-default text-success" aria-hidden="true" aria-describedby="v-tooltip-v-3"></i>
-          <!--teleport start-->
-          <!--teleport end-->
-        </p>
+        <p class="text-subtitle flex-grow-1 text-right text-no-wrap text-black mt-2">Vote count: 13 <i class="mdi-thumb-up mdi v-icon notranslate v-theme--light v-icon--size-default text-success" aria-hidden="true">
+            <!---->
+            <!--teleport start-->
+            <!--teleport end-->
+          </i></p>
       </div>
       <!--v-if-->
       <!--v-if-->
@@ -183,15 +179,14 @@ exports[`MajorityResult component 1`] = `
         </div>
         <!--v-if-->
       </div>
-      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span aria-describedby="v-tooltip-v-6" class="ml-6 time"> justNow</span>
-        <!--teleport start-->
-        <!--teleport end-->
+      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span data-v-776ee898="" class="time ml-6"> justNow<!----><!--teleport start--><!--teleport end--></span>
         <!--v-if--></span>
         <div data-v-776ee898="" class="v-spacer"></div>
-        <p class="text-subtitle flex-grow-1 text-right text-no-wrap text-black mt-2">Vote count: 12 <i class="mdi-thumb-down mdi v-icon notranslate v-theme--light v-icon--size-default text-warning" aria-hidden="true" aria-describedby="v-tooltip-v-7"></i>
-          <!--teleport start-->
-          <!--teleport end-->
-        </p>
+        <p class="text-subtitle flex-grow-1 text-right text-no-wrap text-black mt-2">Vote count: 12 <i class="mdi-thumb-down mdi v-icon notranslate v-theme--light v-icon--size-default text-warning" aria-hidden="true">
+            <!---->
+            <!--teleport start-->
+            <!--teleport end-->
+          </i></p>
       </div>
       <!--v-if-->
       <!--v-if-->
@@ -806,9 +801,7 @@ exports[`SimpleResult component 1`] = `
         </div>
         <!--v-if-->
       </div>
-      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span aria-describedby="v-tooltip-v-2" class="ml-6 time"> justNow</span>
-        <!--teleport start-->
-        <!--teleport end-->
+      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span data-v-776ee898="" class="time ml-6"> justNow<!----><!--teleport start--><!--teleport end--></span>
         <!--v-if--></span>
         <div data-v-776ee898="" class="v-spacer"></div>
         <div class="mt-2 flex-grow-1 text-right"><button type="button" class="v-btn v-btn--elevated v-theme--light bg-success v-btn--density-default v-btn--size-default v-btn--variant-elevated"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><span class="v-btn__prepend"><i class="mdi-thumb-up mdi v-icon notranslate v-theme--light v-icon--size-default" aria-hidden="true"></i></span><span class="v-btn__content" data-no-activator="">6 <small class="ml-1"> (67 %) </small></span>
@@ -848,9 +841,7 @@ exports[`SimpleResult component 1`] = `
         </div>
         <!--v-if-->
       </div>
-      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span aria-describedby="v-tooltip-v-8" class="ml-6 time"> justNow</span>
-        <!--teleport start-->
-        <!--teleport end-->
+      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span data-v-776ee898="" class="time ml-6"> justNow<!----><!--teleport start--><!--teleport end--></span>
         <!--v-if--></span>
         <div data-v-776ee898="" class="v-spacer"></div>
         <div class="mt-2 flex-grow-1 text-right"><button type="button" class="v-btn v-theme--light text-success v-btn--density-default v-btn--size-default v-btn--variant-text"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><span class="v-btn__prepend"><i class="mdi-thumb-up mdi v-icon notranslate v-theme--light v-icon--size-default" aria-hidden="true"></i></span><span class="v-btn__content" data-no-activator="">3 <small class="ml-1"> (33 %) </small></span>
@@ -890,9 +881,7 @@ exports[`SimpleResult component 1`] = `
         </div>
         <!--v-if-->
       </div>
-      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span aria-describedby="v-tooltip-v-14" class="ml-6 time"> justNow</span>
-        <!--teleport start-->
-        <!--teleport end-->
+      <div data-v-776ee898="" class="author text-secondary d-flex flex-wrap align-end"><span data-v-776ee898="">by <!--v-if--><span data-v-776ee898="" class="time ml-6"> justNow<!----><!--teleport start--><!--teleport end--></span>
         <!--v-if--></span>
         <div data-v-776ee898="" class="v-spacer"></div>
         <div class="mt-2 flex-grow-1 text-right"><button type="button" class="v-btn v-theme--light text-success v-btn--density-default v-btn--size-default v-btn--variant-text"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><span class="v-btn__prepend"><i class="mdi-thumb-up mdi v-icon notranslate v-theme--light v-icon--size-default" aria-hidden="true"></i></span><span class="v-btn__content" data-no-activator="">2 <small class="ml-1"> (25 %) </small></span>

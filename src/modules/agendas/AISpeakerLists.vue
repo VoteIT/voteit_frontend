@@ -61,25 +61,21 @@ const manageSpeakerListsMenu = computed(() => {
     modelValue
   >
     <template #actions v-if="manageSpeakerListsMenu.length">
-      <v-tooltip :text="$t('speaker.manageLists')">
-        <template #activator="{ props }">
-          <DropdownMenu
-            v-if="manageSpeakerListsMenu.length > 1"
-            v-bind="props"
-            :items="manageSpeakerListsMenu"
-            icon="mdi-bullhorn"
-            size="small"
-          />
-          <v-btn
-            v-else
-            v-bind="props"
-            size="small"
-            variant="text"
-            :to="manageSpeakerListsMenu[0].to"
-            icon="mdi-bullhorn"
-          />
-        </template>
-      </v-tooltip>
+      <DropdownMenu
+        v-if="manageSpeakerListsMenu.length > 1"
+        v-tooltip="$t('speaker.manageLists')"
+        :items="manageSpeakerListsMenu"
+        icon="mdi-bullhorn"
+        size="small"
+      />
+      <v-btn
+        v-else
+        v-tooltip="$t('speaker.manageLists')"
+        size="small"
+        variant="text"
+        :to="manageSpeakerListsMenu[0].to"
+        icon="mdi-bullhorn"
+      />
     </template>
     <SpeakerList
       v-for="{ list, room } in speakerLists"

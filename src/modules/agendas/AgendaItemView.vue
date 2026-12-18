@@ -291,17 +291,14 @@ provide(TagClickHandlerKey, async (tagName) => {
             </slot>
           </template>
         </AddProposalModal>
-        <v-tooltip v-else :text="tProposalBlockReason">
-          <template #activator="{ props }">
-            <v-btn
-              color="primary"
-              prepend-icon="mdi-text-box-plus-outline"
-              :text="$t('proposal.add')"
-              variant="tonal"
-              v-bind="props"
-            />
-          </template>
-        </v-tooltip>
+        <v-btn
+          v-else
+          v-tooltip="tProposalBlockReason"
+          color="primary"
+          prepend-icon="mdi-text-box-plus-outline"
+          :text="$t('proposal.add')"
+          variant="tonal"
+        />
         <AllowProposalsSwitch
           class="ml-4 flex-grow-0 d-none d-sm-block"
           color="primary"

@@ -399,17 +399,15 @@ function getProposalBody(p: Proposal) {
           <h2 class="flex-grow-0">
             {{ title }}
           </h2>
-          <v-tooltip
+          <v-icon
             v-if="settings.showUnresolvedWarning && hasUnresolved"
-            location="bottom"
-            :text="$t('minutes.warningAIUnresolved')"
+            v-tooltip:bottom="$t('minutes.warningAIUnresolved')"
+            color="warning"
+            size="large"
+            class="ml-2"
           >
-            <template #activator="{ props }">
-              <v-icon v-bind="props" color="warning" size="large" class="ml-2">
-                mdi-alert
-              </v-icon>
-            </template>
-          </v-tooltip>
+            mdi-alert
+          </v-icon>
         </div>
         <Richtext v-if="body" :value="body" class="my-4" />
         <p v-if="!body && !proposalStates.length">

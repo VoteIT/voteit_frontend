@@ -211,31 +211,25 @@ const erPreliminary = computed(() => poll.value?.state === PollState.Upcoming)
               </router-link>
             </p>
             <p v-if="electoralRegister">
-              <v-tooltip>
-                <template #activator="{ props }">
-                  <span v-bind="props">
-                    {{
-                      erPreliminary
-                        ? $t('electoralRegister.preliminary')
-                        : $t('electoralRegister.electoralRegister')
-                    }}:
-                    <router-link
-                      :to="{
-                        name: 'electoralRegisters',
-                        query: { er: electoralRegister.pk }
-                      }"
-                    >
-                      {{
-                        formatDate(electoralRegister.created, DATETIME_SHORT)
-                      }}
-                    </router-link>
-                  </span>
-                </template>
-                <span>
-                  {{ erMethod?.title }}
-                  (ID: {{ electoralRegister.pk }})
-                </span>
-              </v-tooltip>
+              <span
+                v-tooltip="
+                  `${erMethod?.title ?? ''} (ID: ${electoralRegister.pk})`
+                "
+              >
+                {{
+                  erPreliminary
+                    ? $t('electoralRegister.preliminary')
+                    : $t('electoralRegister.electoralRegister')
+                }}:
+                <router-link
+                  :to="{
+                    name: 'electoralRegisters',
+                    query: { er: electoralRegister.pk }
+                  }"
+                >
+                  {{ formatDate(electoralRegister.created, DATETIME_SHORT) }}
+                </router-link>
+              </span>
             </p>
           </div>
           <DropdownMenu :items="menuItems" />

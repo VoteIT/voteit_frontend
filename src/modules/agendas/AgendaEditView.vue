@@ -341,13 +341,9 @@ function tagFilter(tags: string | string[], query: string) {
       />
     </template>
     <template #header.tags>
-      <v-tooltip :text="$t('agenda.helpEditTags')" location="top">
-        <template #activator="{ props }">
-          <span v-bind="props" class="text-no-wrap">
-            {{ $t('tags') }} <v-icon icon="mdi-help-circle" />
-          </span>
-        </template>
-      </v-tooltip>
+      <span v-tooltip:top="$t('agenda.helpEditTags')" class="text-no-wrap">
+        {{ $t('tags') }} <v-icon icon="mdi-help-circle" />
+      </span>
     </template>
     <template #item.tags="{ value }">
       <v-chip-group v-model="agendaTag">

@@ -30,48 +30,40 @@ const countText = computed(() => {
 </script>
 
 <template>
-  <v-tooltip
-    :disabled="!button.description"
-    :text="button.description"
-    location="top center"
+  <v-btn-group
+    v-tooltip:top="button.description"
+    :color="button.color"
+    :variant="variant"
+    class="btn-group"
   >
-    <template #activator="{ props }">
-      <v-btn-group
-        v-bind="{ ...props, ...$attrs }"
-        :color="button.color"
-        :variant="variant"
-        class="btn-group"
-      >
+    <v-btn
+      class="pr-2"
+      :disabled="disabled"
+      :loading="working"
+      :prepend-icon="button.icon"
+      size="small"
+      :text="button.title"
+      @click.prevent="model = !model"
+    />
+    <DefaultDialog
+      @update:modelValue="$event && emit('listOpen')"
+      :title="$t('reaction.peopleReacted')"
+    >
+      <template #activator="{ props }">
         <v-btn
-          class="pr-2"
-          :disabled="disabled"
-          :loading="working"
-          :prepend-icon="button.icon"
+          v-bind="props"
+          class="reaction-count pl-1 pr-2"
           size="small"
-          :text="button.title"
-          @click.prevent="model = !model"
-        />
-        <DefaultDialog
-          @update:modelValue="$event && emit('listOpen')"
-          :title="$t('reaction.peopleReacted')"
+          :disabled="listDisabled"
+          @click.prevent
         >
-          <template #activator="{ props }">
-            <v-btn
-              v-bind="props"
-              class="reaction-count pl-1 pr-2"
-              size="small"
-              :disabled="listDisabled"
-              @click.prevent
-            >
-              {{ countText }}
-              <v-icon v-if="meetsTarget" icon="mdi-check" />
-            </v-btn>
-          </template>
-          <slot name="userList"></slot>
-        </DefaultDialog>
-      </v-btn-group>
-    </template>
-  </v-tooltip>
+          {{ countText }}
+          <v-icon v-if="meetsTarget" icon="mdi-check" />
+        </v-btn>
+      </template>
+      <slot name="userList"></slot>
+    </DefaultDialog>
+  </v-btn-group>
 </template>
 
 <style lang="sass" scoped>

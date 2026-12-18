@@ -86,12 +86,11 @@ const results = computed(() => {
           class="text-subtitle flex-grow-1 text-right text-no-wrap text-black mt-2"
         >
           {{ $t('poll.result.voteCount', votes) }}
-          <v-tooltip location="top right">
-            <template #activator="{ props }">
-              <v-icon :icon="icon.icon" v-bind="props" :color="icon.color" />
-            </template>
-            {{ icon.text }}
-          </v-tooltip>
+          <v-icon
+            v-tooltip:top-right="icon.text"
+            :icon="icon.icon"
+            :color="icon.color"
+          />
         </p>
       </template>
     </ProposalCard>

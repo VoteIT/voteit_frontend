@@ -183,18 +183,13 @@ const searchInfo = computed<
         "
       >
         <template #append v-if="current_user_roles">
-          <v-tooltip
-            v-for="{ role, icon } in displayRoles"
-            :key="role"
-            :text="meetingType.getRole(role).translateName(t)"
-          >
-            <template
-              #activator="{ props }"
+          <template v-for="{ role, icon } in displayRoles" :key="role">
+            <v-icon
               v-if="current_user_roles?.includes(role)"
-            >
-              <v-icon v-bind="props" :icon="icon" />
-            </template>
-          </v-tooltip>
+              v-tooltip="meetingType.getRole(role).translateName(t)"
+              :icon="icon"
+            />
+          </template>
         </template>
         <template v-else #append>
           <v-btn

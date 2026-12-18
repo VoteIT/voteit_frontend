@@ -485,25 +485,22 @@ const deleteSelected = handler(async () => {
         :key="sw.prop"
       >
         {{ sw.title }}
-        <v-tooltip :text="sw.description" location="top">
-          <template #activator="{ props }">
-            <v-icon icon="mdi-help-circle" v-bind="props" class="ml-1 my-n2" />
-          </template>
-        </v-tooltip>
+        <v-icon
+          v-tooltip:top="sw.description"
+          icon="mdi-help-circle"
+          class="ml-1 my-n2"
+        />
       </template>
 
       <template v-for="col in columns" #[`header.${col.name}`] :key="col.name">
         {{ col.title
         }}<span v-if="col.count !== undefined"> ({{ col.count }})</span>
-        <v-tooltip
+        <v-icon
           v-if="col.description"
-          :text="col.description"
-          location="top"
-        >
-          <template #activator="{ props }">
-            <v-icon icon="mdi-help-circle" v-bind="props" class="ml-1 my-n2" />
-          </template>
-        </v-tooltip>
+          v-tooltip:top="col.description"
+          icon="mdi-help-circle"
+          class="ml-1 my-n2"
+        />
       </template>
 
       <template #item.members="{ item }">

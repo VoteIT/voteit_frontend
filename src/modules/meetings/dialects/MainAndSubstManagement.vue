@@ -31,11 +31,10 @@ const tooltip = computed(() => {
 </script>
 
 <template>
-  <v-tooltip :text="tooltip" location="bottom start">
-    <template #activator="{ props }">
-      <span :class="{ 'text-warning': !allAssigned }" v-bind="props">
-        {{ potentialVotes }}/{{ group.votes }}
-      </span>
-    </template>
-  </v-tooltip>
+  <span
+    v-tooltip:bottom-start="tooltip"
+    :class="{ 'text-warning': !allAssigned }"
+  >
+    {{ potentialVotes }}/{{ group.votes }}
+  </span>
 </template>

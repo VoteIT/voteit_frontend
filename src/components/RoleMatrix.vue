@@ -255,14 +255,10 @@ const customKeySort = {
         #[`header.${col.name}`]="{ column, isSorted, getSortIcon }"
         :key="col.name"
       >
-        <v-tooltip :text="col.title" location="top">
-          <template #activator="{ props: ttProps }">
-            <span v-bind="ttProps">
-              <v-icon :icon="col.icon" />
-              {{ col.count }}
-            </span>
-          </template>
-        </v-tooltip>
+        <span v-tooltip:top="col.title">
+          <v-icon :icon="col.icon" />
+          {{ col.count }}
+        </span>
         <v-icon
           v-if="isSorted(column)"
           :icon="getSortIcon(column)"

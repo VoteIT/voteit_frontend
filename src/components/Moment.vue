@@ -63,13 +63,9 @@ watchEffect(updateFromNow)
   <span v-if="inSeconds" :class="{ time: !ordinary }">
     {{ prepend }} {{ fromNow }}
   </span>
-  <v-tooltip v-else :text="exactDate">
-    <template #activator="{ props }">
-      <span v-bind="{ ...props, ...$attrs }" :class="{ time: !ordinary }">
-        {{ prepend }} {{ fromNow }}
-      </span>
-    </template>
-  </v-tooltip>
+  <span v-else v-tooltip="exactDate" :class="{ time: !ordinary }">
+    {{ prepend }} {{ fromNow }}
+  </span>
 </template>
 
 <style lang="sass">
