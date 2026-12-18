@@ -54,7 +54,10 @@ export default function useAgendaFilter() {
   )
 
   onBeforeRouteLeave(clearTag)
-  onBeforeRouteUpdate(clearTag)
+  // The tag follows the user between the tabs of an agenda item
+  onBeforeRouteUpdate((to, from) => {
+    if (to.params.aid !== from.params.aid) clearTag()
+  })
 
   return {
     agendaFilter,

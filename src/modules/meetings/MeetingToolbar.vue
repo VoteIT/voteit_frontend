@@ -3,6 +3,7 @@ import { onMounted } from 'vue'
 import { ref } from 'vue'
 
 interface Props {
+  extensionHeight?: number
   title?: string
 }
 
@@ -20,6 +21,7 @@ onMounted(() => (mounted.value = true))
     <v-toolbar
       color="secondary-lighten-2"
       elevation="1"
+      :extension-height="extensionHeight"
       class="text-black"
       :title="title"
     >

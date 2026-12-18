@@ -149,6 +149,13 @@
     "sortAlphabetically": "Sortera alfabetiskt",
     "setTo": "Sätt som",
     "tagEditInfo": "Taggar - används som filter i dagordningsmenyn",
+    "newCount": "{count} nytt | {count} nya",
+    "tabs": {
+      "documents": "Textdokument",
+      "overview": "Översikt",
+      "polls": "Omröstningar",
+      "proposals": "Förslag & diskussion"
+    },
     "proposalBlocked": {
       "blocked": "Förslag tillåts ej",
       "closed": "Dagordningspunkten är avslutad",
@@ -262,7 +269,9 @@
     "discussions": "Diskussioner",
     "hideComments": "Dölj kommentarer",
     "notDiscusser": "Du saknar behörighet för att skriva kommentarer i det här mötet.",
-    "postPlaceholder": "Skriv din kommentar"
+    "postCount": "Inga inlägg | Ett inlägg | {count} inlägg",
+    "postPlaceholder": "Skriv din kommentar",
+    "unsentConfirm": "Du har skrivit ett inlägg som inte är skickat. Om du lämnar sidan försvinner texten.\nVill du lämna sidan?"
   },
   "electoralRegister": {
     "active": "Aktiva",
@@ -897,7 +906,6 @@
     "resultInPoll": "{result} i omröstning {poll}",
     "numVoted": "Inga röster registrerade | {voted} / {total} röstande | {voted} / {total} röstande",
     "new": "Ny omröstning",
-    "pollCount": "Inga omröstningar | En omröstning | {count} omröstningar",
     "poll": "Omröstning | Omröstningar",
     "pollDescription": "{method} med ett förslag | {method} med {count} förslag",
     "rankingSelectAs": "Välj som",

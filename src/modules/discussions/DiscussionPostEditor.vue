@@ -12,6 +12,7 @@ import useMeetingGroups from '../meetings/useMeetingGroups'
 import PostAs from '../meetings/PostAs.vue'
 import type { Author } from '../meetings/types'
 
+import { useDraft } from '@/composables/useDraftGuard'
 import useErrorHandler from '@/composables/useErrorHandler'
 import type { DiscussionPost } from './types'
 import AuthorAvatar from '../meetings/AuthorAvatar.vue'
@@ -48,6 +49,7 @@ const disabled = computed(
   () => submitting.value || textLength.value < props.minLength
 )
 const textLength = computed(() => stripHTML(text.value).length)
+useDraft(() => textLength.value > 0)
 
 const { canPostAs } = useMeetingGroups(useMeetingId())
 const { handled } = useErrorHandler({ target: 'dialog' })

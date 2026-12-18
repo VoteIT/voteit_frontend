@@ -149,6 +149,13 @@
     "sortAlphabetically": "Sortér alfabetisk",
     "setTo": "Sæt til",
     "tagEditInfo": "Tags - bruges som filtre i dagsordensmenuen",
+    "newCount": "{count} nyt | {count} nye",
+    "tabs": {
+      "documents": "Tekstdokumenter",
+      "overview": "Overblik",
+      "polls": "Afstemninger",
+      "proposals": "Forslag & diskussion"
+    },
     "proposalBlocked": {
       "blocked": "Forslag er ikke tilladt",
       "closed": "Dette dagsordenspunkt er afsluttet",
@@ -262,7 +269,9 @@
     "discussions": "Diskussioner",
     "hideComments": "Skjul kommentarer",
     "notDiscusser": "Du har ikke tilladelse til at skrive kommentarer i dette møde.",
-    "postPlaceholder": "Skriv din kommentar"
+    "postCount": "Ingen indlæg | Ét indlæg | {count} indlæg",
+    "postPlaceholder": "Skriv din kommentar",
+    "unsentConfirm": "Du har skrevet et indlæg, som ikke er sendt. Hvis du forlader siden, forsvinder teksten.\nVil du forlade siden?"
   },
   "electoralRegister": {
     "active": "Aktive",
@@ -897,7 +906,6 @@
     "resultInPoll": "{result} i afstemning {poll}",
     "numVoted": "Ingen stemmer registreret | {voted} / {total} har stemt | {voted} / {total} har stemt",
     "new": "Ny afstemning",
-    "pollCount": "Ingen afstemninger | Én afstemning | {count} afstemninger",
     "poll": "Afstemning | Afstemninger",
     "pollDescription": "{method} med ét forslag | {method} med {count} forslag",
     "rankingSelectAs": "Vælg som",

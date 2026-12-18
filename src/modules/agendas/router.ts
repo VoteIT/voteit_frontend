@@ -12,12 +12,13 @@ router.addRoute('MeetingRouterView', {
 })
 
 router.addRoute('MeetingRouterView', {
-  path: 'a/:aid(\\d+)/:aslug',
+  path: 'a/:aid(\\d+)/:aslug/:tab?',
   name: 'agendaItem',
   component: AgendaItemView,
   props: (route) => ({
     meetingId: Number(route.params.id),
-    agendaId: Number(route.params.aid)
+    agendaId: Number(route.params.aid),
+    tab: (route.params.tab as string) || undefined
   }),
   meta: { load: agendaItemRequirement }
 })

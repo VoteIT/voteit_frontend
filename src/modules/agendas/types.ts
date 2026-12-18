@@ -13,6 +13,9 @@ export enum AgendaState {
   Archived = 'archived'
 }
 
+/** Tabs of the agenda item view. Overview has no tab param in the route. */
+export type AgendaTab = 'overview' | 'documents' | 'proposals' | 'polls'
+
 export interface AgendaItem {
   pk: number
   block_proposals: boolean

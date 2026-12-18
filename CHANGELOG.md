@@ -6,6 +6,10 @@ Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, A
 
 ## Unreleased
 
+- Agenda items: A toolbar with buttons for the previous and next agenda item, following the agenda order and the selected agenda tag. The buttons stay on the same tab. Closes [#279](https://github.com/VoteIT/voteit_frontend/issues/279)
+- Agenda items: The content is split into tabs: an overview with description, ongoing polls and speaker lists, text documents, proposals and discussion, and polls. The overview shows how many proposals and posts there are, and how many are new. An agenda item is marked as read only if its proposals and discussion were opened
+- Discussion: Leaving an agenda item with an unsent post asks for confirmation
+- Bugfix: Next and previous agenda item in the plenary view go to the nearest item, when the open one doesn't have the selected agenda tag
 - Poll results: In results with approve, deny and abstain, the winning choice is filled and the others are tinted. The choices no longer look clickable, and wrap on narrow screens
 - Bugfix: Sort order names in the agenda item filter follow the language when it's changed
 - Bugfix: Links where a meeting, agenda item, poll or room id isn't a number always show the "page not found" page. Before, such a poll link opened an empty page
