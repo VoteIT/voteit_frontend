@@ -6,7 +6,12 @@ import { PollState } from '../polls/types'
 
 defineProps<{ agendaId: number }>()
 
-const MAIN_STATES = [PollState.Ongoing, PollState.Closed, PollState.Finished]
+const MAIN_STATES = [
+  PollState.Ongoing,
+  PollState.Closed,
+  PollState.Finished,
+  PollState.Withheld
+]
 const OTHER_STATES = Object.values(PollState).filter(
   (state) => !MAIN_STATES.includes(state)
 )
