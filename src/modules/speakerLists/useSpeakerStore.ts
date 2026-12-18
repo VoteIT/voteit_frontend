@@ -92,11 +92,11 @@ export default defineStore('speakers', () => {
 
   function getSpeakerSystems(
     meeting: number,
-    predicate?: Predicate<SpeakerSystem>
+    predicate: Predicate<SpeakerSystem> = () => true
   ) {
     return filter(
       speakerSystems.values(),
-      (s, i) => s.meeting === meeting && (!predicate || predicate(s, i))
+      (s, i) => s.meeting === meeting && predicate(s, i)
     )
   }
 

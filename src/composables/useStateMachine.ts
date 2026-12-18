@@ -151,10 +151,12 @@ export default function useStateMachine<
       >) ?? {}
   )
 
-  function getStateList(predicate?: Predicate<ReturnType<typeof getState>>) {
+  function getStateList(
+    predicate: Predicate<ReturnType<typeof getState>> = () => true
+  ) {
     return filter(
       imap(Object.keys(states.value) as T['state'][], getState),
-      (s, i) => !predicate || predicate(s, i)
+      predicate
     )
   }
 
@@ -220,12 +222,12 @@ export default function useStateMachine<
    * display of significant states (e.g. show ongoing before upcoming, etc).
    */
   function getPriorityStates(
-    predicate?: Predicate<ReturnType<typeof getState>>
+    predicate: Predicate<ReturnType<typeof getState>> = () => true
   ) {
     return sorted(
       filter(
         imap(Object.keys(states.value) as T['state'][], getState),
-        (s, i) => !!s.priority && (!predicate || predicate(s, i))
+        (s, i) => !!s.priority && predicate(s, i)
       ),
       (s) => s.priority!
     )

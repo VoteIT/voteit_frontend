@@ -21,12 +21,9 @@ export default defineStore('discussions', () => {
    */
   function getAiDiscussions(
     agendaItem: number,
-    predicate?: Predicate<DiscussionPost>
+    predicate: Predicate<DiscussionPost> = () => true
   ) {
-    return filter(
-      discussions.iterBy('agenda_item', agendaItem),
-      (post, i) => !predicate || predicate(post, i)
-    )
+    return filter(discussions.iterBy('agenda_item', agendaItem), predicate)
   }
 
   function getProposalDiscussions({ agenda_item, prop_id }: Proposal) {
