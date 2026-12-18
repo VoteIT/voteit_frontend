@@ -4,11 +4,9 @@ import { createAtBoot } from '@/plugins/pinia'
 
 import { meetingExportPlugins } from '../exportImport/registry'
 import { meetingSettingsPlugins } from '../meetings/registry'
-import useMeetingId from '../meetings/useMeetingId'
 import { MeetingState } from '../meetings/types'
 import useMeetingStore from '../meetings/useMeetingStore'
 
-import useAgenda from './useAgenda'
 import { AgendaItem } from './types'
 import * as rules from './rules'
 import useAgendaStore from './useAgendaStore'
@@ -17,9 +15,11 @@ meetingSettingsPlugins.register({
   id: 'agenda',
   route: { name: 'agendaEdit' },
   icon: 'mdi-clipboard-list',
-  getDescription(t) {
-    const { agenda } = useAgenda(useMeetingId())
-    return t('agenda.itemCount', agenda.value.length)
+  getDescription(t, meetingId) {
+    return t(
+      'agenda.itemCount',
+      useAgendaStore().countAgendaItems((ai) => ai.meeting === meetingId)
+    )
   },
   getTitle(t) {
     return t('agenda.agenda')

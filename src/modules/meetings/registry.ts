@@ -42,7 +42,7 @@ interface SettingsPlugin extends MeetingPlugin {
   checkAdvanced?: (meeting: Meeting) => boolean
   isConfigured?(meeting: Meeting): boolean
   isDisabled?(meeting: Meeting): boolean
-  getDescription?(t: ComposerTranslation): string
+  getDescription?(t: ComposerTranslation, meetingId: number): string
   getTabs?(meeting: Meeting, t: ComposerTranslation): SettingsTab[]
   getTitle(t: ComposerTranslation): string
   /**

@@ -1,4 +1,4 @@
-import { ifilter, sorted } from 'itertools'
+import { ifilter, Predicate, sorted } from 'itertools'
 import { defineStore } from 'pinia'
 import { shallowReactive } from 'vue'
 
@@ -8,6 +8,7 @@ import { AgendaBody, AgendaItem, AgendaState } from './types'
 import { LastRead } from '@/utils/types'
 import { agendaBodyType, agendaItemType, lastReadType } from './contentTypes'
 import { agendaDeletedEvent } from './events'
+import { countMatching } from '@/utils'
 
 export default defineStore('agendas', () => {
   const agendaBodies = shallowReactive(new Map<number, AgendaBody>())
@@ -48,6 +49,10 @@ export default defineStore('agendas', () => {
     return agendaItems.get(pk)
   }
 
+  function countAgendaItems(predicate: Predicate<AgendaItem>) {
+    return countMatching(agendaItems.values(), predicate)
+  }
+
   function getAgendaItems(predicate: (ai: AgendaItem) => boolean) {
     return sorted(ifilter(agendaItems.values(), predicate), (ai) => ai.order)
   }
@@ -84,6 +89,7 @@ export default defineStore('agendas', () => {
   // END AGENDA API
 
   return {
+    countAgendaItems,
     createAgendaItem,
     getAgendaBody,
     getAgendaItem,

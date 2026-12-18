@@ -30,7 +30,7 @@ const panelPlugins = computed(() => {
   if (!meeting.value) return []
   return meetingSettingsPlugins.getActivePlugins(meeting.value).map((panel) => {
     return {
-      description: panel.getDescription && panel.getDescription(t),
+      description: panel.getDescription?.(t, props.meetingId),
       disabled: !!panel.isDisabled?.(meeting.value as Meeting),
       requiresAttention: requiresAttention(panel.id),
       title: panel.getTitle(t),
