@@ -1,3 +1,4 @@
+import { Predicate } from 'itertools'
 import { computed, MaybeRefOrGetter, shallowReactive, toValue } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouteLocationRaw, useRouter } from 'vue-router'
@@ -27,10 +28,10 @@ export default function useMeeting(meetingId: MaybeRefOrGetter<number>) {
     }))
   })
 
-  function getRoleLabels(filter: (k: MeetingRole) => boolean = () => true) {
+  function getRoleLabels(predicate: Predicate<MeetingRole> = () => true) {
     return Object.fromEntries(
       Object.values(MeetingRole)
-        .filter(filter)
+        .filter(predicate)
         .map((role) => [role, translateMeetingRole(role, t)])
     )
   }
