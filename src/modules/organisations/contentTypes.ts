@@ -15,13 +15,13 @@ export const organisationType = new ContentType<
   restEndpoint: 'organisation/',
   roles: {
     definitions: {
-      meeting_creator: {
-        translateHelp: (t) => t('role.help.meeting_creator'),
-        translateName: (t) => t('role.meeting_creator')
-      },
       org_manager: {
         translateHelp: (t) => t('role.help.org_manager'),
         translateName: (t) => t('role.org_manager')
+      },
+      meeting_creator: {
+        translateHelp: (t) => t('role.help.meeting_creator'),
+        translateName: (t) => t('role.meeting_creator')
       }
     },
     endpoint: 'organisation-roles/'

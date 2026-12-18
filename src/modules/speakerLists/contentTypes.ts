@@ -36,13 +36,13 @@ export const speakerSystemType = new ContentType<
   roles: {
     endpoint: 'speaker-system-roles/',
     definitions: {
-      list_moderator: {
-        translateHelp: (t) => t('role.help.list_moderator'),
-        translateName: (t) => t('role.list_moderator')
-      },
       speaker: {
         translateHelp: (t) => t('role.help.speaker'),
         translateName: (t) => t('role.speaker')
+      },
+      list_moderator: {
+        translateHelp: (t) => t('role.help.list_moderator'),
+        translateName: (t) => t('role.list_moderator')
       }
     }
   }
