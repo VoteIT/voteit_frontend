@@ -1,10 +1,5 @@
 import router from '@/router'
 
-import { agendaItemRequirement } from '../agendas/requirements'
-import AgendaEditView from '../agendas/AgendaEditView.vue'
-import AgendaItemView from '../agendas/AgendaItemView.vue'
-import polls from '../polls/router'
-
 import ControlPanelView from './ControlPanelView.vue'
 import ElectoralRegistersView from './electoralRegisters/ElectoralRegistersView.vue'
 import JoinMeeting from './JoinView.vue'
@@ -41,12 +36,6 @@ router.addRoute({
       })
     },
     {
-      path: 'agenda',
-      name: 'agendaEdit',
-      component: AgendaEditView,
-      props: (route) => ({ meetingId: Number(route.params.id) })
-    },
-    {
       path: 'p/:tabId?',
       name: 'participants',
       component: ParticipantsView,
@@ -67,17 +56,6 @@ router.addRoute({
       name: 'meetingMinutes',
       component: MinutesView,
       props: (route) => ({ meetingId: Number(route.params.id) })
-    },
-    polls,
-    {
-      path: 'a/:aid(\\d+)/:aslug',
-      name: 'agendaItem',
-      component: AgendaItemView,
-      props: (route) => ({
-        meetingId: Number(route.params.id),
-        agendaId: Number(route.params.aid)
-      }),
-      meta: { load: agendaItemRequirement }
     }
   ]
 })

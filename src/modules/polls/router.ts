@@ -1,10 +1,12 @@
-import { type RouteRecordRaw, RouterView } from 'vue-router'
+import { RouterView } from 'vue-router'
+
+import router from '@/router'
 
 import Poll from './PollView.vue'
 import Polls from './PollsView.vue'
 import StartPoll from './StartPollView.vue'
 
-export default {
+router.addRoute('MeetingRouterView', {
   path: 'polls',
   component: RouterView,
   children: [
@@ -39,4 +41,4 @@ export default {
       })
     }
   ]
-} satisfies RouteRecordRaw
+})

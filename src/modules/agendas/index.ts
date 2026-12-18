@@ -11,6 +11,9 @@ import { AgendaItem } from './types'
 import * as rules from './rules'
 import useAgendaStore from './useAgendaStore'
 
+// Register routes
+import './router'
+
 meetingSettingsPlugins.register({
   id: 'agenda',
   route: { name: 'agendaEdit' },

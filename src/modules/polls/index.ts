@@ -8,6 +8,9 @@ import usePollStore from './usePollStore'
 import { Poll } from './types'
 import { meetingAndAiOngoing } from './rules'
 
+// Register routes
+import './router'
+
 meetingBubblePlugins.register({
   component: UnvotedPollsBubble,
   icon: 'mdi-vote',
