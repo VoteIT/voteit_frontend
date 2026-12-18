@@ -149,6 +149,9 @@
     "sortAlphabetically": "Sortera alfabetiskt",
     "setTo": "Sätt som",
     "tagEditInfo": "Taggar - används som filter i dagordningsmenyn",
+    "documentProposals": "Ett ändringsförslag till texten | {count} ändringsförslag till texten",
+    "documentPropose": "Textdokument. Läs det och föreslå ändringar.",
+    "documentRead": "Textdokument. Läs det här.",
     "newCount": "{count} nytt | {count} nya",
     "tabs": {
       "documents": "Textdokument",
