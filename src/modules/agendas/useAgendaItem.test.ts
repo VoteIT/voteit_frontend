@@ -1,5 +1,5 @@
-import { describe, expect, test, vi } from 'vitest'
-import { ref } from 'vue'
+import { afterEach, describe, expect, test, vi } from 'vitest'
+import { computed, ref } from 'vue'
 
 const { agendaItems } = vi.hoisted(() => {
   const agendaItems = [
@@ -9,7 +9,7 @@ const { agendaItems } = vi.hoisted(() => {
       order: 1,
       state: 'upcoming',
       title: 'Item 1',
-      tags: [],
+      tags: [] as string[],
       block_proposals: false,
       block_discussion: false,
       related_modified: null
@@ -20,7 +20,7 @@ const { agendaItems } = vi.hoisted(() => {
       order: 2,
       state: 'upcoming',
       title: 'Item 2',
-      tags: [],
+      tags: [] as string[],
       block_proposals: false,
       block_discussion: false,
       related_modified: null
@@ -31,7 +31,7 @@ const { agendaItems } = vi.hoisted(() => {
       order: 3,
       state: 'upcoming',
       title: 'Item 3',
-      tags: [],
+      tags: [] as string[],
       block_proposals: false,
       block_discussion: false,
       related_modified: null
@@ -85,6 +85,8 @@ vi.mock('./rules', () => ({
 }))
 
 import useAgendaItem from './useAgendaItem'
+import useAgendaTags from './useAgendaTags'
+import { AgendaItem } from './types'
 
 describe('previousAgendaItem', () => {
   test('returns undefined when on the first item', () => {
@@ -108,5 +110,31 @@ describe('nextAgendaItem', () => {
   test('returns the following item when not at the end', () => {
     const { nextAgendaItem } = useAgendaItem(ref(2))
     expect(nextAgendaItem.value).toBe(agendaItems[2])
+  })
+})
+
+describe('with a selected agenda tag', () => {
+  const { selectedAgendaTag } = useAgendaTags(
+    computed(() => agendaItems as unknown as AgendaItem[])
+  )
+
+  afterEach(() => {
+    selectedAgendaTag.value = undefined
+    for (const ai of agendaItems) ai.tags = []
+  })
+
+  test('skips items without the tag', () => {
+    agendaItems[0].tags = agendaItems[2].tags = ['budget']
+    selectedAgendaTag.value = 'budget'
+    expect(useAgendaItem(ref(1)).nextAgendaItem.value).toBe(agendaItems[2])
+    expect(useAgendaItem(ref(3)).previousAgendaItem.value).toBe(agendaItems[0])
+  })
+
+  test('goes from an item without the tag to its nearest neighbours', () => {
+    agendaItems[0].tags = agendaItems[2].tags = ['budget']
+    selectedAgendaTag.value = 'budget'
+    const { nextAgendaItem, previousAgendaItem } = useAgendaItem(ref(2))
+    expect(nextAgendaItem.value).toBe(agendaItems[2])
+    expect(previousAgendaItem.value).toBe(agendaItems[0])
   })
 })
