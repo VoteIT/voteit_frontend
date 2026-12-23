@@ -13,6 +13,7 @@ Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, A
 - Bugfix: The ballot stays open while changing a vote, even if an update of the vote arrives
 - Bugfix: Going to another poll right after voting no longer shows it as voted in, when the connection is slow
 - Bugfix: The heading for denied proposals in results of older poll methods follows the number of denied proposals
+- Bugfix: Closing the dialog for starting a poll no longer takes over the broadcast from someone else
 - Bugfix: The list of polls in the voting window shows if you have voted based on each poll's own electoral register
 
 ## 1.10.2 (2026-12-17)

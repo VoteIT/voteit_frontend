@@ -153,6 +153,14 @@ function openPoll(poll: Poll) {
   })
 }
 
+/**
+ * Any request to handle a room takes over its broadcast, so leave it alone
+ * when someone else is broadcasting.
+ */
+function stopPollBroadcast() {
+  if (isBroadcasting.value) handleBroadcast({ poll: null })
+}
+
 function startPoll(methodName: Poll['method_name'], settings: object | null) {
   const close = openModal({
     component: StartPollModal,
@@ -163,7 +171,7 @@ function startPoll(methodName: Poll['method_name'], settings: object | null) {
       onCancel: () => close()
     },
     title: () => roomOpenPoll.value?.title ?? t('plenary.startPoll'),
-    onClose: () => handleBroadcast({ poll: null })
+    onClose: stopPollBroadcast
   })
 }
 
@@ -175,7 +183,7 @@ function startOtherPoll() {
       onCancel: () => close()
     },
     title: () => roomOpenPoll.value?.title ?? t('plenary.startPoll'),
-    onClose: () => handleBroadcast({ poll: null })
+    onClose: stopPollBroadcast
   })
 }
 
