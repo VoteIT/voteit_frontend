@@ -289,7 +289,7 @@ const erPreliminary = computed(() => poll.value?.state === PollState.Upcoming)
             readOnly
             :p="proposal"
           />
-          <Dropdown :title="$t('poll.numDenied', approved.length)">
+          <Dropdown :title="$t('poll.numDenied', denied.length)">
             <ProposalCard
               v-for="proposal in denied"
               :key="proposal.pk"

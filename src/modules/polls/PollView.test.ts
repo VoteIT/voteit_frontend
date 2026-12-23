@@ -1,7 +1,14 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, expect, test, vi } from 'vitest'
-import { computed, type MaybeRefOrGetter, shallowReactive, toValue } from 'vue'
+import {
+  computed,
+  type MaybeRefOrGetter,
+  shallowReactive,
+  shallowRef,
+  toValue
+} from 'vue'
 
+import Dropdown from '@/components/Dropdown.vue'
 import vuetify from '@/plugins/vuetify'
 import { i18n } from '@/utils/locales'
 
@@ -9,6 +16,8 @@ import PollBallot from './PollBallot.vue'
 import PollView from './PollView.vue'
 import { PollState } from './types'
 
+const state = shallowRef(PollState.Ongoing)
+const denied = shallowRef<object[]>([])
 // By poll
 const userVotes = shallowReactive(new Map<number, object>())
 
@@ -16,13 +25,13 @@ vi.mock('./usePoll', () => ({
   default: (pollId: MaybeRefOrGetter<number>) => ({
     approved: computed(() => [{ pk: 1 }]),
     canVote: computed(() => true),
-    denied: computed(() => []),
-    isFinished: computed(() => false),
-    isOngoing: computed(() => true),
+    denied,
+    isFinished: computed(() => state.value === PollState.Finished),
+    isOngoing: computed(() => state.value === PollState.Ongoing),
     poll: computed(() => ({
       pk: toValue(pollId),
       proposals: [],
-      state: PollState.Ongoing,
+      state: state.value,
       title: `Poll ${toValue(pollId)}`
     })),
     proposals: computed(() => []),
@@ -76,6 +85,8 @@ vi.mock('./PollBallot.vue', () => ({
 }))
 
 beforeEach(() => {
+  state.value = PollState.Ongoing
+  denied.value = []
   userVotes.clear()
 })
 
@@ -144,4 +155,14 @@ test('opening another poll stops changing the vote', async () => {
   expect(hasBallot()).toBe(false)
   await open(1)
   expect(hasBallot()).toBe(false)
+})
+
+test.each([
+  [1, 'Denied proposal'],
+  [2, 'Denied proposals']
+])('the heading fits %i denied', (count, title) => {
+  state.value = PollState.Finished
+  denied.value = Array.from({ length: count }, (_, pk) => ({ pk }))
+  const { wrapper } = mountView()
+  expect(wrapper.getComponent(Dropdown).props('title')).toBe(title)
 })
