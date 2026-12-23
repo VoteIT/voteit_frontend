@@ -13,7 +13,9 @@ Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, A
 - Bugfix: The ballot stays open while changing a vote, even if an update of the vote arrives
 - Bugfix: Going to another poll right after voting no longer shows it as voted in, when the connection is slow
 - Bugfix: The heading for denied proposals in results of older poll methods follows the number of denied proposals
+- Bugfix: Taking over the broadcast to start a poll asks for confirmation, if any of the proposals are already in an ongoing poll. It no longer starts a second poll, if the poll was started before someone else took over
 - Bugfix: Closing the dialog for starting a poll no longer takes over the broadcast from someone else
+- Bugfix: Starting a poll in the plenary view shows if the poll couldn't be broadcasted, with a button for trying again
 - Bugfix: The list of polls in the voting window shows if you have voted based on each poll's own electoral register
 
 ## 1.10.2 (2026-12-17)

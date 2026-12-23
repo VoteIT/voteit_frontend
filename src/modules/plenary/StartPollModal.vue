@@ -71,6 +71,21 @@ const createdPoll = computed(() =>
   typeof createdId.value === 'number' ? getPoll(createdId.value) : undefined
 )
 
+const broadcasting = shallowRef(false)
+const broadcastFailed = shallowRef(false)
+async function broadcastPoll(poll: number) {
+  broadcasting.value = true
+  clearErrors()
+  try {
+    await handleBroadcast({ poll })
+    broadcastFailed.value = false
+  } catch (e) {
+    handleRestError(e)
+    broadcastFailed.value = true
+  }
+  broadcasting.value = false
+}
+
 const createState = shallowRef<'creating' | 'done' | 'failed'>()
 async function createPoll() {
   createState.value = 'creating'
@@ -89,8 +104,8 @@ async function createPoll() {
   try {
     const { pk } = await create(pollData)
     createdId.value = pk
-    handleBroadcast({ poll: pk })
     createState.value = 'done'
+    broadcastPoll(pk)
   } catch (e) {
     handleRestError(e)
     createState.value = 'failed'
@@ -99,6 +114,10 @@ async function createPoll() {
 
 const takingOver = shallowRef(false)
 const takeOverFailed = shallowRef(false)
+/**
+ * Also starts the poll, unless that needs to be confirmed. If broadcasting was
+ * lost after the poll was started, it's broadcasted again instead.
+ */
 async function takeOverAndStart() {
   takingOver.value = true
   takeOverFailed.value = false
@@ -117,7 +136,8 @@ async function takeOverAndStart() {
   } finally {
     takingOver.value = false
   }
-  createPoll()
+  if (typeof createdId.value === 'number') broadcastPoll(createdId.value)
+  else if (!blockingPolls.value.length) createPoll()
 }
 
 onMounted(() => {
@@ -153,7 +173,25 @@ onMounted(() => {
       />
     </div>
   </div>
-  <PollModal v-else-if="createdPoll" :data="createdPoll" />
+  <template v-else-if="createdPoll">
+    <v-alert
+      v-if="broadcastFailed"
+      class="mb-4"
+      :text="errorText"
+      :title="$t('plenary.broadcastPollFailed')"
+      type="error"
+    >
+      <template #append>
+        <v-btn
+          :loading="broadcasting"
+          :text="$t('tryAgain')"
+          variant="outlined"
+          @click="broadcastPoll(createdPoll.pk)"
+        />
+      </template>
+    </v-alert>
+    <PollModal :data="createdPoll" />
+  </template>
   <div v-else-if="createState === 'failed'">
     <v-alert
       class="mb-4"

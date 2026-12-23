@@ -1118,6 +1118,7 @@
     "upcomingAI": "Kommande dagordningspunkt",
     "upcomingAIDescription": "Den här dagordningspunkten står som kommande. Tryck på 'Till beslut' för att göra den pågående och börja sändning. Alternativet 'Sänd denna' lämnar dagordningspunkten som kommande.",
     "view": "Sändarvy",
+    "broadcastPollFailed": "Omröstningen har startat, men kunde inte sändas",
     "createPollFailed": "Kunde inte skapa omröstningen!",
     "manageSpeakers": "Hantera talare",
     "manageSpeakersAndDecisions": "Hantera talare och beslut i samma vy",

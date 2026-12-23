@@ -1118,6 +1118,7 @@
     "upcomingAI": "Kommende dagsordenspunkt",
     "upcomingAIDescription": "Dette dagsordenspunkt er kommende. Tryk på 'Til beslutning' for at sætte det i gang og starte udsendelsen. Valget 'Send dette' lader dagsordenspunktet forblive kommende.",
     "view": "Sendervisning",
+    "broadcastPollFailed": "Afstemningen er startet, men kunne ikke udsendes",
     "createPollFailed": "Kunne ikke oprette afstemningen!",
     "manageSpeakers": "Administrer talere",
     "manageSpeakersAndDecisions": "Administrer talere og beslutninger i samme visning",
