@@ -1,7 +1,8 @@
-import { expect, test, vi } from 'vitest'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { AgendaItem, AgendaState } from '../agendas/types'
 import { ContextRoles } from '@/composables/types'
+import type { ElectoralRegister } from '../meetings/electoralRegisters/types'
 import { Meeting, MeetingRole, MeetingState } from '../meetings/types'
 
 import {
@@ -9,15 +10,20 @@ import {
   canChangePoll,
   canChangePollState,
   canDeletePoll,
+  canVote,
+  isPollVoter,
   meetingAndAiOngoing
 } from './rules'
 import { Poll, PollState } from './types'
 
-const { agendaItems, mockRegisterTypeHandler, meetings } = vi.hoisted(() => ({
-  agendaItems: new Map<number, AgendaItem>(),
-  mockRegisterTypeHandler: vi.fn(),
-  meetings: new Map<number, Pick<Meeting, 'pk' | 'state'>>()
-}))
+const { agendaItems, auth, mockRegisterTypeHandler, meetings, registers } =
+  vi.hoisted(() => ({
+    agendaItems: new Map<number, AgendaItem>(),
+    auth: { isAnonymous: false, user: { pk: 1 } as { pk: number } | null },
+    mockRegisterTypeHandler: vi.fn(),
+    meetings: new Map<number, Pick<Meeting, 'pk' | 'state'>>(),
+    registers: new Map<number, Pick<ElectoralRegister, 'weights'>>()
+  }))
 
 vi.mock('@/socket', () => ({
   socket: {
@@ -33,7 +39,10 @@ vi.mock('../agendas/useAgendaStore', () => ({
   default: () => ({ getAgendaItem: (pk: number) => agendaItems.get(pk) })
 }))
 vi.mock('../auth/useAuthStore', () => ({
-  default: () => ({ isAnonymous: false, user: { pk: USER } })
+  default: () => auth
+}))
+vi.mock('../meetings/electoralRegisters/useERStore', () => ({
+  default: () => ({ getRegister: (pk: number) => registers.get(pk) })
 }))
 
 const MEETING = 10
@@ -134,3 +143,53 @@ test.each([MeetingState.Archiving, MeetingState.Deleting])(
     expect(canAddPoll({ pk: MEETING, state } as Meeting)).toBe(false)
   }
 )
+
+describe('voters', () => {
+  const REGISTER = 5
+  const ongoingPoll = {
+    pk: 1,
+    electoral_register: REGISTER,
+    state: PollState.Ongoing
+  } as Poll
+
+  beforeEach(() => {
+    auth.user = { pk: USER }
+    registers.clear()
+    registers.set(REGISTER, { weights: [{ user: USER, weight: 1 }] })
+  })
+
+  test('those in the electoral register can vote', () => {
+    expect(isPollVoter(ongoingPoll)).toBe(true)
+    expect(canVote(ongoingPoll)).toBe(true)
+  })
+
+  test.each(
+    Object.values(PollState).filter((state) => state !== PollState.Ongoing)
+  )('but not when the poll is %s', (state) => {
+    const poll = { ...ongoingPoll, state }
+    expect(isPollVoter(poll)).toBe(true)
+    expect(canVote(poll)).toBe(false)
+  })
+
+  test('being in another register is not enough', () => {
+    registers.set(REGISTER, { weights: [{ user: USER + 1, weight: 1 }] })
+    registers.set(REGISTER + 1, { weights: [{ user: USER, weight: 1 }] })
+    expect(canVote(ongoingPoll)).toBe(false)
+  })
+
+  test('nobody can vote until the register is loaded', () => {
+    registers.clear()
+    expect(canVote(ongoingPoll)).toBe(false)
+  })
+
+  test('nobody can vote without a register', () => {
+    expect(canVote({ ...ongoingPoll, electoral_register: undefined })).toBe(
+      false
+    )
+  })
+
+  test('a visitor who is not logged in can not vote', () => {
+    auth.user = null
+    expect(canVote(ongoingPoll)).toBe(false)
+  })
+})
