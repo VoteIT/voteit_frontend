@@ -9,7 +9,7 @@ import { Proposal } from '../proposals/types'
 
 import { Poll } from './types'
 import { pollPlugins } from './registry'
-import { voteType } from './contentTypes'
+import usePollStore from './usePollStore'
 import {
   getInvalidVoteDetail,
   getVoteErrorKind,
@@ -28,6 +28,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const { castVote: sendVote } = usePollStore()
 
 const pollPlugin = computed(() => pollPlugins.getPlugin(props.poll.method_name))
 const voteComponent = computed(() => pollPlugin.value?.voteComponent)
@@ -49,11 +50,11 @@ const retryIcons = {
  * Resolves true when the vote was accepted.
  */
 async function submitVote(
-  msg: Parameters<typeof voteType.api.add>[0]
+  msg: Parameters<typeof sendVote>[0]
 ): Promise<boolean> {
   for (;;) {
     try {
-      await voteType.api.add(msg)
+      await sendVote(msg)
       return true
     } catch (e) {
       const kind = getVoteErrorKind(e)

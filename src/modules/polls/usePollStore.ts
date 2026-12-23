@@ -74,6 +74,16 @@ export default defineStore('polls', () => {
   }
 
   /**
+   * Cast or change the user's vote. The response is stored, so that views
+   * needn't wait for the socket.
+   */
+  async function castVote(voteData: Partial<Vote>) {
+    const vote = await voteType.api.add(voteData)
+    userVotes.set(vote.pk, vote)
+    return vote
+  }
+
+  /**
    * Get all polls that matches filter
    */
   function filterPolls(predicate: Predicate<Poll>) {
@@ -165,6 +175,7 @@ export default defineStore('polls', () => {
     anyAiPoll,
     anyPoll,
     anyPollWithProposal,
+    castVote,
     createPoll,
     filterPolls,
     getPoll,

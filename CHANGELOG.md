@@ -9,6 +9,7 @@ Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, A
 - Poll results: In results with approve, deny and abstain, the winning choice is filled and the others are tinted. The choices no longer look clickable, and wrap on narrow screens
 - Bugfix: Sort order names in the agenda item filter follow the language when it's changed
 - Bugfix: Links where a meeting, agenda item, poll or room id isn't a number always show the "page not found" page. Before, such a poll link opened an empty page
+- Bugfix: A vote is confirmed as soon as the server has accepted it, also in the voting window, instead of when the update arrives
 - Bugfix: The list of polls in the voting window shows if you have voted based on each poll's own electoral register
 
 ## 1.10.2 (2026-12-17)
