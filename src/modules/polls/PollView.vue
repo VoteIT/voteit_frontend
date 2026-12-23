@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { DATETIME_SHORT, formatDate } from '@/utils/dates'
-import { computed, ref, shallowRef, watch } from 'vue'
+import { computed, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
@@ -87,11 +87,15 @@ useMeetingTitle(
   computed(() => poll.value?.title ?? t('poll.poll', 2))
 )
 
-const votingComplete = ref(!!userVote.value) // Set to false to allow changing vote
-watch(userVote, (value) => {
-  // Reset voting values if user vote is updated.
-  votingComplete.value = !!value
-})
+const changingVote = shallowRef(false)
+const votingComplete = computed(() => !!userVote.value && !changingVote.value)
+// The view is reused between polls
+watch(
+  () => props.pollId,
+  () => {
+    changingVote.value = false
+  }
+)
 
 async function deletePoll() {
   if (!canDelete.value || !poll.value) return
@@ -152,7 +156,7 @@ const buttons = computed(() => {
       props: {
         color: ThemeColor.Secondary,
         onClick: () => {
-          votingComplete.value = false
+          changingVote.value = true
         },
         prependIcon: 'mdi-vote'
       },
@@ -318,7 +322,7 @@ const erPreliminary = computed(() => poll.value?.state === PollState.Upcoming)
         :poll="poll"
         :proposals="proposals"
         :initialVote="userVote?.vote ?? undefined"
-        @votingComplete="votingComplete = true"
+        @votingComplete="changingVote = false"
       />
       <div class="mt-6">
         <v-btn
