@@ -9,6 +9,7 @@ import Dropdown from '@/components/Dropdown.vue'
 
 import useMeetingId from '../meetings/useMeetingId'
 import usePollStore from '../polls/usePollStore'
+import { canVote as canVoteIn } from '../polls/rules'
 import { Poll, PollState } from '../polls/types'
 import usePoll from '../polls/usePoll'
 import { pollPlugins } from '../polls/registry'
@@ -28,6 +29,7 @@ const meetingId = useMeetingId()
 function annotatePoll(poll: Poll) {
   return {
     ...poll,
+    canVote: canVoteIn(poll),
     hasVoted: !!getUserVote(poll),
     methodName: pollPlugins.getName(poll.method_name, t),
     stateName: pollType.sm.getState(poll.state).translate(t)
@@ -188,10 +190,7 @@ watch(isOpen, (value) => {
                   </div>
                   <v-icon v-if="openPoll === poll.pk" icon="mdi-broadcast" />
                 </div>
-                <div
-                  v-if="canVote && poll.state === PollState.Ongoing"
-                  class="px-3 py-1 text-right"
-                >
+                <div v-if="poll.canVote" class="px-3 py-1 text-right">
                   {{
                     poll.hasVoted
                       ? $t('poll.youHaveVoted')
