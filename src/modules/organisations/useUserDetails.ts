@@ -1,3 +1,4 @@
+import { useDebounceFn } from '@vueuse/core'
 import { isRef, MaybeRefOrGetter, shallowReactive, toValue, watch } from 'vue'
 
 import { MeetingRoles, OrganisationRoles } from '@/composables/types'
@@ -22,7 +23,7 @@ socket.registerTypeHandler('user', ({ action, payload }) => {
 
 interface QueueContext {
   queue: Set<number>
-  timeout?: NodeJS.Timeout
+  fetch: () => void
   loading: boolean
 }
 
@@ -35,7 +36,11 @@ function getContextKey(id: number | undefined): string {
 
 function getOrCreateQueue(key: string): QueueContext {
   if (!contextQueues.has(key)) {
-    contextQueues.set(key, { queue: new Set(), loading: false })
+    contextQueues.set(key, {
+      queue: new Set(),
+      fetch: useDebounceFn(() => fetchMultiple(key), TIMEOUT),
+      loading: false
+    })
   }
   return contextQueues.get(key)!
 }
@@ -71,23 +76,18 @@ export default function useUserDetails(meetingId?: MaybeRefOrGetter<number>) {
       () => toValue(meetingId),
       (_newId, oldId) => {
         const key = getContextKey(oldId || undefined)
-        const ctx = contextQueues.get(key)
-        if (ctx) {
-          ctx.queue.clear()
-          clearTimeout(ctx.timeout)
-        }
+        contextQueues.get(key)?.queue.clear()
       }
     )
 
   function fetchUserDetails(user: number) {
-    // Avoid getting participants in several requests by queueing, and setting a short timeout.
+    // Avoid getting participants in several requests by queueing, and debouncing the fetch.
     const ctxId = toValue(meetingId) || undefined
     const key = getContextKey(ctxId)
     const ctx = getOrCreateQueue(key)
     if (!ctx.queue.has(user)) {
       ctx.queue.add(user)
-      clearTimeout(ctx.timeout)
-      ctx.timeout = setTimeout(() => fetchMultiple(key), TIMEOUT)
+      ctx.fetch()
     }
   }
 
