@@ -1,4 +1,5 @@
 import { useDebounceFn } from '@vueuse/core'
+import { chunked, map } from 'itertools'
 import { isRef, MaybeRefOrGetter, shallowReactive, toValue, watch } from 'vue'
 
 import { MeetingRoles, OrganisationRoles } from '@/composables/types'
@@ -28,6 +29,7 @@ interface QueueContext {
 }
 
 const TIMEOUT = 50
+export const CHUNK_SIZE = 100
 const contextQueues = new Map<string, QueueContext>()
 
 function getContextKey(id: number | undefined): string {
@@ -54,17 +56,18 @@ async function fetchMultiple(key: string) {
   if (ctx.loading || !missing.length) return
   const ctxId = key === 'org' ? undefined : Number(key.split(':')[1])
   const ep = ctxId ? 'meeting-roles/' : 'organisation-roles/'
-  const params = { context: ctxId, user_id_in: missing.join(',') }
   ctx.queue.clear()
   ctx.loading = true
-  try {
+  // Ids go in the URL, so request them in chunks to stay within URL length limits
+  const requests = map(chunked(missing, CHUNK_SIZE), async (chunk) => {
+    const params = { context: ctxId, user_id_in: chunk.join(',') }
     const data = await restApi.get<MeetingRoles[] | OrganisationRoles[]>(ep, {
       params
     })
-    for (const { user } of data) {
-      userDetails.set(user.pk, user)
-    }
-  } catch {}
+    for (const { user } of data) userDetails.set(user.pk, user)
+  })
+  // A failed chunk leaves its users missing, to be queued again on the next getUser
+  await Promise.allSettled(requests)
   ctx.loading = false
   // Did another getUser get called while fetching? Then go again, because we don't know if that fetch was triggered while loading.
   if (ctx.queue.size) fetchMultiple(key)

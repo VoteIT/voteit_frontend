@@ -35,6 +35,7 @@ function respondWithRequestedUsers() {
 }
 
 let useUserDetails: typeof import('./useUserDetails').default
+let CHUNK_SIZE: number
 let sendSocketMessage: (msg: { action: string; payload: unknown }) => void
 
 beforeEach(async () => {
@@ -44,7 +45,7 @@ beforeEach(async () => {
   respondWithRequestedUsers()
   // The composable keeps module-level state, so every test gets a fresh module
   vi.resetModules()
-  useUserDetails = (await import('./useUserDetails')).default
+  ;({ default: useUserDetails, CHUNK_SIZE } = await import('./useUserDetails'))
   sendSocketMessage = mockRegisterTypeHandler.mock.calls.find(
     ([name]) => name === 'user'
   )![1]
@@ -82,6 +83,37 @@ test('restarts the debounce window when a new user is requested', async () => {
   await vi.advanceTimersByTimeAsync(10)
   expect(mockGet).toHaveBeenCalledOnce()
   expect(mockGet.mock.calls[0][1].params.user_id_in).toBe('1,2')
+})
+
+test('splits large batches into chunks', async () => {
+  const { getUser } = useUserDetails()
+  const pks = Array.from({ length: CHUNK_SIZE * 2 + 1 }, (_, i) => i + 1)
+  for (const pk of pks) getUser(pk)
+  await vi.advanceTimersByTimeAsync(DEBOUNCE)
+
+  expect(mockGet).toHaveBeenCalledTimes(3)
+  const chunks = mockGet.mock.calls.map(([, { params }]) =>
+    params.user_id_in.split(',').map(Number)
+  )
+  expect(chunks.map((chunk) => chunk.length)).toEqual([
+    CHUNK_SIZE,
+    CHUNK_SIZE,
+    1
+  ])
+  expect(chunks.flat()).toEqual(pks)
+  for (const pk of pks) expect(getUser(pk)).toEqual(makeUser(pk))
+})
+
+test('a failed chunk does not drop the others', async () => {
+  mockGet.mockRejectedValueOnce(new Error('Network error'))
+  const { getUser } = useUserDetails()
+  const pks = Array.from({ length: CHUNK_SIZE + 1 }, (_, i) => i + 1)
+  for (const pk of pks) getUser(pk)
+  await vi.advanceTimersByTimeAsync(DEBOUNCE)
+
+  expect(mockGet).toHaveBeenCalledTimes(2)
+  expect(getUser(1)).toBeUndefined()
+  expect(getUser(CHUNK_SIZE + 1)).toEqual(makeUser(CHUNK_SIZE + 1))
 })
 
 test('getUser is reactive in computed', async () => {
