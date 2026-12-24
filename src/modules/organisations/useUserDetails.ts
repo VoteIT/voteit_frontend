@@ -61,7 +61,7 @@ async function fetchMultiple(key: string) {
     }
   } catch {}
   ctx.loading = false
-  // Did another getUser get called while fetching? The go again, because we don't know if that fetch was triggered while loading.
+  // Did another getUser get called while fetching? Then go again, because we don't know if that fetch was triggered while loading.
   if (ctx.queue.size) fetchMultiple(key)
 }
 
