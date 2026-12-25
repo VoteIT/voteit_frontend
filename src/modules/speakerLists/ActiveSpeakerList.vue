@@ -6,7 +6,6 @@ import Moment from '@/components/Moment.vue'
 import useAgendaStore from '../agendas/useAgendaStore'
 import { getAgendaItemRoute } from '../agendas/utils'
 import useMeeting from '../meetings/useMeeting'
-import useMeetingId from '../meetings/useMeetingId'
 
 import useSpeakerSystem from './useSpeakerSystem'
 import EnterLeaveButton from './EnterLeaveButton.vue'
@@ -15,28 +14,28 @@ import { CurrentSpeaker, QueuedSpeaker } from './types'
 import useSpeakerGroups from './useSpeakerGroups'
 
 const props = defineProps<{
+  meetingId: number
   passive: boolean
-  room: number
+  roomId: number
 }>()
 
 const { t } = useI18n()
 
-const meetingId = useMeetingId()
 const { getAgendaItem } = useAgendaStore()
 const {
   systemActiveList: list,
   systemActiveListId,
   speakerSystem: system,
   currentSpeakerQueue: queue
-} = useSpeakerSystem(() => props.room)
+} = useSpeakerSystem(() => props.roomId)
 const { currentSpeaker, speakerGroups } = useSpeakerGroups(
-  meetingId,
+  () => props.meetingId,
   systemActiveListId,
   t
 )
 
 const agendaItem = computed(() => getAgendaItem(list.value?.agenda_item ?? 0))
-const { meeting } = useMeeting(meetingId)
+const { meeting } = useMeeting(() => props.meetingId)
 
 type Annotated<T extends {}> = T & {
   annotations: { icon: string; text: string }[]
