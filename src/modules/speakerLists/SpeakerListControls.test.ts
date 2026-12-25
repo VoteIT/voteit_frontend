@@ -413,13 +413,16 @@ describe('keyboard shortcuts', () => {
     expect(dialogs).toEqual([])
   })
 
-  test('s does nothing when the system is inactive', async () => {
-    setSystem({ state: SpeakerSystemState.Inactive })
-    setQueue([11])
-    mountControls()
-    await press('s')
-    expect(request).not.toHaveBeenCalled()
-  })
+  test.each(['s', '1'])(
+    '%s does nothing when the system is inactive',
+    async (key) => {
+      setSystem({ state: SpeakerSystemState.Inactive })
+      setQueue([11])
+      mountControls()
+      await press(key)
+      expect(request).not.toHaveBeenCalled()
+    }
+  )
 
   test('do nothing while typing in the user search', async () => {
     setQueue([12])

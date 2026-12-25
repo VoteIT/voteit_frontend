@@ -138,7 +138,7 @@ if (props.keyBindings === 'all')
       map(range(1, 10), String).includes(e.key) && navigationEventAllowed(e),
     (e) => {
       const speaker = speakerQueue.value[Number(e.key) - 1]
-      if (!speaker) return
+      if (!canStartSpeaker.value || !speaker) return
       handle.start(speaker.pk)
     }
   )

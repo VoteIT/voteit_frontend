@@ -8,6 +8,7 @@ Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, A
 
 - Sorting: Lists of rooms sort numbers by value ("Room 2" before "Room 10") and follow the language's alphabet
 - Poll results: In results with approve, deny and abstain, the winning choice is filled and the others are tinted. The choices no longer look clickable, and wrap on narrow screens
+- Bugfix: Number keys no longer start a speaker when the speaker system is inactive
 - Bugfix: Sort order names in the agenda item filter follow the language when it's changed
 - Bugfix: Links where a meeting, agenda item, poll or room id isn't a number always show the "page not found" page. Before, such a poll link opened an empty page
 - Bugfix: A vote is confirmed as soon as the server has accepted it, also in the voting window, instead of when the update arrives
