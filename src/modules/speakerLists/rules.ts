@@ -101,7 +101,7 @@ function isActiveList(list: SpeakerList): boolean {
 }
 
 function isCurrentlySpeaking(list: SpeakerList): boolean {
-  return useSpeakerStore().getCurrent(list.pk) === useAuthStore().user?.pk
+  return useSpeakerStore().getCurrent(list.pk)?.user === useAuthStore().user?.pk
 }
 
 export function canChangeSpeakerList(list: SpeakerList): boolean {
