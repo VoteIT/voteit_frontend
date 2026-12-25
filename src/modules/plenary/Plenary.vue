@@ -507,8 +507,10 @@ onUnmounted(() => cleanupResize?.())
       v-if="tab !== 'decisions'"
       class="pa-6 split-left flex-shrink-0 overflow-auto"
       :class="{ 'flex-grow-1': !showSplit }"
+      :agenda-id="agendaId"
       :key-bindings="tab === 'discussion' ? 'all' : 'startStop'"
-      :room="roomId"
+      :meeting-id="meetingId"
+      :room-id="roomId"
       :style="showSplit ? { width: effectiveLeftWidth + 'px' } : {}"
     />
     <div

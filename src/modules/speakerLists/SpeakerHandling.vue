@@ -11,10 +11,8 @@ import DropdownMenu from '@/components/DropdownMenu.vue'
 import useErrorHandler from '@/composables/useErrorHandler'
 import usePermission from '@/composables/usePermission'
 
-import useAgendaId from '../agendas/useAgendaId'
 import useAgendaItem from '../agendas/useAgendaItem'
 import useMeeting from '../meetings/useMeeting'
-import useMeetingId from '../meetings/useMeetingId'
 import useRoomStore from '../rooms/useRoomStore'
 
 import {
@@ -31,12 +29,13 @@ import SpeakerListHistory from './SpeakerListHistory.vue'
 import SpeakerListTitleModal from './SpeakerListTitleModal.vue'
 import useSpeakerStore from './useSpeakerStore'
 import useRoom from '../rooms/useRoom'
-import useRoomId from '../rooms/useRoomId'
 
 const props = withDefaults(
   defineProps<{
+    agendaId: number
     keyBindings?: 'all' | 'startStop'
-    room: number
+    meetingId: number
+    roomId: number
   }>(),
   {
     keyBindings: 'all'
@@ -45,15 +44,12 @@ const props = withDefaults(
 
 const { t } = useI18n()
 
-const meetingId = useMeetingId()
-const { meetingRoute } = useMeeting(meetingId)
+const { meetingRoute } = useMeeting(() => props.meetingId)
 const { filterRooms } = useRoomStore()
-const roomId = useRoomId()
-const { meetingRoom, handleSpeaker } = useRoom(roomId)
+const { meetingRoom, handleSpeaker } = useRoom(() => props.roomId)
 const { listApi, getSpeakerLists } = useSpeakerStore()
-const { getUniqueListTitle } = useSpeakerLists(meetingId)
-const agendaId = useAgendaId()
-const { agendaItem } = useAgendaItem(agendaId)
+const { getUniqueListTitle } = useSpeakerLists(() => props.meetingId)
+const { agendaItem } = useAgendaItem(() => props.agendaId)
 
 const {
   canManageSystem,
@@ -62,12 +58,12 @@ const {
   systemActiveList,
   setActiveList
 } = useSpeakerSystem(
-  () => props.room,
-  agendaId
+  () => props.roomId,
+  () => props.agendaId
 )
 
 const currentList = computed<SpeakerList | undefined>(() => {
-  if (systemActiveList.value?.agenda_item !== agendaId.value) return
+  if (systemActiveList.value?.agenda_item !== props.agendaId) return
   return systemActiveList.value
 })
 const { handled, handler } = useErrorHandler({ target: 'dialog' })
@@ -180,8 +176,8 @@ const otherRoomsWithLists = computed(() => {
   const rooms = new Set(
     getSpeakerLists(
       (sl) =>
-        sl.room !== props.room &&
-        sl.agenda_item === agendaId.value &&
+        sl.room !== props.roomId &&
+        sl.agenda_item === props.agendaId &&
         sl.is_open
     ).map((sl) => sl.room)
   )

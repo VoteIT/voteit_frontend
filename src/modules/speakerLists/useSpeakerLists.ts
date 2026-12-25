@@ -1,5 +1,5 @@
 import { count, first, imap } from 'itertools'
-import { Ref, computed } from 'vue'
+import { computed, MaybeRefOrGetter, toValue } from 'vue'
 
 import useSpeakerStore from './useSpeakerStore'
 
@@ -7,9 +7,9 @@ import useSpeakerStore from './useSpeakerStore'
  * These functions should all be imported directly. Function call is unneccessary.
  * Possibly use with a meeting ref in future, to get meeting specific systems in som scoped functions.
  */
-export default function useSpeakerLists(meeting: Ref<number>) {
+export default function useSpeakerLists(meeting: MaybeRefOrGetter<number>) {
   const { anySpeakerList, getSpeakerSystems } = useSpeakerStore()
-  const speakerSystems = computed(() => getSpeakerSystems(meeting.value))
+  const speakerSystems = computed(() => getSpeakerSystems(toValue(meeting)))
 
   function getUniqueListTitle(title: string): string {
     const roomsIds = speakerSystems.value.map((s) => s.room)
