@@ -4,11 +4,9 @@ import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { Meeting, MeetingRole, MeetingState } from '../meetings/types'
 
 import {
-  canAddSpeakerSystem,
   canChangeSpeakerLists,
   canChangeSpeakerSystem,
   canDeleteSpeakerLists,
-  canDeleteSpeakerSystem,
   canEnterList,
   canLeaveList,
   canManageSystem,
@@ -207,34 +205,25 @@ describe('hasActiveSpeaker', () => {
   })
 })
 
-describe('speaker systems', () => {
-  const meeting = (state: MeetingState) => ({ pk: MEETING, state }) as Meeting
-
+describe('canChangeSpeakerSystem', () => {
   test.each([
     ['a meeting moderator', MODERATOR, true],
     ['a list moderator', LIST_MODERATOR, false]
-  ])('%s can add, change and delete: %s', (_, user, expected) => {
+  ])('%s: %s', (_, user, expected) => {
     logIn(user)
-    const system = setSystem({ active_list: null })
-    expect(canAddSpeakerSystem(meeting(MeetingState.Ongoing))).toBe(expected)
-    expect(canChangeSpeakerSystem(system)).toBe(expected)
-    expect(canDeleteSpeakerSystem(system)).toBe(expected)
+    expect(canChangeSpeakerSystem(setSystem())).toBe(expected)
   })
 
-  test('can not be added, changed or deleted in a closed meeting', () => {
+  test('not when the meeting is closed', () => {
     logIn(MODERATOR)
     setMeetingState(MeetingState.Closed)
-    const system = setSystem()
-    expect(canAddSpeakerSystem(meeting(MeetingState.Closed))).toBe(false)
-    expect(canChangeSpeakerSystem(system)).toBe(false)
-    expect(canDeleteSpeakerSystem(system)).toBe(false)
+    expect(canChangeSpeakerSystem(setSystem())).toBe(false)
   })
 
-  test('can not be changed or deleted once archived', () => {
+  test('not once archived', () => {
     logIn(MODERATOR)
     const system = setSystem({ state: SpeakerSystemState.Archived })
     expect(canChangeSpeakerSystem(system)).toBe(false)
-    expect(canDeleteSpeakerSystem(system)).toBe(false)
   })
 })
 

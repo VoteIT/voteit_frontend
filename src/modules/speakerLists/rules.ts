@@ -1,7 +1,7 @@
 import useContextRoles from '@/composables/useContextRoles'
 import useAuthStore from '../auth/useAuthStore'
 import { isActiveMeeting, isModerator } from '../meetings/rules'
-import { Meeting, MeetingRole } from '../meetings/types'
+import { MeetingRole } from '../meetings/types'
 
 import {
   type SpeakerList,
@@ -73,19 +73,7 @@ export function hasActiveSpeaker(system: SpeakerSystem) {
   return !!(active && useSpeakerStore().getCurrent(active.pk))
 }
 
-export function canAddSpeakerSystem(meeting: Meeting): boolean {
-  return !!isModerator(meeting) && isActiveMeeting(meeting)
-}
-
 export function canChangeSpeakerSystem(system: SpeakerSystem): boolean {
-  return (
-    !!isModerator(system.meeting) &&
-    isActiveMeeting(system.meeting) &&
-    !isArchivedSystem(system)
-  )
-}
-
-export function canDeleteSpeakerSystem(system: SpeakerSystem): boolean {
   return (
     !!isModerator(system.meeting) &&
     isActiveMeeting(system.meeting) &&
