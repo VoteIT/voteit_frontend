@@ -14,8 +14,7 @@ import './router'
 
 function checkActive(meeting: Meeting) {
   return (
-    !!isModerator(meeting) &&
-    !!useRooms(meeting.pk).meetingRooms.value.length
+    !!isModerator(meeting) && !!useRooms(meeting.pk).meetingRooms.value.length
   )
 }
 

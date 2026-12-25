@@ -37,8 +37,9 @@ const { t } = useI18n()
 const router = useRouter()
 const { handler } = useErrorHandler({ target: 'dialog' })
 const authStore = useAuthStore()
-const { meetingDialect, canChangeRoles, canViewMeetingInvite } =
-  useMeeting(() => props.meetingId)
+const { meetingDialect, canChangeRoles, canViewMeetingInvite } = useMeeting(
+  () => props.meetingId
+)
 const { getUserIds } = meetingType.useContextRoles()
 const { getUser } = useUserDetails(() => props.meetingId)
 const { hasSpeakerSystems } = useSpeakerSystems(() => props.meetingId)
