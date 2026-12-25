@@ -118,11 +118,6 @@ export function canStartSpeaker(list: SpeakerList): boolean {
   )
 }
 
-export function canStopSpeaker(list: SpeakerList): boolean {
-  const system = useSpeakerStore().getRoomSpeakerSystem(list.room)
-  return !!system && isActiveList(list) && !!isSystemModerator(system)
-}
-
 export function canEnterList(list: SpeakerList): boolean {
   const system = useSpeakerStore().getRoomSpeakerSystem(list.room)
   if (!system) return false

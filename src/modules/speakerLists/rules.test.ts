@@ -11,7 +11,6 @@ import {
   canLeaveList,
   canManageSystem,
   canStartSpeaker,
-  canStopSpeaker,
   hasActiveList,
   hasActiveSpeaker,
   isSystemModerator,
@@ -275,7 +274,7 @@ describe('managing lists', () => {
   })
 })
 
-describe('starting and stopping speakers', () => {
+describe('canStartSpeaker', () => {
   test.each([
     ['a meeting moderator', MODERATOR, true],
     ['a list moderator', LIST_MODERATOR, true],
@@ -284,35 +283,30 @@ describe('starting and stopping speakers', () => {
     logIn(user)
     setSystem()
     expect(canStartSpeaker(setList())).toBe(expected)
-    expect(canStopSpeaker(setList())).toBe(expected)
   })
 
-  test('is only possible on the active list', () => {
+  test('not on a list that is not the active one', () => {
     logIn(LIST_MODERATOR)
     setSystem({ active_list: OTHER_LIST })
     expect(canStartSpeaker(setList())).toBe(false)
-    expect(canStopSpeaker(setList())).toBe(false)
   })
 
-  test('is not possible without a system in the room', () => {
+  test('not without a system in the room', () => {
     logIn(LIST_MODERATOR)
     expect(canStartSpeaker(setList())).toBe(false)
-    expect(canStopSpeaker(setList())).toBe(false)
   })
 
-  test('an inactive system only allows stopping', () => {
+  test('not when the system is inactive', () => {
     logIn(LIST_MODERATOR)
     setSystem({ state: SpeakerSystemState.Inactive })
     expect(canStartSpeaker(setList())).toBe(false)
-    expect(canStopSpeaker(setList())).toBe(true)
   })
 
-  test('a closed meeting only allows stopping', () => {
+  test('not when the meeting is closed', () => {
     logIn(LIST_MODERATOR)
     setMeetingState(MeetingState.Closed)
     setSystem()
     expect(canStartSpeaker(setList())).toBe(false)
-    expect(canStopSpeaker(setList())).toBe(true)
   })
 })
 

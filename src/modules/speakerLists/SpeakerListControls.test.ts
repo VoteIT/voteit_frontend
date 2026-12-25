@@ -200,6 +200,13 @@ function mountControls(keyBindings: 'all' | 'startStop' = 'all') {
       ['play', 'stop', 'undo'].filter(
         (icon) => !button(icon).props('disabled')
       ),
+    /** The buttons for someone in the queue: start and remove */
+    enabledForEntry: (user: number) => {
+      const entry = entries().find((e) => e.props('user') === user)!
+      return ['play', 'delete'].filter(
+        (icon) => !button(icon, entry).props('disabled')
+      )
+    },
     entries,
     /** Titles and users of each group in the queue */
     groups() {
@@ -320,6 +327,24 @@ describe('buttons', () => {
     expect(entries()[0].findComponent(VBtn).props('disabled')).toBe(true)
   })
 
+  test('can still stop, undo and remove when the system is inactive', () => {
+    setSystem({ state: SpeakerSystemState.Inactive })
+    setQueue([12])
+    setCurrentSpeaker(11)
+    const { enabled, enabledForEntry } = mountControls()
+    expect(enabled()).toEqual(['stop', 'undo'])
+    expect(enabledForEntry(12)).toEqual(['delete'])
+  })
+
+  test('are only for those who manage the system', () => {
+    auth.user = { pk: SPEAKER }
+    setQueue([12])
+    setCurrentSpeaker(11)
+    const { enabled, enabledForEntry } = mountControls()
+    expect(enabled()).toEqual([])
+    expect(enabledForEntry(12)).toEqual([])
+  })
+
   test('start the first in the queue', async () => {
     setQueue([13, 11, 12])
     await mountControls().clickButton('play')
@@ -424,6 +449,16 @@ describe('keyboard shortcuts', () => {
     }
   )
 
+  test('do nothing for those who can not manage the system', async () => {
+    auth.user = { pk: SPEAKER }
+    setQueue([12])
+    setCurrentSpeaker(11)
+    mountControls()
+    for (const key of ['s', 'e', '1']) await press(key)
+    await press('z', { ctrlKey: true })
+    expect(request).not.toHaveBeenCalled()
+  })
+
   test('do nothing while typing in the user search', async () => {
     setQueue([12])
     setCurrentSpeaker(11)
@@ -448,6 +483,14 @@ describe('adding speakers', () => {
     const { search, wrapper } = mountControls()
     expect(search().exists()).toBe(false)
     expect(wrapper.text()).toContain("You can't manage this list.")
+  })
+
+  test('is not possible when the system is inactive', () => {
+    setSystem({ state: SpeakerSystemState.Inactive })
+    const { search, wrapper } = mountControls()
+    expect(search().exists()).toBe(false)
+    // They can still manage it in other ways
+    expect(wrapper.text()).not.toContain("You can't manage this list.")
   })
 
   test('adds the picked user to the list', async () => {

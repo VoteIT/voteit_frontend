@@ -62,6 +62,10 @@ const handle = {
 const canManageSystem = computed(() =>
   speakerRules.canManageSystem(speakerSystem.value)
 )
+// Unlike starting, this is possible in an inactive system or closed meeting too
+const canStopSpeaker = computed(
+  () => canManageSystem.value && !!currentSpeaker.value
+)
 
 /**
  * Users that are already speaking or in queue can't be added to queue
@@ -144,7 +148,7 @@ if (props.keyBindings === 'all')
   )
 onKeyStroke(
   (e) => e.key === 'z' && navigationEventAllowed(e, ['ctrlKey']),
-  (e) => e.ctrlKey && currentSpeaker.value && handle.undo()
+  (e) => e.ctrlKey && canStopSpeaker.value && handle.undo()
 )
 onKeyStroke(
   (e) => e.key === 's' && navigationEventAllowed(e),
@@ -152,7 +156,7 @@ onKeyStroke(
 )
 onKeyStroke(
   (e) => e.key === 'e' && navigationEventAllowed(e),
-  () => currentSpeaker.value && handle.stop()
+  () => canStopSpeaker.value && handle.stop()
 )
 /*
  * End keyboard navigation
@@ -168,14 +172,15 @@ onKeyStroke(
         @click="handle.start()"
         ><v-icon icon="mdi-play"
       /></v-btn>
-      <v-btn color="primary" :disabled="!currentSpeaker" @click="handle.stop"
+      <v-btn color="primary" :disabled="!canStopSpeaker" @click="handle.stop"
         ><v-icon icon="mdi-stop"
       /></v-btn>
-      <v-btn color="primary" :disabled="!currentSpeaker" @click="handle.undo"
+      <v-btn color="primary" :disabled="!canStopSpeaker" @click="handle.undo"
         ><v-icon icon="mdi-undo"
       /></v-btn>
     </div>
-    <div class="d-flex no-keynav" v-if="canManageSystem">
+    <!-- Adding speakers has the same requirements as starting them -->
+    <div class="d-flex no-keynav" v-if="canStartSpeaker">
       <UserSearch
         :label="$t('speaker.addByName')"
         :disabled-reason="userDisabledReason"
@@ -186,7 +191,7 @@ onKeyStroke(
         class="flex-grow-1"
       />
     </div>
-    <p v-else>
+    <p v-else-if="!canManageSystem">
       <em>{{ $t('speaker.cantManageList') }}</em>
     </p>
     <v-card elevation="4" rounded="lg" v-if="currentSpeaker" class="my-4">
@@ -238,6 +243,7 @@ onKeyStroke(
               </v-btn>
               <v-btn
                 color="warning"
+                :disabled="!canManageSystem"
                 @click="handle.remove(speaker.pk)"
                 size="x-small"
               >
