@@ -59,8 +59,8 @@ const handle = {
   remove: handler(speakerApi.delete)
 }
 
-const canManageSystem = computed(
-  () => speakerSystem.value && speakerRules.canManageSystem(speakerSystem.value)
+const canManageSystem = computed(() =>
+  speakerRules.canManageSystem(speakerSystem.value)
 )
 
 /**

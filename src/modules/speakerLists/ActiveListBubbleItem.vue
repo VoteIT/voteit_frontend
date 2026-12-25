@@ -13,7 +13,7 @@ import useRoomStore from '../rooms/useRoomStore'
 
 import EnterLeaveButton from './EnterLeaveButton.vue'
 import SpeakerQueue from './SpeakerQueue.vue'
-import { canChangeSpeakerList } from './rules'
+import { canChangeSpeakerLists } from './rules'
 import { SpeakerSystem } from './types'
 import useSpeakerStore from './useSpeakerStore'
 
@@ -52,9 +52,7 @@ const roomParams = computed(() => ({
 const isBroadcasted = computed(
   () => !!(room.value?.open && room.value.send_sls)
 )
-const canChange = computed(
-  () => !!list.value && canChangeSpeakerList(list.value)
-)
+const canChange = computed(() => canChangeSpeakerLists(props.system))
 const agendaItem = computed(
   () => list.value && getAgendaItem(list.value.agenda_item)
 )

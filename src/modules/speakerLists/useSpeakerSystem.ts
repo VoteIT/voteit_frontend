@@ -1,7 +1,7 @@
 import { computed, MaybeRefOrGetter, toValue } from 'vue'
 
 import useSpeakerStore from './useSpeakerStore'
-import { canManageSystem } from './rules'
+import { canChangeSpeakerLists, canManageSystem } from './rules'
 import useSpeakerList from './useSpeakerList'
 import { speakerSystemType } from './contentTypes'
 
@@ -43,6 +43,12 @@ export default function useSpeakerSystem(
   }
 
   return {
+    canChangeSpeakerLists: computed(() =>
+      canChangeSpeakerLists(speakerSystem.value)
+    ),
+    /**
+     * Undefined without a system, which usePermission doesn't take as denied
+     */
     canManageSystem: computed(
       () => speakerSystem.value && canManageSystem(speakerSystem.value)
     ),

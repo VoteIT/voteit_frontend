@@ -6,7 +6,6 @@ import User from '@/components/User.vue'
 import { getRoomRoute } from '../rooms/utils'
 import { IMeetingRoom } from '../rooms/types'
 
-import { canChangeSpeakerList } from './rules'
 import { SpeakerList } from './types'
 import useSpeakerSystem from './useSpeakerSystem'
 import EnterLeaveButton from './EnterLeaveButton.vue'
@@ -17,13 +16,13 @@ const props = defineProps<{
   room: IMeetingRoom
 }>()
 
-const { speakerSystem } = useSpeakerSystem(() => props.list.room)
+const { canChangeSpeakerLists, speakerSystem } = useSpeakerSystem(
+  () => props.list.room
+)
 
 const isActive = computed(
   () => speakerSystem.value?.active_list === props.list.pk
 )
-
-const canChange = computed(() => canChangeSpeakerList(props.list))
 
 const fullscreenPath = computed(
   () =>
@@ -54,7 +53,7 @@ const fullscreenPath = computed(
       <SpeakerQueue :list="list" />
       <EnterLeaveButton :list="list" :meeting-id="room.meeting" />
     </div>
-    <template v-if="canChange || isActive">
+    <template v-if="canChangeSpeakerLists || isActive">
       <v-divider />
       <div class="px-3 py-1">
         <v-btn
@@ -65,7 +64,7 @@ const fullscreenPath = computed(
           variant="text"
         />
         <v-btn
-          v-if="canChange"
+          v-if="canChangeSpeakerLists"
           color="primary"
           :text="$t('speaker.manage')"
           :to="

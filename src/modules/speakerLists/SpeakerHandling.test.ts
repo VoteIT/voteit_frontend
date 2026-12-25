@@ -54,6 +54,7 @@ const LIST_MODERATOR = 1
 const PARTICIPANT = 2
 
 const meetingRoom = shallowRef<Partial<IMeetingRoom>>()
+const meetingState = shallowRef(MeetingState.Ongoing)
 
 vi.mock('@/socket', () => ({
   socket: {
@@ -84,7 +85,7 @@ vi.mock('../meetings/useMeeting', () => ({
 }))
 vi.mock('../meetings/useMeetingStore', () => ({
   default: () => ({
-    getMeeting: (pk: number) => ({ pk, state: MeetingState.Ongoing }) as Meeting
+    getMeeting: (pk: number) => ({ pk, state: meetingState.value }) as Meeting
   })
 }))
 vi.mock('../rooms/useRoom', () => ({
@@ -192,6 +193,7 @@ beforeEach(() => {
   request.mockResolvedValue({})
   auth.user = { pk: LIST_MODERATOR }
   meetingRoom.value = { pk: ROOM, send_sls: true }
+  meetingState.value = MeetingState.Ongoing
 })
 
 async function mountView(keyBindings?: 'all' | 'startStop') {
@@ -261,6 +263,8 @@ describe('without a speaker system in the room', () => {
   test('tells that there are no speaker lists', async () => {
     const { button, wrapper } = await mountView()
     expect(wrapper.text()).toContain('No speaker lists')
+    // Nor is anyone sent away
+    expect(dialogs).toEqual([])
     expect(button('New speaker list')).toBeUndefined()
   })
 })
@@ -277,6 +281,21 @@ describe('permission', () => {
     await openMenu(LIST_MENU)
     for (const title of ['Edit', 'Shuffle list', 'Delete'])
       expect(menuItem(title), title).toBeDefined()
+  })
+
+  test('lists can only be deleted when the meeting is closed', async () => {
+    meetingState.value = MeetingState.Closed
+    setSystem()
+    setList()
+    const { button, menuItem, openMenu } = await mountView()
+    expect(dialogs).toEqual([])
+    expect(button('New speaker list')!.props('disabled')).toBe(true)
+    expect(button('Activate')).toBeUndefined()
+    expect(button('Close list')).toBeUndefined()
+    await openMenu(LIST_MENU)
+    expect(menuItem('Edit')).toBeUndefined()
+    expect(menuItem('Shuffle list')).toBeUndefined()
+    expect(menuItem('Delete')).toBeDefined()
   })
 
   test('others are sent to the meeting', async () => {

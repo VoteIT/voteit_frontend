@@ -15,11 +15,7 @@ import useAgendaItem from '../agendas/useAgendaItem'
 import useMeeting from '../meetings/useMeeting'
 import useRoomStore from '../rooms/useRoomStore'
 
-import {
-  canChangeSpeakerList,
-  canDeleteSpeakerList,
-  hasActiveSpeaker
-} from './rules'
+import { canDeleteSpeakerLists, hasActiveSpeaker } from './rules'
 import { speakerListType } from './contentTypes'
 import useSpeakerLists from './useSpeakerLists'
 import useSpeakerSystem from './useSpeakerSystem'
@@ -52,6 +48,7 @@ const { getUniqueListTitle } = useSpeakerLists(() => props.meetingId)
 const { agendaItem } = useAgendaItem(() => props.agendaId)
 
 const {
+  canChangeSpeakerLists,
   canManageSystem,
   speakerSystem,
   speakerLists,
@@ -136,7 +133,7 @@ async function deleteList(list: SpeakerList) {
 }
 
 function getListMenu(list: SpeakerList): MenuItem[] {
-  if (canDeleteSpeakerList(list)) {
+  if (canDeleteSpeakerLists(speakerSystem.value)) {
     return [
       {
         title: t('content.delete'),
@@ -245,7 +242,7 @@ const otherRoomsWithLists = computed(() => {
             </v-menu>
             <ButtonWithDropdown
               color="primary"
-              :disabled="!canManageSystem"
+              :disabled="!canChangeSpeakerLists"
               :menu-label="$t('speaker.addQuick')"
               prepend-icon="mdi-plus"
               size="small"
@@ -290,7 +287,7 @@ const otherRoomsWithLists = computed(() => {
                   </small>
                 </h3>
                 <DropdownMenu :items="getListMenu(list)" class="mt-n3 mr-n3">
-                  <template #top v-if="canManageSystem">
+                  <template #top v-if="canChangeSpeakerLists">
                     <v-list-item
                       prepend-icon="mdi-pencil"
                       :title="$t('edit')"
@@ -309,7 +306,7 @@ const otherRoomsWithLists = computed(() => {
                 {{ $t('speaker.speakerCount', list.queue.length) }}
               </p>
             </div>
-            <template v-if="canChangeSpeakerList(list)">
+            <template v-if="canChangeSpeakerLists">
               <v-divider />
               <div class="px-3 py-1">
                 <v-btn

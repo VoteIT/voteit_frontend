@@ -4,10 +4,10 @@ import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { Meeting, MeetingRole, MeetingState } from '../meetings/types'
 
 import {
-  canActivateList,
   canAddSpeakerSystem,
-  canChangeSpeakerList,
+  canChangeSpeakerLists,
   canChangeSpeakerSystem,
+  canDeleteSpeakerLists,
   canDeleteSpeakerSystem,
   canEnterList,
   canLeaveList,
@@ -245,8 +245,10 @@ describe('managing lists', () => {
     ['a speaker', SPEAKER, false]
   ])('%s: %s', (_, user, expected) => {
     logIn(user)
-    expect(canManageSystem(setSystem())).toBe(expected)
-    expect(canChangeSpeakerList(setList())).toBe(expected)
+    const system = setSystem()
+    expect(canManageSystem(system)).toBe(expected)
+    expect(canChangeSpeakerLists(system)).toBe(expected)
+    expect(canDeleteSpeakerLists(system)).toBe(expected)
   })
 
   test.each([
@@ -254,51 +256,33 @@ describe('managing lists', () => {
     [SpeakerSystemState.Archived, false]
   ])('in a system that is %s: %s', (state, expected) => {
     logIn(LIST_MODERATOR)
-    expect(canManageSystem(setSystem({ state }))).toBe(expected)
-    expect(canChangeSpeakerList(setList())).toBe(expected)
+    const system = setSystem({ state })
+    expect(canManageSystem(system)).toBe(expected)
+    expect(canChangeSpeakerLists(system)).toBe(expected)
+    expect(canDeleteSpeakerLists(system)).toBe(expected)
   })
 
-  test('is not possible without a system in the room', () => {
-    logIn(LIST_MODERATOR)
-    expect(canChangeSpeakerList(setList())).toBe(false)
-  })
-})
+  test.each([
+    [MeetingState.Upcoming, true],
+    [MeetingState.Ongoing, true],
+    [MeetingState.Closed, false],
+    [MeetingState.Archived, false]
+  ])(
+    'changing depends on the meeting (%s: %s), deleting not',
+    (state, expected) => {
+      logIn(LIST_MODERATOR)
+      setMeetingState(state)
+      const system = setSystem()
+      expect(canChangeSpeakerLists(system)).toBe(expected)
+      expect(canDeleteSpeakerLists(system)).toBe(true)
+    }
+  )
 
-describe('canActivateList', () => {
-  beforeEach(() => {
-    logIn(LIST_MODERATOR)
-    setList()
-  })
-
-  test('another list than the active one', () => {
-    setSystem()
-    expect(canActivateList(setList({ pk: OTHER_LIST }))).toBe(true)
-  })
-
-  test('any list when none is active', () => {
-    setSystem({ active_list: null })
-    expect(canActivateList(setList())).toBe(true)
-  })
-
-  test('not the list that is already active', () => {
-    setSystem()
-    expect(canActivateList(setList())).toBe(false)
-  })
-
-  test('not while someone speaks on the active list', () => {
-    setSystem()
-    setSpeaker()
-    expect(canActivateList(setList({ pk: OTHER_LIST }))).toBe(false)
-  })
-
-  test('only moderators', () => {
-    logIn(SPEAKER)
-    setSystem()
-    expect(canActivateList(setList({ pk: OTHER_LIST }))).toBe(false)
-  })
-
-  test('not without a system in the room', () => {
-    expect(canActivateList(setList())).toBe(false)
+  test('is not possible without a system', () => {
+    logIn(MODERATOR)
+    expect(canManageSystem(undefined)).toBe(false)
+    expect(canChangeSpeakerLists(undefined)).toBe(false)
+    expect(canDeleteSpeakerLists(undefined)).toBe(false)
   })
 })
 

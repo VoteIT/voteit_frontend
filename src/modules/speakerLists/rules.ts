@@ -104,25 +104,21 @@ function isCurrentlySpeaking(list: SpeakerList): boolean {
   return useSpeakerStore().getCurrent(list.pk)?.user === useAuthStore().user?.pk
 }
 
-export function canChangeSpeakerList(list: SpeakerList): boolean {
-  const system = useSpeakerStore().getRoomSpeakerSystem(list.room)
-  return !!system && canManageSystem(system)
-}
-export const canDeleteSpeakerList = canChangeSpeakerList
-
-export function canActivateList(list: SpeakerList): boolean {
-  const system = useSpeakerStore().getRoomSpeakerSystem(list.room)
-  return (
-    !!system &&
-    canManageSystem(system) &&
-    system.active_list !== list.pk &&
-    !hasActiveSpeaker(system)
-  )
+export function canManageSystem(system?: SpeakerSystem): boolean {
+  return !!system && !!isSystemModerator(system) && !isArchivedSystem(system)
 }
 
-export function canManageSystem(system: SpeakerSystem): boolean {
-  return !!isSystemModerator(system) && !isArchivedSystem(system)
+/**
+ * Add, edit, open, close, activate and shuffle lists.
+ */
+export function canChangeSpeakerLists(system?: SpeakerSystem): boolean {
+  return canManageSystem(system) && isActiveMeeting(system?.meeting)
 }
+
+/**
+ * Unlike changing, deleting is possible in a closed meeting too.
+ */
+export const canDeleteSpeakerLists = canManageSystem
 
 export function canStartSpeaker(list: SpeakerList): boolean {
   const system = useSpeakerStore().getRoomSpeakerSystem(list.room)
