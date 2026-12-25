@@ -2,8 +2,6 @@ import { enumerate, groupby, map } from 'itertools'
 import { computed, MaybeRefOrGetter, toValue } from 'vue'
 import { ComposerTranslation } from 'vue-i18n'
 
-import useMeetingId from '../meetings/useMeetingId'
-
 import { Speaker, SpeakerSystem } from './types'
 import systemMethods from './systemMethods'
 import useSpeakerList from './useSpeakerList'
@@ -11,12 +9,13 @@ import useSpeakerAnnotations from './useSpeakerAnnotations'
 import useSpeakerStore from './useSpeakerStore'
 
 export default function useSpeakerGroups(
+  meetingId: MaybeRefOrGetter<number>,
   listId: MaybeRefOrGetter<number | null>,
   t: ComposerTranslation
 ) {
   const { getCurrent } = useSpeakerStore()
   const { speakerSystem, speakerQueue } = useSpeakerList(listId)
-  const { annotateSpeaker } = useSpeakerAnnotations(useMeetingId(), t)
+  const { annotateSpeaker } = useSpeakerAnnotations(meetingId, t)
 
   /**
    * Creates a key function to be used by itertools.groupby to create speakerGroups.

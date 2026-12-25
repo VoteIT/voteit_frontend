@@ -21,6 +21,7 @@ const props = defineProps<{
 
 const { t } = useI18n()
 
+const meetingId = useMeetingId()
 const { getAgendaItem } = useAgendaStore()
 const {
   systemActiveList: list,
@@ -29,12 +30,12 @@ const {
   currentSpeakerQueue: queue
 } = useSpeakerSystem(() => props.room)
 const { currentSpeaker, speakerGroups } = useSpeakerGroups(
+  meetingId,
   systemActiveListId,
   t
 )
 
 const agendaItem = computed(() => getAgendaItem(list.value?.agenda_item ?? 0))
-const meetingId = useMeetingId()
 const { meeting } = useMeeting(meetingId)
 
 type Annotated<T extends {}> = T & {

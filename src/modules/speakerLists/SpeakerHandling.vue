@@ -366,6 +366,7 @@ const otherRoomsWithLists = computed(() => {
             v-if="currentList"
             :key-bindings="keyBindings"
             :list-id="currentList.pk"
+            :meeting-id="meetingId"
           />
           <Dropdown
             v-if="currentList"

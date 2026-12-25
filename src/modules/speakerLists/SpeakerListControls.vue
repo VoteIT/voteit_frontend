@@ -13,7 +13,6 @@ import useErrorHandler from '@/composables/useErrorHandler'
 
 import useAuthStore from '../auth/useAuthStore'
 import { meetingType } from '../meetings/contentTypes'
-import useMeetingId from '../meetings/useMeetingId'
 import { IUser } from '../organisations/types'
 
 import { speakerSystemType } from './contentTypes'
@@ -24,15 +23,15 @@ import useSpeakerGroups from './useSpeakerGroups'
 import useSpeakerStore from './useSpeakerStore'
 
 const props = defineProps<{
-  listId: number
   keyBindings: 'all' | 'startStop'
+  listId: number
+  meetingId: number
 }>()
 
 const { t } = useI18n()
 const authStore = useAuthStore()
 const { speakerApi } = useSpeakerStore()
 
-const meetingId = useMeetingId()
 const {
   canStartSpeaker,
   speakerSystem,
@@ -43,6 +42,7 @@ const {
   undoSpeaker
 } = useSpeakerList(() => props.listId)
 const { currentSpeaker, speakerGroups } = useSpeakerGroups(
+  () => props.meetingId,
   () => props.listId,
   t
 )
@@ -71,7 +71,7 @@ function checkUserInQueue(user: number) {
 }
 
 // For user search
-const userSearchParams = computed(() => ({ meeting: meetingId.value }))
+const userSearchParams = computed(() => ({ meeting: props.meetingId }))
 /**
  * Users whose roles we have fetched, per "<contentType>/<pk>". Once fetched,
  * live role changes keep them up to date, and the store can't tell us this:

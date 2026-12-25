@@ -1,14 +1,14 @@
-import { computed, MaybeRef, unref } from 'vue'
+import { computed, MaybeRefOrGetter, toValue } from 'vue'
 import { ComposerTranslation } from 'vue-i18n'
 
 import { speakerAnnotationRegistry } from './registry'
 
 export default function useSpeakerAnnotations(
-  meeting: MaybeRef<number>,
+  meeting: MaybeRefOrGetter<number>,
   t: ComposerTranslation
 ) {
   const speakerAnnotator = computed(() =>
-    speakerAnnotationRegistry.getAnnotator(unref(meeting), t)
+    speakerAnnotationRegistry.getAnnotator(toValue(meeting), t)
   )
   function annotateSpeaker<T extends { user: number }>(speaker: T) {
     return {
