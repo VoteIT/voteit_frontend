@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { dialogQuery, orderBy, titleSorter } from '@/utils'
+import { dialogQuery } from '@/utils'
 import { parseRestError } from '@/utils/restApi'
 import { openModal } from '@/utils/modal'
 import { ThemeColor } from '@/utils/types'
@@ -108,7 +108,7 @@ async function updateRoom(
 }
 
 const editableMeetingRooms = computed(() =>
-  orderBy(meetingRooms.value, titleSorter).map((r) => {
+  meetingRooms.value.map((r) => {
     const speakerSystem = findSpeakerSystem((s) => s.room === r.pk)
     return {
       ...r,

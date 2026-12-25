@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { autoEllipsis, orderBy, titleSorter } from '@/utils'
+import { autoEllipsis, orderBy } from '@/utils'
 
 import BubbleHeader from '../meetings/BubbleHeader.vue'
 import useMeetingId from '../meetings/useMeetingId'
@@ -33,6 +33,7 @@ function getSubtitle({ body, send_proposals, send_sls }: IMeetingRoom): string {
   }
 }
 
+// Broadcasting rooms first, otherwise keeping the order by title
 const broadcasting = computed(() =>
   orderBy(
     meetingRooms.value
@@ -43,8 +44,8 @@ const broadcasting = computed(() =>
         subtitle: getSubtitle(room),
         title: room.title
       })),
-    ['active', titleSorter],
-    ['desc', 'asc']
+    'active',
+    'desc'
   )
 )
 </script>

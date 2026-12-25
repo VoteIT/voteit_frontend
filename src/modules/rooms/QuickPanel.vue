@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { sorted } from 'itertools'
 import { computed } from 'vue'
 
 import useAgenda from '../agendas/useAgenda'
@@ -9,33 +8,30 @@ const props = defineProps<{ meetingId: number }>()
 const { agenda } = useAgenda(() => props.meetingId)
 const { meetingRooms } = useRooms(() => props.meetingId)
 
-const sortedRooms = computed(() => {
+const rooms = computed(() => {
   const aid = agenda.value.at(0)?.pk
-  return sorted(
-    meetingRooms.value.map(({ open, pk, title }) => ({
-      open,
-      pk,
-      title,
-      to: aid
-        ? {
-            name: 'room:broadcast',
-            params: {
-              id: props.meetingId,
-              roomId: pk,
-              aid
-            }
+  return meetingRooms.value.map(({ open, pk, title }) => ({
+    open,
+    pk,
+    title,
+    to: aid
+      ? {
+          name: 'room:broadcast',
+          params: {
+            id: props.meetingId,
+            roomId: pk,
+            aid
           }
-        : undefined
-    })),
-    (r) => r.title.toLocaleLowerCase()
-  )
+        }
+      : undefined
+  }))
 })
 </script>
 
 <template>
-  <v-card-actions v-if="sortedRooms.length" class="overflow-x-auto">
+  <v-card-actions v-if="rooms.length" class="overflow-x-auto">
     <v-btn
-      v-for="{ pk, open, title, to } in sortedRooms"
+      v-for="{ pk, open, title, to } in rooms"
       :key="pk"
       color="primary"
       :disabled="!to"

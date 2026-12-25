@@ -3,7 +3,7 @@ import { imap, sum } from 'itertools'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { durationToString } from '@/utils'
+import { durationToString, naturalCompare } from '@/utils'
 import { getApiLink } from '@/utils/restApi'
 import User from '@/components/User.vue'
 import useMeeting from '../meetings/useMeeting'
@@ -35,14 +35,14 @@ function secondsToTimeDisplay(seconds: number) {
   return durationToString(seconds * 1000)
 }
 
-function* getSystemTabs() {
-  for (const system of allSpeakerSystems.value) {
-    const room = getRoom(system.room)
-    yield {
+function getSystemTabs() {
+  const compare = naturalCompare()
+  return allSpeakerSystems.value
+    .map((system) => ({
       value: String(system.pk),
-      text: room?.title ?? '-'
-    }
-  }
+      text: getRoom(system.room)?.title ?? '-'
+    }))
+    .sort((a, b) => compare(a.text, b.text))
 }
 
 const systemTabs = computed(() => {

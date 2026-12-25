@@ -1,5 +1,3 @@
-import { orderBy, titleSorter } from '@/utils'
-
 import { agendaMenuPlugins } from '../agendas/registry'
 import { AgendaMenuPlugin } from '../agendas/types'
 import useAgenda from '../agendas/useAgenda'
@@ -42,7 +40,7 @@ function getItems({ agendaItem, meeting, t }: OptionalAIContext) {
   }
   return meetingRooms.value.length === 1
     ? [getRoomMenu(meetingRooms.value[0], t('plenary.view'))]
-    : orderBy(meetingRooms.value, titleSorter).map((room) =>
+    : meetingRooms.value.map((room) =>
         getRoomMenu(room, `${t('plenary.view')} (${room.title})`)
       )
 }

@@ -2,7 +2,7 @@
 import { useStorage } from '@vueuse/core'
 import { computed } from 'vue'
 
-import { orderBy } from '@/utils'
+import { naturalCompare } from '@/utils'
 
 import BubbleHeader from '../meetings/BubbleHeader.vue'
 import useMeetingId from '../meetings/useMeetingId'
@@ -26,15 +26,15 @@ const chosenRooms = useStorage<Record<number, number>>(
   {}
 )
 
-const activeSystems = computed(() =>
-  orderBy(
-    getSpeakerSystems(meetingId.value, hasActiveList).map((system) => ({
+const activeSystems = computed(() => {
+  const compare = naturalCompare()
+  return getSpeakerSystems(meetingId.value, hasActiveList)
+    .map((system) => ({
       system,
       roomTitle: getRoom(system.room)?.title ?? ''
-    })),
-    'roomTitle'
-  )
-)
+    }))
+    .sort((a, b) => compare(a.roomTitle, b.roomTitle))
+})
 
 const selected = computed(() => {
   if (activeSystems.value.length === 1) return activeSystems.value[0]
