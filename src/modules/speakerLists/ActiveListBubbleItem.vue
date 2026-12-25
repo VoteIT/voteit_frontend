@@ -7,7 +7,6 @@ import useChannel from '@/socket/useChannel'
 import useAgendaStore from '../agendas/useAgendaStore'
 import { getAgendaItemRoute } from '../agendas/utils'
 import useMeeting from '../meetings/useMeeting'
-import useMeetingId from '../meetings/useMeetingId'
 import { roomChannel } from '../rooms/contentTypes'
 import { getRoomRoute } from '../rooms/utils'
 import useRoomStore from '../rooms/useRoomStore'
@@ -19,12 +18,12 @@ import { SpeakerSystem } from './types'
 import useSpeakerStore from './useSpeakerStore'
 
 const props = defineProps<{
+  meetingId: number
   system: SpeakerSystem
 }>()
 const open = defineModel<boolean>({ required: true })
 
-const meetingId = useMeetingId()
-const { meeting } = useMeeting(meetingId)
+const { meeting } = useMeeting(() => props.meetingId)
 const { getAgendaItem } = useAgendaStore()
 const { getRoom } = useRoomStore()
 const { getSpeakerList } = useSpeakerStore()

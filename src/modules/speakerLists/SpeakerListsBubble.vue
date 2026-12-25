@@ -80,6 +80,7 @@ function choose(room: number) {
     v-if="selected"
     :key="selected.system.pk"
     v-model="open"
+    :meeting-id="meetingId"
     :system="selected.system"
   />
   <v-list v-else class="mx-n2 mb-n3">
