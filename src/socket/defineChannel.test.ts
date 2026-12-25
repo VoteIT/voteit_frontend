@@ -1,7 +1,6 @@
-import { beforeAll, expect, test, vi } from 'vitest'
+import { afterAll, beforeAll, expect, test, vi } from 'vitest'
 import WS from 'vitest-websocket-mock'
 
-import { sleep } from '@/utils'
 import type { Progress } from '@/utils/types'
 
 import { socket } from '.'
@@ -20,12 +19,20 @@ const SOCKET_URL = 'ws://localhost:3000/ws/'
 const channel = defineChannel('test', { leaveTimeout: 0 })
 
 /**
+ * Give any pending send, and any leave timeout, a chance to run. The mock
+ * socket sends with a delay of its own, which starts when the leave timeout
+ * ends. Fake timers always run them in that order, however busy the machine is.
+ */
+async function runPending() {
+  await vi.advanceTimersByTimeAsync(10)
+}
+
+/**
  * Actions sent by the client for one channel id. Every test uses an id of its
  * own, so a stray message from another test can't be mistaken for one of ours.
  */
 async function sentActions(pk: number) {
-  // Give any pending send, and any leave timeout, a chance to run
-  await sleep(10)
+  await runPending()
   const messages = global.WS.messages as {
     action: string
     payload?: { pk?: number }
@@ -129,6 +136,11 @@ beforeAll(async () => {
   // Connecting is usually handled by OnlineStatus
   socket.connect()
   await global.WS.connected
+  vi.useFakeTimers()
+})
+
+afterAll(() => {
+  vi.useRealTimers()
 })
 
 test('subscription resolves on state_complete, not on subscribed', async () => {
@@ -234,14 +246,15 @@ test('reconnect resubscribes live subscriptions', async () => {
 
   // Restart the server under the client
   global.WS.close()
-  await sleep(10)
+  await runPending()
   global.WS = new WS(SOCKET_URL, { jsonProtocol: true })
   socket.connect()
+  await runPending()
   await global.WS.connected
 
   expect(await sentActions(7)).toEqual(['channel.subscribe'])
   completeSubscription(7)
-  await sleep()
+  await runPending()
   expect(onSubscribe).toHaveBeenCalledTimes(2)
   dispose()
   subscription.leave()
@@ -258,7 +271,7 @@ test('bundled state is applied on state_complete, not as it arrives', async () =
   serverSendState(8, [
     { action: 'agenda_item.changed.batch', payload: { items: [{ pk: 12 }] } }
   ])
-  await sleep(10)
+  await runPending()
   expect(handler).not.toHaveBeenCalled()
 
   serverSend('state_complete', 8, { channel_name: 'test_8' })
@@ -306,7 +319,7 @@ test('state left over from a dropped subscription is never applied', async () =>
   // A late bundle has nothing to complete it either
   serverSendState(10, [{ action: 'agenda_item.changed', payload: { pk: 15 } }])
   serverSend('state_complete', 10, { channel_name: 'test_10' })
-  await sleep(10)
+  await runPending()
 
   expect(handler).not.toHaveBeenCalled()
   // And the late state_complete doesn't pass for a successful subscription
@@ -331,7 +344,7 @@ test('cleanup and repopulation happen in the same tick', async () => {
   serverSendSubscribed(11)
   serverSendState(11, [{ action: 'agenda_item.changed', payload: { pk: 16 } }])
   // Nothing has been cleared yet - the old content is still on screen
-  await sleep(10)
+  await runPending()
   expect(order).toEqual([])
 
   serverSend('state_complete', 11, { channel_name: 'test_11' })
@@ -352,7 +365,7 @@ test('a repeated state_complete does not clear the channel', async () => {
 
   // A stray repeat has no state behind it, so clearing would be permanent
   serverSend('state_complete', 12, { channel_name: 'test_12' })
-  await sleep(10)
+  await runPending()
   expect(cleanup).toHaveBeenCalledOnce()
   listener.dispose()
   leave()
@@ -366,16 +379,16 @@ test('progress counts the collectors that have completed', async () => {
 
   // The collectors announced up front are the total
   serverSendSubscribed(13, ['a', 'b', 'c'])
-  await sleep(10)
+  await runPending()
   expect(promise.progress).toEqual({ curr: 0, total: 3 })
 
   // 'b' continues in the next bundle, so only 'a' counts here
   serverSendSections(13, [{ name: 'a' }, { complete: false, name: 'b' }])
-  await sleep(10)
+  await runPending()
   expect(promise.progress).toEqual({ curr: 1, total: 3 })
 
   serverSendSections(13, [{ name: 'b' }, { name: 'c' }])
-  await sleep(10)
+  await runPending()
   expect(promise.progress).toEqual({ curr: 3, total: 3 })
 
   serverSend('state_complete', 13, { channel_name: 'test_13' })
@@ -395,7 +408,7 @@ test('a section outside the announced collectors warns, and is not counted', asy
 
   serverSendSubscribed(14, ['a'])
   serverSendSections(14, [{ name: 'surprise' }])
-  await sleep(10)
+  await runPending()
 
   expect(warn).toHaveBeenCalledOnce()
   expect(promise.progress).toEqual({ curr: 0, total: 1 })
@@ -408,11 +421,11 @@ test('a subscriber joining a delivery picks up its progress', async () => {
   await sentActions(15)
   serverSendSubscribed(15, ['a', 'b'])
   serverSendSections(15, [{ name: 'a' }])
-  await sleep(10)
+  await runPending()
 
   // Joining now, halfway through, starts halfway - not at nothing
   const second = channel.subscribe(15)
-  await sleep(10)
+  await runPending()
   expect(second.promise.progress).toEqual({ curr: 1, total: 2 })
 
   serverSend('state_complete', 15, { channel_name: 'test_15' })

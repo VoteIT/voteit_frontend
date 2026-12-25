@@ -1,9 +1,7 @@
 import { mount } from '@vue/test-utils'
-import { beforeAll, expect, test } from 'vitest'
+import { afterAll, beforeAll, expect, test, vi } from 'vitest'
 import { defineComponent, ref } from 'vue'
 import type { Ref } from 'vue'
-
-import { sleep } from '@/utils'
 
 import { socket } from '.'
 import defineChannel from './defineChannel'
@@ -15,6 +13,14 @@ declare namespace global {
 
 const CHANNEL = 'useChannelTest'
 const channel = defineChannel(CHANNEL, { leaveTimeout: 0 })
+
+/**
+ * Give watchers and any pending send a chance to run. Fake timers run them in
+ * order, however busy the machine is.
+ */
+async function runPending() {
+  await vi.advanceTimersByTimeAsync(10)
+}
 
 /**
  * Fake a server message on the channel protocol.
@@ -67,6 +73,11 @@ beforeAll(async () => {
   // Connecting is usually handled by OnlineStatus
   socket.connect()
   await global.WS.connected
+  vi.useFakeTimers()
+})
+
+afterAll(() => {
+  vi.useRealTimers()
 })
 
 test('whenSettled waits for a target that appears later', async () => {
@@ -77,14 +88,14 @@ test('whenSettled waits for a target that appears later', async () => {
   let firstAttemptSettled = false
   subscription.promise.then(() => (firstAttemptSettled = true))
 
-  await sleep(10)
+  await runPending()
   // There was nothing to subscribe to, so the first-attempt promise is done -
   // whenSettled is what keeps waiting for the target to turn up
   expect(firstAttemptSettled).toBe(true)
   expect(await isPending(settled)).toBe(true)
 
   pk.value = 1
-  await sleep(10)
+  await runPending()
   expect(subscription.state.value).toBe('subscribing')
   expect(await isPending(settled)).toBe(true)
 
@@ -100,7 +111,7 @@ test('whenSettled resolves on a failed subscription', async () => {
   const settled = subscription.whenSettled()
 
   pk.value = 2
-  await sleep(10)
+  await runPending()
   serverSend('subscribe_error', 2, { detail: 'Not allowed to subscribe' })
 
   await expect(settled).resolves.toBeUndefined()
@@ -113,7 +124,7 @@ test('whenSettled resolves when the subscriber unmounts', async () => {
   const { subscription, wrapper } = mountChannel(pk)
   const settled = subscription.whenSettled()
 
-  await sleep(10)
+  await runPending()
   expect(await isPending(settled)).toBe(true)
 
   // Nobody is left to wait for, and a hanging promise would stall the loader
