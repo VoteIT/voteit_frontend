@@ -7,29 +7,31 @@ import { durationToString, naturalCompare } from '@/utils'
 import { getApiLink } from '@/utils/restApi'
 import User from '@/components/User.vue'
 import useMeeting from '../meetings/useMeeting'
-import useMeetingId from '../meetings/useMeetingId'
 import useRoomStore from '../rooms/useRoomStore'
 
 import useSpeakerAnnotations from './useSpeakerAnnotations'
 import useSpeakerHistory from './useSpeakerHistory'
 import useSpeakerSystems from './useSpeakerSystems'
 
+const props = defineProps<{
+  meetingId: number
+}>()
+
 function getDownloadUrl(system: number, type: 'csv' | 'json') {
   return getApiLink(`export-speakers/${system}/${type}/`)
 }
 
 const { t } = useI18n()
-const meetingId = useMeetingId()
-const { isModerator } = useMeeting(meetingId)
+const { isModerator } = useMeeting(() => props.meetingId)
 const { getRoom } = useRoomStore()
-const { allSpeakerSystems } = useSpeakerSystems(meetingId)
+const { allSpeakerSystems } = useSpeakerSystems(() => props.meetingId)
 const currentTab = ref('default')
 const speakerSystem = computed(() => {
   if (allSpeakerSystems.value.length === 1) return allSpeakerSystems.value[0].pk
   return Number(currentTab.value) || undefined
 })
-const { history } = useSpeakerHistory(meetingId, speakerSystem)
-const { annotateSpeaker } = useSpeakerAnnotations(meetingId, t)
+const { history } = useSpeakerHistory(() => props.meetingId, speakerSystem)
+const { annotateSpeaker } = useSpeakerAnnotations(() => props.meetingId, t)
 
 function secondsToTimeDisplay(seconds: number) {
   return durationToString(seconds * 1000)

@@ -282,7 +282,7 @@ function filterParticipants(_value: unknown, _query: string, item: any) {
         </v-window-item>
 
         <v-window-item value="speakerHistory" v-if="hasSpeakerSystems">
-          <SpeakerHistory />
+          <SpeakerHistory :meeting-id="meetingId" />
         </v-window-item>
 
         <v-window-item value="invites" v-if="canViewMeetingInvite">

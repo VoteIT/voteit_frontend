@@ -1,30 +1,35 @@
 import { orderBy } from '@/utils'
-import { computed, Ref, shallowReactive, watch } from 'vue'
+import {
+  computed,
+  MaybeRefOrGetter,
+  Ref,
+  shallowReactive,
+  toValue,
+  watch
+} from 'vue'
 import { speakerHistoryType } from './contentTypes'
 import { SpeakerHistory } from './types'
 
 const speakerHistory = shallowReactive(new Map<string, SpeakerHistory[]>())
 
 export default function useSpeakerHistory(
-  meeting: Ref<number>,
+  meeting: MaybeRefOrGetter<number>,
   speakerSystem: Ref<number | undefined>
 ) {
   const key = computed(() => {
-    if (!meeting.value) return
-    if (speakerSystem.value) return `${meeting.value}/${speakerSystem.value}`
-    return String(meeting.value)
+    const meetingId = toValue(meeting)
+    return speakerSystem.value
+      ? `${meetingId}/${speakerSystem.value}`
+      : String(meetingId)
   })
-  const history = computed(() =>
-    typeof key.value === 'string' ? speakerHistory.get(key.value) : undefined
-  )
+  const history = computed(() => speakerHistory.get(key.value))
 
   watch(
     key,
     async (key) => {
-      if (!key) return
       try {
         const data = await speakerHistoryType.api.list({
-          meeting: meeting.value,
+          meeting: toValue(meeting),
           speaker_system: speakerSystem.value
         })
         speakerHistory.set(key, orderBy(data, 'seconds_spoken', 'desc'))
