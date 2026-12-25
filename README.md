@@ -12,9 +12,9 @@ The app is built with:
 - **[Vue 3](https://vuejs.org/)** (Composition API / `<script setup>`) for UI components
 - **[Vuetify 3](https://vuetifyjs.com/)** for the component library
 - **[Pinia](https://pinia.vuejs.org/)** for state management
-- **[Vue Router 4](https://router.vuejs.org/)** for client-side routing
+- **[Vue Router 5](https://router.vuejs.org/)** for client-side routing
 - An in-house **WebSocket client** (`src/socket/`) for real-time updates
-- **[Vue i18n](https://vue-i18n.intlify.dev/)** for translations (Swedish/English)
+- **[Vue i18n](https://vue-i18n.intlify.dev/)** for translations (Swedish/English/Danish)
 
 ### Module system
 
@@ -37,7 +37,7 @@ Key modules: `auth`, `organisations`, `meetings`, `polls`, `proposals`, `agendas
 
 ## Prerequisites
 
-- **Node.js 22 or 24** (see `.nvmrc` or CI matrix)
+- **Node.js 22 or 24** (the versions CI runs on)
 - A running **VoteIT backend** — see [VoteIT/voteit](https://github.com/VoteIT/voteit/) for backend setup
 
 ## Project development setup

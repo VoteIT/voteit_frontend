@@ -39,7 +39,7 @@ Both are run automatically in CI on every push and PR.
 
 ## Naming conventions
 
-- **Files/components**: PascalCase for Vue components (`MeetingView.vue`), camelCase for composables and utilities (`useLoader.ts`, `restApi.ts`).
+- **Files/components**: PascalCase for Vue components (`MeetingView.vue`), camelCase for composables and utilities (`useErrorHandler.ts`, `restApi.ts`).
 - **Types/interfaces**: No `I`-prefix — use plain names (`User`, `Meeting`). Avoid Hungarian notation.
 - **Composables**: Prefix with `use` and return only what callers need.
 
@@ -82,6 +82,6 @@ Write tests for new composables and utilities. Component tests use [Vue Test Uti
 ## Known architectural patterns
 
 - **Pinia stores** (`useXxxStore`) manage server-synced state per domain.
-- **Composables** (`useXxx`) encapsulate reusable reactive logic. Prefer reusing `useLoader`, `useErrorHandler`, `usePermission`, and `useAlert` rather than reimplementing them.
-- **ContentType registry** — the `ContentType` class in `src/contentTypes/` is the base for all server-pushed content. Modules register handlers via `.on('added', ...)` / `.on('removed', ...)`.
+- **Composables** (`useXxx`) encapsulate reusable reactive logic. Prefer reusing `useErrorHandler`, `usePermission`, `useContextRoles` and `useChannel` rather than reimplementing them. For alerts and yes/no questions, use `dialogAlert` and `dialogQuery` from `src/utils/`.
+- **ContentType registry** — the `ContentType` class in `src/contentTypes/` is the base for all server-pushed content. Modules register handlers with `.onChanged(...)` (created or updated) and `.onDeleted(...)`, or `.updateMap(map)` to keep a store's map in sync. Use `.on('<action>', ...)` for other actions. Register handlers before the socket connects: at import time, or in a store passed to `createAtBoot()`. Messages that arrive before that are dropped.
 - **Real-time updates** come in over the WebSocket client in `src/socket/`. Subscriptions are channel objects created with `defineChannel()` and consumed via `useChannel()` — pass the exported channel, not its name. Falling back to REST is handled by the individual store or composable.

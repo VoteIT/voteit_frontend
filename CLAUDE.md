@@ -4,7 +4,7 @@ Codebase guide for AI-assisted development. See also [CONTRIBUTING.md](CONTRIBUT
 
 ## Stack
 
-- **Vue 3** (`<script setup lang="ts">`) + **Vuetify 3** + **Pinia** + **Vue Router 4**
+- **Vue 3** (`<script setup lang="ts">`) + **Vuetify 3** + **Pinia** + **Vue Router 5**
 - **TypeScript** (strict mode, path alias `@/` → `src/`)
 - **Vite** for builds, **Vitest** for tests (happy-dom environment)
 - **`src/socket/`** — in-house WebSocket client for real-time updates
