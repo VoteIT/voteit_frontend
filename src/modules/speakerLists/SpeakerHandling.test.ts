@@ -299,6 +299,19 @@ describe('permission', () => {
       wrapper.findAllComponents(VBtn).some((b) => b.props('icon') === LIST_MENU)
     ).toBe(false)
   })
+
+  test('others can neither activate nor close lists', async () => {
+    auth.user = { pk: PARTICIPANT }
+    setSystem({ active_list: OTHER_LIST })
+    setList()
+    setList({ pk: OTHER_LIST, is_open: false })
+    const { button, titles } = await mountView()
+    expect(titles()).toHaveLength(2)
+    const shown = ['Activate', 'Deactivate', 'Open list', 'Close list'].filter(
+      button
+    )
+    expect(shown).toEqual([])
+  })
 })
 
 describe('lists', () => {

@@ -309,7 +309,7 @@ const otherRoomsWithLists = computed(() => {
                 {{ $t('speaker.speakerCount', list.queue.length) }}
               </p>
             </div>
-            <template v-if="canChangeSpeakerList">
+            <template v-if="canChangeSpeakerList(list)">
               <v-divider />
               <div class="px-3 py-1">
                 <v-btn
