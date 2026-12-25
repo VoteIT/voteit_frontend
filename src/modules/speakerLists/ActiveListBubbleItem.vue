@@ -117,7 +117,7 @@ const agendaItem = computed(
         <strong><User :pk="list.current" /></strong>
       </p>
       <SpeakerQueue :list="list" />
-      <EnterLeaveButton :list="list" />
+      <EnterLeaveButton :list="list" :meeting-id="meetingId" />
     </template>
     <v-progress-linear v-else indeterminate color="secondary" />
   </div>

@@ -88,7 +88,11 @@ const groups = computed<SpeakerGroup[]>(() => {
         </p>
       </div>
       <v-fade-transition>
-        <EnterLeaveButton v-if="!passive" :list="list" />
+        <EnterLeaveButton
+          v-if="!passive"
+          :list="list"
+          :meeting-id="meetingId"
+        />
       </v-fade-transition>
     </div>
     <p v-if="!currentSpeaker && !queue?.length" class="text-secondary">

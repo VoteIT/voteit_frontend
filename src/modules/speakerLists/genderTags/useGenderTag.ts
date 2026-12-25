@@ -1,10 +1,10 @@
-import { computed, MaybeRef, unref } from 'vue'
+import { computed, MaybeRef, MaybeRefOrGetter, unref } from 'vue'
 
 import useParticipantTags from '@/modules/meetings/participantTags/useParticipantTags'
 import { GenderTag } from './types'
 
 export default function useGenderTag(
-  meeting: MaybeRef<number>,
+  meeting: MaybeRefOrGetter<number>,
   user: MaybeRef<number | undefined>
 ) {
   const { getUserTags } = useParticipantTags(meeting)

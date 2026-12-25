@@ -5,7 +5,6 @@ import { useI18n } from 'vue-i18n'
 import useErrorHandler from '@/composables/useErrorHandler'
 import DefaultDialog from '@/components/DefaultDialog.vue'
 import useAuthStore from '../auth/useAuthStore'
-import useMeetingId from '../meetings/useMeetingId'
 import useParticipantTags from '../meetings/participantTags/useParticipantTags'
 
 import useGenderTag from './genderTags/useGenderTag'
@@ -16,19 +15,19 @@ import { type SpeakerList, SpeakerSystemMethod } from './types'
 
 const props = defineProps<{
   list: SpeakerList
+  meetingId: number
 }>()
 
 const { t } = useI18n()
 const authStore = useAuthStore()
-const meetingId = useMeetingId()
 const { handled } = useErrorHandler({ target: 'dialog' })
 const { canEnterList, canLeaveList, speakerSystem, enterList, leaveList } =
   useSpeakerList(() => props.list.pk)
 const genderTag = useGenderTag(
-  meetingId,
+  () => props.meetingId,
   computed(() => authStore.user?.pk)
 )
-const { setTags } = useParticipantTags(meetingId)
+const { setTags } = useParticipantTags(() => props.meetingId)
 
 const genderWanted = computed(
   () =>

@@ -52,7 +52,7 @@ const fullscreenPath = computed(
         <strong><User :pk="list.current" /></strong>
       </p>
       <SpeakerQueue :list="list" />
-      <EnterLeaveButton :list="list" />
+      <EnterLeaveButton :list="list" :meeting-id="room.meeting" />
     </div>
     <template v-if="canChange || isActive">
       <v-divider />

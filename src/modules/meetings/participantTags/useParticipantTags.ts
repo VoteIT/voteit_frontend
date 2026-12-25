@@ -1,5 +1,5 @@
 import { ifilter, map } from 'itertools'
-import { computed, MaybeRef, shallowReactive, unref } from 'vue'
+import { computed, MaybeRefOrGetter, shallowReactive, toValue } from 'vue'
 
 import { participantTagsType } from './contentTypes'
 import type { AllTagsPayload, TagChangedPayload } from './types'
@@ -38,8 +38,8 @@ participantTagsType.on<TagChangedPayload>(
   }
 )
 
-export default function useParticipantTags(meeting: MaybeRef<number>) {
-  const users = computed(() => getMeetingStore(unref(meeting)))
+export default function useParticipantTags(meeting: MaybeRefOrGetter<number>) {
+  const users = computed(() => getMeetingStore(toValue(meeting)))
 
   /**
    * Get user ids that has a specific tag in this meeting.
@@ -65,11 +65,11 @@ export default function useParticipantTags(meeting: MaybeRef<number>) {
   }
 
   function removeNamespace(ns: string[]) {
-    return participantTagsType.api.action('remove-ns', unref(meeting), { ns })
+    return participantTagsType.api.action('remove-ns', toValue(meeting), { ns })
   }
 
   function setTags(namespace: string, tags: string | string[]) {
-    return participantTagsType.api.action('set', unref(meeting), {
+    return participantTagsType.api.action('set', toValue(meeting), {
       tags: { [namespace]: tags }
     })
   }
