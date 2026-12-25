@@ -1357,6 +1357,7 @@
     "handleRoles": "Håndter roller",
     "handleRolesHelp": "I dette lokale kan brugere med rollen {roles} tale. Her kan du tilføje flere talere. Du kan også tilføje en listemoderator, hvis du vil have, at talerlisterne skal styres af en person, der ikke er moderator for hele mødet. | I dette lokale kan brugere med en af rollerne {roles} tale. Her kan du tilføje flere talere. Du kan også tilføje en listemoderator, hvis du vil have, at talerlisterne skal styres af en person, der ikke er moderator for hele mødet.",
     "history": "Talerhistorik",
+    "historyFetchFailed": "Kunne ikke hente talerhistorikken",
     "leaveList": "Forlad listen",
     "list": "Talerliste",
     "listActive": "Aktiv talerliste",

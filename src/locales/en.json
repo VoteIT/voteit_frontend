@@ -1357,6 +1357,7 @@
     "handleRoles": "Handle roles",
     "handleRolesHelp": "In this room, users with the role {roles} can speak. You can add additional speakers here. You can also add a list moderator, if you want the speaker lists to be managed by someone who's not moderator for the meeting as a whole. | In this room, users with any of the roles {roles} can speak. You can add additional speakers here. You can also add a list moderator, if you want the speaker lists to be managed by someone who's not moderator for the meeting as a whole.",
     "history": "Speaker history",
+    "historyFetchFailed": "Couldn't fetch the speaker history",
     "leaveList": "Leave list",
     "list": "Speaker list",
     "listActive": "Active speaker list",

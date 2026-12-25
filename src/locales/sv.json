@@ -1358,6 +1358,7 @@
     "handleRoles": "Hantera roller",
     "handleRolesHelp": "I det här rummet kan användare med rollen {roles} tala. Här kan du lägga till ytterligare talare. Du kan också lägga till listmoderator, om du vill att talarlistorna ska skötas av en person som inte är moderator i mötet. | I det här rummet kan användare med någon av rollerna {roles} tala. Här kan du lägga till ytterligare talare. Du kan också lägga till listmoderator, om du vill att talarlistorna ska skötas av en person som inte är moderator i mötet.",
     "history": "Talarhistorik",
+    "historyFetchFailed": "Kunde inte hämta talarhistoriken",
     "leaveList": "Lämna listan",
     "list": "Talarlista",
     "listActive": "Aktiv talarlista",

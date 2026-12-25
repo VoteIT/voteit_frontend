@@ -4,6 +4,7 @@ import {
   MaybeRefOrGetter,
   Ref,
   shallowReactive,
+  shallowRef,
   toValue,
   watch
 } from 'vue'
@@ -23,25 +24,30 @@ export default function useSpeakerHistory(
       : String(meetingId)
   })
   const history = computed(() => speakerHistory.get(key.value))
+  /** The last fetch failed. There may still be history from an earlier one. */
+  const failed = shallowRef(false)
 
   watch(
     key,
-    async (key) => {
+    async (fetchKey) => {
+      failed.value = false
       try {
         const data = await speakerHistoryType.api.list({
           meeting: toValue(meeting),
           speaker_system: speakerSystem.value
         })
-        speakerHistory.set(key, orderBy(data, 'seconds_spoken', 'desc'))
+        speakerHistory.set(fetchKey, orderBy(data, 'seconds_spoken', 'desc'))
       } catch (e) {
-        // Loaded on watch; nothing to interrupt the user with
+        // Loaded on watch, so left to the view to show
         console.warn(e)
+        if (fetchKey === key.value) failed.value = true
       }
     },
     { immediate: true }
   )
 
   return {
+    failed,
     history
   }
 }

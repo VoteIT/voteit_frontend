@@ -30,7 +30,10 @@ const speakerSystem = computed(() => {
   if (allSpeakerSystems.value.length === 1) return allSpeakerSystems.value[0].pk
   return Number(currentTab.value) || undefined
 })
-const { history } = useSpeakerHistory(() => props.meetingId, speakerSystem)
+const { failed, history } = useSpeakerHistory(
+  () => props.meetingId,
+  speakerSystem
+)
 const { annotateSpeaker } = useSpeakerAnnotations(() => props.meetingId, t)
 
 function secondsToTimeDisplay(seconds: number) {
@@ -150,6 +153,12 @@ const annotatedHistory = computed(
         </tr>
       </tbody>
     </v-table>
+    <v-alert
+      v-else-if="failed"
+      class="mt-4"
+      :text="$t('speaker.historyFetchFailed')"
+      type="error"
+    />
     <div v-else class="text-center">
       <v-progress-circular indeterminate />
     </div>

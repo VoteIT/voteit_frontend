@@ -2,7 +2,13 @@ import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { computed, shallowRef } from 'vue'
-import { VBtn, VListItem, VProgressCircular, VTab } from 'vuetify/components'
+import {
+  VAlert,
+  VBtn,
+  VListItem,
+  VProgressCircular,
+  VTab
+} from 'vuetify/components'
 
 // First: it forms an import cycle with ContentType, which is left half evaluated if entered there
 import '@/composables/useContextRoles'
@@ -98,6 +104,12 @@ function entry(
   return { user, times_spoken, seconds_spoken }
 }
 
+/** Let the next request fail, which also logs a warning */
+function failOnce() {
+  vi.spyOn(console, 'warn').mockImplementationOnce(() => {})
+  request.mockRejectedValueOnce(new Error('No response from server'))
+}
+
 /** Params of the requests sent for history */
 const requests = () =>
   request.mock.calls.map(([{ method, params, url }]) => {
@@ -134,6 +146,11 @@ async function mountHistory() {
       return wrapper
         .findAllComponents(VListItem)
         .map((i) => [i.props('title'), new URL(i.props('href')!).pathname])
+    },
+    /** Error message shown, if any */
+    error: () => {
+      const alert = wrapper.findComponent(VAlert)
+      return alert.exists() ? alert.props('text') : undefined
     },
     headers: () => wrapper.findAll('th').map((th) => th.text()),
     isLoading: () => wrapper.findComponent(VProgressCircular).exists(),
@@ -203,6 +220,23 @@ describe('table', () => {
     await flushPromises()
     expect(isLoading()).toBe(false)
     expect(rows()).toHaveLength(1)
+  })
+
+  test('stops loading if it could not be fetched', async () => {
+    failOnce()
+    const { error, isLoading } = await mountHistory()
+    expect(isLoading()).toBe(false)
+    expect(error()).toBe("Couldn't fetch the speaker history")
+  })
+
+  test('keeps what was fetched before, if fetching again fails', async () => {
+    request.mockResolvedValueOnce([entry(11, 1, 10)])
+    const { wrapper } = await mountHistory()
+    wrapper.unmount()
+    failOnce()
+    const { error, rows } = await mountHistory()
+    expect(rows()).toEqual([['User 11', '1', '0:10']])
+    expect(error()).toBeUndefined()
   })
 
   test('shows what was fetched before, while fetching again', async () => {
@@ -282,6 +316,37 @@ describe('tabs', () => {
       undefined
     ])
   })
+})
+
+test('a tab that failed can be opened again', async () => {
+  setSystem(SYSTEM, MAIN_HALL)
+  setSystem(OTHER_SYSTEM, ANNEX)
+  request.mockResolvedValue([entry(11, 1, 10)])
+  const { error, rows, selectTab } = await mountHistory()
+  failOnce()
+  await selectTab('Annex')
+  expect(error()).toBeDefined()
+  await selectTab('All')
+  expect(error()).toBeUndefined()
+  await selectTab('Annex')
+  expect(error()).toBeUndefined()
+  expect(rows()).toHaveLength(1)
+})
+
+test('a failure in a tab that was left does not show in the next', async () => {
+  setSystem(SYSTEM, MAIN_HALL)
+  setSystem(OTHER_SYSTEM, ANNEX)
+  const { error, isLoading, selectTab } = await mountHistory()
+  const left = Promise.withResolvers<HistoryEntry[]>()
+  request.mockReturnValueOnce(left.promise)
+  await selectTab('Annex')
+  request.mockReturnValueOnce(new Promise(() => {}))
+  await selectTab('Main hall')
+  vi.spyOn(console, 'warn').mockImplementationOnce(() => {})
+  left.reject(new Error('No response from server'))
+  await flushPromises()
+  expect(error()).toBeUndefined()
+  expect(isLoading()).toBe(true)
 })
 
 describe('download', () => {
