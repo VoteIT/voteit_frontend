@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import BubbleHeader from './BubbleHeader.vue'
-import useMeetingId from './useMeetingId'
 import { setFakeRoles } from './rules'
 
+defineProps<{
+  meetingId: number
+}>()
 // Open state, passed by Bubbles
 defineModel<boolean>()
-
-const meetingId = useMeetingId()
 </script>
 
 <template>

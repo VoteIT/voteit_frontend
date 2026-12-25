@@ -79,6 +79,7 @@ watch(
       >
         <component
           :is="component"
+          :meetingId="meetingId"
           :modelValue="id === openBubble"
           @update:modelValue="setOpen(id, $event)"
         />

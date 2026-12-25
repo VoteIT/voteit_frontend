@@ -9,7 +9,7 @@ import type { MeetingPlugin } from './PluginHandler'
 import type { Meeting, MeetingGroupColumn } from './types'
 
 interface MeetingBubblePlugin extends MeetingPlugin {
-  component: Component
+  component: Component<{ meetingId: number }>
   icon: string
   order: number
   requireAttention: boolean | ((meeting?: Meeting) => boolean)

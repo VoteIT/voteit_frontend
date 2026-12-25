@@ -5,16 +5,17 @@ import { computed } from 'vue'
 import { naturalCompare } from '@/utils'
 
 import BubbleHeader from '../meetings/BubbleHeader.vue'
-import useMeetingId from '../meetings/useMeetingId'
 import useRoomStore from '../rooms/useRoomStore'
 
 import ActiveListBubbleItem from './ActiveListBubbleItem.vue'
 import { hasActiveList } from './rules'
 import useSpeakerStore from './useSpeakerStore'
 
+const props = defineProps<{
+  meetingId: number
+}>()
 const open = defineModel<boolean>({ default: false })
 
-const meetingId = useMeetingId()
 const { getSpeakerSystems } = useSpeakerStore()
 const { getRoom } = useRoomStore()
 
@@ -28,7 +29,7 @@ const chosenRooms = useStorage<Record<number, number>>(
 
 const activeSystems = computed(() => {
   const compare = naturalCompare()
-  return getSpeakerSystems(meetingId.value, hasActiveList)
+  return getSpeakerSystems(props.meetingId, hasActiveList)
     .map((system) => ({
       system,
       roomTitle: getRoom(system.room)?.title ?? ''
@@ -38,12 +39,12 @@ const activeSystems = computed(() => {
 
 const selected = computed(() => {
   if (activeSystems.value.length === 1) return activeSystems.value[0]
-  const room = chosenRooms.value[meetingId.value]
+  const room = chosenRooms.value[props.meetingId]
   return activeSystems.value.find(({ system }) => system.room === room)
 })
 
 function choose(room: number) {
-  chosenRooms.value = { ...chosenRooms.value, [meetingId.value]: room }
+  chosenRooms.value = { ...chosenRooms.value, [props.meetingId]: room }
 }
 </script>
 

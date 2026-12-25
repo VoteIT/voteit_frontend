@@ -5,18 +5,19 @@ import { useI18n } from 'vue-i18n'
 import { autoEllipsis, orderBy } from '@/utils'
 
 import BubbleHeader from '../meetings/BubbleHeader.vue'
-import useMeetingId from '../meetings/useMeetingId'
 import useRooms from '../rooms/useRooms'
 
 import { IMeetingRoom } from './types'
 
+const props = defineProps<{
+  meetingId: number
+}>()
 // Open state, passed by Bubbles
 defineModel<boolean>()
 
 const { t } = useI18n()
 
-const meetingId = useMeetingId()
-const { meetingRooms } = useRooms(meetingId)
+const { meetingRooms } = useRooms(() => props.meetingId)
 
 function getSubtitle({ body, send_proposals, send_sls }: IMeetingRoom): string {
   switch (`${send_proposals}${send_sls}` as const) {
