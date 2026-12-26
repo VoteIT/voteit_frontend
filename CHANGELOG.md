@@ -4,7 +4,7 @@ Document notable changes here.
 
 Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, API changes accours on minor version bumps, but never on patch version bumps.
 
-## Unreleased
+## 1.10.3 (2026-12-26)
 
 - Sorting: Lists of rooms sort numbers by value ("Room 2" before "Room 10") and follow the language's alphabet
 - Poll results: In results with approve, deny and abstain, the winning choice is filled and the others are tinted. The choices no longer look clickable, and wrap on narrow screens
