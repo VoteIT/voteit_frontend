@@ -8,11 +8,11 @@ export enum OrganisationRole {
 
 interface OrganisationComponent<Settings = null> {
   readonly component_name: string
+  readonly enabled: boolean
   readonly is_valid: boolean
   readonly organisation: number
   readonly pk: number
   readonly settings: Settings
-  readonly state: 'on' | 'off'
 }
 
 /**

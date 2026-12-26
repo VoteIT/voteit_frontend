@@ -1,4 +1,3 @@
-import { first } from 'itertools'
 import { defineStore } from 'pinia'
 import { computed, shallowRef } from 'vue'
 
@@ -114,9 +113,8 @@ export default defineStore('organisation', () => {
 
   // Assumes singleton components
   function getOrganisationComponent(name: string) {
-    return first(
-      organisation.value?.components ?? [],
-      (c) => c.component_name === name && c.is_valid && c.state === 'on'
+    return organisation.value?.components.find(
+      (c) => c.component_name === name && c.is_valid && c.enabled
     )
   }
 

@@ -187,3 +187,29 @@ test('starting a login comes back to this page by default', async () => {
   })
   vi.stubGlobal('location', realLocation)
 })
+
+/** An organisation component, as the backend serializes it */
+const REPEATED_IRV = {
+  pk: 1,
+  component_name: 'repeated_irv',
+  enabled: true,
+  is_valid: true,
+  organisation: 1,
+  settings: null
+}
+
+test.each([
+  ['enabled', {}, true],
+  ['disabled', { enabled: false }, false],
+  ['invalid', { is_valid: false }, false],
+  ['another', { component_name: 'flash_message' }, false]
+])('getting a component by name: %s', async (_, override, found) => {
+  const component = { ...REPEATED_IRV, ...override }
+  get.mockResolvedValue({ ...ORGANISATION, components: [component] })
+  const store = useOrgStore()
+  await store.fetchOrganisation()
+
+  expect(store.getOrganisationComponent('repeated_irv')).toEqual(
+    found ? component : undefined
+  )
+})

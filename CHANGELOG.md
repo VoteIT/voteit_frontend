@@ -8,6 +8,7 @@ Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, A
 
 - Sorting: Lists of rooms sort numbers by value ("Room 2" before "Room 10") and follow the language's alphabet
 - Poll results: In results with approve, deny and abstain, the winning choice is filled and the others are tinted. The choices no longer look clickable, and wrap on narrow screens
+- Bugfix: Repeated IRV can be selected as poll method again, in organisations where it's enabled. Fixes [#462](https://github.com/VoteIT/voteit_frontend/issues/462)
 - Bugfix: Speaker history shows an error message if it can't be fetched, instead of loading forever
 - Bugfix: Speaker lists can no longer be added, changed or activated when the meeting is closed
 - Bugfix: Adding speakers by name is hidden when the speaker system is inactive or the meeting is closed
