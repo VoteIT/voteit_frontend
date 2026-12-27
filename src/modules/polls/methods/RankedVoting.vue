@@ -2,6 +2,7 @@
 import { computed, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import ButtonWithDropdown from '@/components/ButtonWithDropdown.vue'
 import useProposalStore from '@/modules/proposals/useProposalStore'
 import type { Proposal } from '@/modules/proposals/types'
 import VoteProposal from '@/modules/proposals/VoteProposal.vue'
@@ -24,11 +25,6 @@ const { getProposals } = useProposalStore()
 const pollMethod = computed(() => pollPlugins.getPlugin(props.poll.method_name))
 
 const ranking = shallowRef<number[]>([...(model.value?.ranking ?? [])])
-
-function setOrder(order?: number[]) {
-  if (order) ranking.value = order
-  model.value = { ranking: ranking.value }
-}
 
 const selectionRange = computed(
   () =>
@@ -53,15 +49,21 @@ const isValid = computed(
   () => !missingProposals.value && !surplusProposals.value
 )
 
-function toggleSelected(proposal: Proposal) {
+function setRanking(pks: number[]) {
   if (props.disabled) return
-  if (ranking.value.includes(proposal.pk)) {
-    ranking.value = ranking.value.filter((p) => p !== proposal.pk)
-  } else {
-    ranking.value = [...ranking.value, proposal.pk]
-  }
-  if (isValid.value) setOrder()
-  else model.value = undefined
+  ranking.value = pks
+  model.value = isValid.value ? { ranking: pks } : undefined
+}
+
+function clearSelected(proposal: Proposal) {
+  setRanking(ranking.value.filter((pk) => pk !== proposal.pk))
+}
+
+/** Insert at, or move to, a position (from 1), by default last. The others keep their order. */
+function selectAs(proposal: Proposal, position = ranking.value.length + 1) {
+  const pks = ranking.value.filter((pk) => pk !== proposal.pk)
+  pks.splice(position - 1, 0, proposal.pk)
+  setRanking(pks)
 }
 
 const rankedProposals = computed(() => getProposals(ranking.value))
@@ -102,48 +104,31 @@ const validHelpText = computed(() => {
   <div v-else id="scottish-stv-voting">
     <VoteProposal v-for="p in proposals" :key="p.pk" :proposal="p" class="mb-4">
       <template #vote>
-        <div
-          class="voting-controls d-flex align-center"
-          v-if="ranking.includes(p.pk)"
-        >
-          <div class="side text-left">
-            <span class="number">
-              {{ ranking.indexOf(p.pk) + 1 }}
-            </span>
-          </div>
-          <div class="flex-grow-1 text-center">
-            <v-btn
-              :disabled="disabled"
-              size="small"
-              :text="`${$t('poll.rankingSelectedAs')} ${
-                ranking.indexOf(p.pk) + 1 || ranking.length + 1
-              }`"
-              variant="text"
-              @click="toggleSelected(p)"
-            />
-          </div>
-          <div class="side text-right">
-            <v-btn
-              color="primary"
-              :disabled="disabled"
-              outlined
-              size="small"
-              :text="$t('clear')"
-              @click="toggleSelected(p)"
-            />
-          </div>
-        </div>
-        <div class="voting-controls" v-else>
-          <div class="text-center flex-grow-1">
-            <v-btn
-              color="primary"
-              :disabled="disabled"
-              :text="`${$t('poll.rankingSelectAs')} ${
-                ranking.indexOf(p.pk) + 1 || ranking.length + 1
-              }`"
-              @click="toggleSelected(p)"
-            />
-          </div>
+        <div class="text-center">
+          <ButtonWithDropdown
+            :color="ranking.includes(p.pk) ? 'success' : 'primary'"
+            :disabled="disabled"
+            :menu-label="$t('poll.rankingSelectPosition')"
+            :text="
+              ranking.includes(p.pk)
+                ? `${$t('poll.rankingSelectedAs')} ${ranking.indexOf(p.pk) + 1}`
+                : `${$t('poll.rankingSelectAs')} ${ranking.length + 1}`
+            "
+            variant="flat"
+            @click="ranking.includes(p.pk) ? clearSelected(p) : selectAs(p)"
+          >
+            <template v-if="ranking.some((pk) => pk !== p.pk)" #default>
+              <v-list>
+                <template v-for="(pk, index) in ranking" :key="pk">
+                  <v-list-item
+                    v-if="pk !== p.pk"
+                    :title="`${$t('poll.rankingSelectAs')} ${index + 1}`"
+                    @click="selectAs(p, index + 1)"
+                  />
+                </template>
+              </v-list>
+            </template>
+          </ButtonWithDropdown>
         </div>
       </template>
     </VoteProposal>
@@ -168,10 +153,6 @@ const validHelpText = computed(() => {
     position: relative
     &[data-draggable]
       cursor: grab
-
-  .voting-controls
-    .side
-      flex-basis: 25%
 
   .number
     display: inline-block

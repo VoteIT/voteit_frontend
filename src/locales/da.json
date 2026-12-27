@@ -902,6 +902,7 @@
     "pollDescription": "{method} med ét forslag | {method} med {count} forslag",
     "rankingSelectAs": "Vælg som",
     "rankingSelectedAs": "Valgt som",
+    "rankingSelectPosition": "Vælg en anden position",
     "showAll": "Vis alle",
     "showBallot": "Vis stemmeseddel",
     "showVote": "Vis din stemme",
