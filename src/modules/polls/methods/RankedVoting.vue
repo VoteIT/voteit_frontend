@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useDisplay } from 'vuetify'
 
 import ButtonWithDropdown from '@/components/ButtonWithDropdown.vue'
+import { arrayEquals, orderBy } from '@/utils'
 import useProposalStore from '@/modules/proposals/useProposalStore'
 import type { Proposal } from '@/modules/proposals/types'
 import VoteProposal from '@/modules/proposals/VoteProposal.vue'
@@ -20,6 +22,7 @@ const props = defineProps<{
 const model = defineModel<RankedVote>()
 
 const { t } = useI18n()
+const { mdAndUp } = useDisplay()
 const { getProposals } = useProposalStore()
 
 const pollMethod = computed(() => pollPlugins.getPlugin(props.poll.method_name))
@@ -66,6 +69,27 @@ function selectAs(proposal: Proposal, position = ranking.value.length + 1) {
   setRanking(pks)
 }
 
+/** Proposals in the order of the pks, followed by any others in the order they came */
+function sortByPks(proposals: Proposal[], pks: number[]) {
+  const positions = new Map(pks.map((pk, index) => [pk, index]))
+  return orderBy(proposals, ({ pk }) => positions.get(pk))
+}
+
+const ballotOrder = shallowRef<number[]>([])
+const ballotProposals = computed(() =>
+  sortByPks(props.proposals, ballotOrder.value)
+)
+const reorderedProposals = computed(() =>
+  sortByPks(ballotProposals.value, ranking.value)
+)
+const canReorder = computed(
+  () => !arrayEquals(ballotProposals.value, reorderedProposals.value)
+)
+
+function reorderBallot() {
+  ballotOrder.value = reorderedProposals.value.map(({ pk }) => pk)
+}
+
 const rankedProposals = computed(() => getProposals(ranking.value))
 
 const validHelpText = computed(() => {
@@ -102,36 +126,66 @@ const validHelpText = computed(() => {
     </VoteProposal>
   </div>
   <div v-else id="scottish-stv-voting">
-    <VoteProposal v-for="p in proposals" :key="p.pk" :proposal="p" class="mb-4">
-      <template #vote>
-        <div class="text-center">
-          <ButtonWithDropdown
-            :color="ranking.includes(p.pk) ? 'success' : 'primary'"
-            :disabled="disabled"
-            :menu-label="$t('poll.rankingSelectPosition')"
-            :text="
-              ranking.includes(p.pk)
-                ? `${$t('poll.rankingSelectedAs')} ${ranking.indexOf(p.pk) + 1}`
-                : `${$t('poll.rankingSelectAs')} ${ranking.length + 1}`
-            "
-            variant="flat"
-            @click="ranking.includes(p.pk) ? clearSelected(p) : selectAs(p)"
-          >
-            <template v-if="ranking.some((pk) => pk !== p.pk)" #default>
-              <v-list>
-                <template v-for="(pk, index) in ranking" :key="pk">
-                  <v-list-item
-                    v-if="pk !== p.pk"
-                    :title="`${$t('poll.rankingSelectAs')} ${index + 1}`"
-                    @click="selectAs(p, index + 1)"
-                  />
-                </template>
-              </v-list>
-            </template>
-          </ButtonWithDropdown>
-        </div>
-      </template>
-    </VoteProposal>
+    <TransitionGroup name="ballot" tag="div">
+      <VoteProposal
+        v-for="p in ballotProposals"
+        :key="p.pk"
+        :proposal="p"
+        class="mb-4"
+      >
+        <template #vote>
+          <div class="text-center">
+            <ButtonWithDropdown
+              :color="ranking.includes(p.pk) ? 'success' : 'primary'"
+              :disabled="disabled"
+              :menu-label="$t('poll.rankingSelectPosition')"
+              :text="
+                ranking.includes(p.pk)
+                  ? `${$t('poll.rankingSelectedAs')} ${ranking.indexOf(p.pk) + 1}`
+                  : `${$t('poll.rankingSelectAs')} ${ranking.length + 1}`
+              "
+              variant="flat"
+              @click="ranking.includes(p.pk) ? clearSelected(p) : selectAs(p)"
+            >
+              <template v-if="ranking.some((pk) => pk !== p.pk)" #default>
+                <v-list>
+                  <template v-for="(pk, index) in ranking" :key="pk">
+                    <v-list-item
+                      v-if="pk !== p.pk"
+                      :title="`${$t('poll.rankingSelectAs')} ${index + 1}`"
+                      @click="selectAs(p, index + 1)"
+                    />
+                  </template>
+                </v-list>
+              </template>
+            </ButtonWithDropdown>
+          </div>
+        </template>
+      </VoteProposal>
+    </TransitionGroup>
+    <v-expand-transition>
+      <div v-if="!disabled && canReorder">
+        <v-alert
+          class="mb-4"
+          :text="$t('poll.rankingReorderHelpText')"
+          type="info"
+        >
+          <template #append>
+            <v-btn
+              :aria-label="$t('poll.rankingReorder')"
+              prepend-icon="mdi-sort"
+              size="small"
+              :text="
+                mdAndUp
+                  ? $t('poll.rankingReorder')
+                  : $t('poll.rankingReorderShort')
+              "
+              @click="reorderBallot"
+            />
+          </template>
+        </v-alert>
+      </div>
+    </v-expand-transition>
     <v-alert v-if="!disabled && validHelpText" v-bind="validHelpText" />
   </div>
 </template>
@@ -153,6 +207,11 @@ const validHelpText = computed(() => {
     position: relative
     &[data-draggable]
       cursor: grab
+
+  .ballot-move
+    transition: transform .4s ease
+    @media (prefers-reduced-motion: reduce)
+      transition: none
 
   .number
     display: inline-block

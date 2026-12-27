@@ -307,6 +307,32 @@ describe.each([
     expect(proposal(1).findAll('button')).toHaveLength(2)
   })
 
+  test('offers sorting the ballot by ranking, when the order differs', async () => {
+    const { click, updates, wrapper } = mountVoting(method, { settings })
+    const order = () =>
+      wrapper.findAll('.proposal').map((p) => Number(p.attributes('data-pk')))
+    const sortButton = () =>
+      wrapper.findAll('button').find((b) => b.text() === 'Sort by ranking')
+
+    expect(sortButton()).toBeUndefined()
+    await click(1)
+    expect(sortButton()).toBeUndefined()
+    await click(3)
+    expect(order()).toEqual([1, 2, 3])
+
+    await sortButton()!.trigger('click')
+    expect(order()).toEqual([1, 3, 2])
+    expect(sortButton()).toBeUndefined()
+    expect(updates()).toHaveLength(2) // Sorting doesn't change the vote
+
+    await click(1) // Clears, leaving 3 as first
+    expect(order()).toEqual([1, 3, 2])
+    await sortButton()!.trigger('click')
+    expect(order()).toEqual([3, 1, 2])
+    await click(3)
+    expect(sortButton()).toBeUndefined()
+  })
+
   test('shows an earlier vote in ranked order when disabled', () => {
     const { wrapper } = mountVoting(method, {
       disabled: true,
