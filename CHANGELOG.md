@@ -8,6 +8,7 @@ Version format is `major`.`minor`.`patch`. Until major version 1 is realeased, A
 
 - Ranked polls: A proposal can be selected as any position already taken, from a dropdown on the button. The proposals after it move down. Proposals already selected can switch position the same way
 - Ranked polls: The proposals in the ballot can be sorted by your ranking, when they're shown in another order
+- Ranked polls and approval polls: The text shown when a vote is valid makes it clear that it's not cast until you click Vote
 - Bugfix: Ranked polls: The position of each proposal is shown in a vote that can't be changed, without an empty box below the proposal
 
 ## 1.10.3 (2026-12-26)

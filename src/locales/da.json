@@ -977,7 +977,7 @@
       "maxHelpText": "Fravælg ét forslag for at afgive en gyldig stemme | Fravælg {count} forslag for at afgive en gyldig stemme",
       "minHelpText": "Vælg ét forslag mere for at afgive en gyldig stemme | Vælg {count} forslag mere for at afgive en gyldig stemme",
       "rangeLimit": "Krævet antal valg",
-      "validVoteHelpText": "Din stemme er gyldig."
+      "validVoteHelpText": "Din stemme er gyldig. Du kan klikke på Stem for at afgive den."
     },
     "IRV": {
       "limitAll": "Ranger alle forslag",

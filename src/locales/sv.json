@@ -977,7 +977,7 @@
       "maxHelpText": "Välj bort ett förslag för en giltig röst | Välj bort {count} förslag för en giltig röst",
       "minHelpText": "Välj ytterligare ett förslag för en giltig röst | Välj ytterligare {count} förslag för en giltig röst",
       "rangeLimit": "Krävt antal val",
-      "validVoteHelpText": "Din röst är giltig."
+      "validVoteHelpText": "Din röst är giltig. Du kan klicka på Rösta för att lägga den."
     },
     "IRV": {
       "limitAll": "Rangordna alla förslag",

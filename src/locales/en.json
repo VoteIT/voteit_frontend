@@ -977,7 +977,7 @@
       "maxHelpText": "Select one less proposal for a valid vote | Select {count} fewer proposals for a valid vote",
       "minHelpText": "Select one more proposal for a valid vote | Select {count} more proposals for a valid vote",
       "rangeLimit": "Required number of selections",
-      "validVoteHelpText": "Your vote is valid."
+      "validVoteHelpText": "Your vote is valid. You can click Vote to cast it."
     },
     "IRV": {
       "limitAll": "Rank all proposals",
