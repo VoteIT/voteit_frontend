@@ -14,7 +14,10 @@ defineProps<{
 
 <template>
   <ProposalCard :p="proposal" read-only>
-    <template #vote>
+    <template #top>
+      <slot name="top"></slot>
+    </template>
+    <template v-if="$slots.vote" #vote>
       <slot name="vote"></slot>
     </template>
     <template #actions>

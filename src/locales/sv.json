@@ -900,8 +900,12 @@
     "pollCount": "Inga omröstningar | En omröstning | {count} omröstningar",
     "poll": "Omröstning | Omröstningar",
     "pollDescription": "{method} med ett förslag | {method} med {count} förslag",
+    "rankingReorder": "Sortera efter rangordning",
+    "rankingReorderHelpText": "Förslagen visas inte i den ordning du har rangordnat dem.",
+    "rankingReorderShort": "Sortera",
     "rankingSelectAs": "Välj som",
     "rankingSelectedAs": "Vald som",
+    "rankingSelectPosition": "Välj en annan position",
     "showAll": "Visa alla",
     "showBallot": "Visa valsedel",
     "showVote": "Visa din röst",
@@ -973,7 +977,7 @@
       "maxHelpText": "Välj bort ett förslag för en giltig röst | Välj bort {count} förslag för en giltig röst",
       "minHelpText": "Välj ytterligare ett förslag för en giltig röst | Välj ytterligare {count} förslag för en giltig röst",
       "rangeLimit": "Krävt antal val",
-      "validVoteHelpText": "Din röst är giltig."
+      "validVoteHelpText": "Din röst är giltig. Du kan klicka på Rösta för att lägga den."
     },
     "IRV": {
       "limitAll": "Rangordna alla förslag",

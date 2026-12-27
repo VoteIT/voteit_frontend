@@ -900,8 +900,12 @@
     "pollCount": "No polls | One poll | {count} polls",
     "poll": "Poll | Polls",
     "pollDescription": "{method} poll with one proposal | {method} poll with {count} proposals",
+    "rankingReorder": "Sort by ranking",
+    "rankingReorderHelpText": "The proposals are not shown in the order you have ranked them.",
+    "rankingReorderShort": "Sort",
     "rankingSelectAs": "Select as",
     "rankingSelectedAs": "Selected as",
+    "rankingSelectPosition": "Select another position",
     "showAll": "Show all",
     "showBallot": "Show ballot",
     "showVote": "Show your vote",
@@ -973,7 +977,7 @@
       "maxHelpText": "Select one less proposal for a valid vote | Select {count} fewer proposals for a valid vote",
       "minHelpText": "Select one more proposal for a valid vote | Select {count} more proposals for a valid vote",
       "rangeLimit": "Required number of selections",
-      "validVoteHelpText": "Your vote is valid."
+      "validVoteHelpText": "Your vote is valid. You can click Vote to cast it."
     },
     "IRV": {
       "limitAll": "Rank all proposals",

@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, test, vi } from 'vitest'
 import { nextTick } from 'vue'
-import { VRating } from 'vuetify/components'
+import { VListItem, VRating } from 'vuetify/components'
 
 import vuetify from '@/plugins/vuetify'
 import type { Proposal } from '@/modules/proposals/types'
@@ -228,12 +228,12 @@ describe.each([
     await click(1)
     await click(2)
     expect(vote()).toEqual({ ranking: [3, 1, 2] })
-    expect(proposal(2).get('.number').text()).toBe('3')
+    expect(proposal(2).get('button').text()).toBe('Selected as 3')
 
     await click(3)
     expect(vote()).toEqual({ ranking: [1, 2] })
-    expect(proposal(1).get('.number').text()).toBe('1')
-    expect(proposal(2).get('.number').text()).toBe('2')
+    expect(proposal(1).get('button').text()).toBe('Selected as 1')
+    expect(proposal(2).get('button').text()).toBe('Selected as 2')
   })
 
   test('is invalid when nothing is ranked', async () => {
@@ -250,6 +250,87 @@ describe.each([
     await click(3)
     expect(vote()).toEqual({ ranking: [2, 1, 3] })
     expect(modelValue).toEqual({ ranking: [2, 1] })
+  })
+
+  test('has no dropdown until a proposal is ranked', async () => {
+    const { click, proposal } = mountVoting(method, { settings })
+    expect(proposal(2).findAll('button')).toHaveLength(1)
+    await click(1)
+    expect(proposal(2).findAll('button')).toHaveLength(2)
+  })
+
+  test.each([
+    [1, [2, 3, 1]],
+    [2, [3, 2, 1]]
+  ])('can be selected as taken position %i', async (position, ranking) => {
+    const modelValue = { ranking: [3, 1] }
+    const { click, proposal, vote, wrapper } = mountVoting(method, {
+      modelValue,
+      settings
+    })
+    expect(proposal(2).get('button').text()).toBe('Select as 3')
+    await click(2, 1)
+    const items = wrapper.findAllComponents(VListItem)
+    expect(items.map((item) => item.props('title'))).toEqual([
+      'Select as 1',
+      'Select as 2'
+    ])
+    await items[position - 1].trigger('click')
+    expect(vote()).toEqual({ ranking })
+    expect(proposal(2).get('button').text()).toBe(`Selected as ${position}`)
+    expect(modelValue).toEqual({ ranking: [3, 1] })
+  })
+
+  test.each([
+    ['Select as 1', [1, 3, 2]],
+    ['Select as 3', [3, 2, 1]]
+  ])('menu of a ranked proposal: %s', async (title, ranking) => {
+    const { click, vote, wrapper } = mountVoting(method, {
+      modelValue: { ranking: [3, 1, 2] },
+      settings
+    })
+    await click(1, 1)
+    const items = wrapper.findAllComponents(VListItem)
+    expect(items.map((item) => item.props('title'))).toEqual([
+      'Select as 1',
+      'Select as 3'
+    ])
+    await items.find((item) => item.props('title') === title)!.trigger('click')
+    expect(vote()).toEqual({ ranking })
+  })
+
+  test('has no dropdown on the only ranked proposal', async () => {
+    const { click, proposal } = mountVoting(method, { settings })
+    await click(1)
+    expect(proposal(1).findAll('button')).toHaveLength(1)
+    await click(2)
+    expect(proposal(1).findAll('button')).toHaveLength(2)
+  })
+
+  test('offers sorting the ballot by ranking, when the order differs', async () => {
+    const { click, updates, wrapper } = mountVoting(method, { settings })
+    const order = () =>
+      wrapper.findAll('.proposal').map((p) => Number(p.attributes('data-pk')))
+    const sortButton = () =>
+      wrapper.findAll('button').find((b) => b.text() === 'Sort by ranking')
+
+    expect(sortButton()).toBeUndefined()
+    await click(1)
+    expect(sortButton()).toBeUndefined()
+    await click(3)
+    expect(order()).toEqual([1, 2, 3])
+
+    await sortButton()!.trigger('click')
+    expect(order()).toEqual([1, 3, 2])
+    expect(sortButton()).toBeUndefined()
+    expect(updates()).toHaveLength(2) // Sorting doesn't change the vote
+
+    await click(1) // Clears, leaving 3 as first
+    expect(order()).toEqual([1, 3, 2])
+    await sortButton()!.trigger('click')
+    expect(order()).toEqual([3, 1, 2])
+    await click(3)
+    expect(sortButton()).toBeUndefined()
   })
 
   test('shows an earlier vote in ranked order when disabled', () => {

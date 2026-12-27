@@ -18,3 +18,10 @@ Object.defineProperty(global, 'CSS', {
 // Override per test with vi.stubGlobal('fetch', ...) where a response is needed.
 global.fetch = () =>
   Promise.reject(new Error('Unmocked fetch in test — mock @/utils/restApi'))
+
+// Missing in happy-dom, but used by Vuetify overlays, such as v-menu
+Object.defineProperty(global, 'visualViewport', {
+  configurable: true,
+  writable: true,
+  value: new EventTarget()
+})
